@@ -1,0 +1,3971 @@
+{
+ "form": "106EF",
+ "source": "official_text/106EF.txt (Official Form 106E/F, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106E/F",
+  "title": "Schedule E/F: Creditors Who Have Unsecured Claims",
+  "page_format": "page {n} of {total}",
+  "why": "the official footer is the same on every page (no 'Additional Page of' or 'Part 2 of' prefix as on Schedule D). The official blank prints 'page 1 of ___' and 'page __ of ___'; the redraw fills in both numbers."
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1; exactly one of No or Yes. If No, Part 1 is not filled in (go to Part 2)"
+  },
+  "line3": {
+   "rule": "exactly_one",
+   "why": "line 3; exactly one of No or Yes. If No, Part 2 is not filled in"
+  },
+  "p1r1_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: Who incurred the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r1_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: community-debt box; checked only if it applies"
+  },
+  "p1r1_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p1r1_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r1_type": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: Type of PRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p1r2_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: Who incurred the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r2_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: community-debt box; checked only if it applies"
+  },
+  "p1r2_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p1r2_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r2_type": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: Type of PRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p1r3_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.3: Who incurred the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r3_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.3: community-debt box; checked only if it applies"
+  },
+  "p1r3_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.3: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p1r3_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.3: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r3_type": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.3: Type of PRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p1r4_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.4: Who incurred the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r4_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.4: community-debt box; checked only if it applies"
+  },
+  "p1r4_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.4: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p1r4_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.4: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r4_type": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.4: Type of PRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p1r5_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.5: Who incurred the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r5_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.5: community-debt box; checked only if it applies"
+  },
+  "p1r5_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.5: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p1r5_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.5: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r5_type": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1 Continuation Page, claim 2.5: Type of PRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r1_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.1: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r1_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.1: community-debt box; checked only if it applies"
+  },
+  "p2r1_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.1: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r1_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.1: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r1_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.1: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r2_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.2: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r2_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.2: community-debt box; checked only if it applies"
+  },
+  "p2r2_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.2: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r2_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.2: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r2_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.2: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r3_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.3: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r3_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.3: community-debt box; checked only if it applies"
+  },
+  "p2r3_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.3: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r3_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.3: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r3_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2, claim 4.3: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r4_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.4: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r4_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.4: community-debt box; checked only if it applies"
+  },
+  "p2r4_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.4: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r4_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.4: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r4_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.4: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r5_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.5: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r5_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.5: community-debt box; checked only if it applies"
+  },
+  "p2r5_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.5: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r5_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.5: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r5_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.5: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p2r6_incurred": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.6: Who incurred the debt? Check one. Answered only when line 3 is Yes"
+  },
+  "p2r6_community": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.6: community-debt box; checked only if it applies"
+  },
+  "p2r6_offset": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.6: Is the claim subject to offset? No or Yes. The form does not print 'Check one', but it is a yes/no question, so exactly one"
+  },
+  "p2r6_status": {
+   "rule": "any",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.6: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p2r6_type": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "Part 2 Continuation Page, claim 4.6: Type of NONPRIORITY unsecured claim. The form prints neither 'Check one' nor 'Check all that apply'. Set to exactly one because the Part 4 lines add each claim into one type only; a claim with two types would be counted twice. Change this rule to 'any' if that reading is not wanted"
+  },
+  "p3e1_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 1: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e2_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 2: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e3_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 3: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e4_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 4: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e5_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 5: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e6_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 6: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  },
+  "p3e7_part": {
+   "rule": "exactly_one",
+   "why": "Part 3, entry 7: 'Line ___ of (Check one)': Part 1 or Part 2. No if_checked condition: the entry is drawn only when there is someone to notify, and then exactly one box is required"
+  }
+ },
+ "formulas": [
+  "6e = 6a + 6b + 6c + 6d",
+  "6j = 6f + 6g + 6h + 6i"
+ ],
+ "computed": [
+  {
+   "target": "Total claim of each Part 1 claim",
+   "rule": "Priority amount + Nonpriority amount",
+   "source": "official text, line 2 ('If a claim has both priority and nonpriority amounts, list that claim here and show both priority and nonpriority amounts') and the three column headings",
+   "checked_by_test": false
+  },
+  {
+   "target": "6a, 6b, 6c, 6d",
+   "rule": "sum of the Total claim column over the Part 1 claims (page 1 and every Continuation Page) whose type box matches the line; 6d takes the claims marked Other",
+   "source": "official text, Part 4 ('Add the amounts for each type of unsecured claim', column heading 'Total claim', side label 'Total claims from Part 1')",
+   "checked_by_test": false
+  },
+  {
+   "target": "6f, 6g, 6h, 6i",
+   "rule": "sum of the Total claim column over the Part 2 claims (first page and every Continuation Page) whose type box matches the line; 6i takes the claims marked Other",
+   "source": "official text, Part 4 (side label 'Total claims from Part 2')",
+   "checked_by_test": false
+  },
+  {
+   "target": "6e, 6j",
+   "rule": "6e = 6a + 6b + 6c + 6d; 6j = 6f + 6g + 6h + 6i",
+   "source": "official text, lines 6e and 6j",
+   "checked_by_test": true
+  },
+  {
+   "target": "Form 106Sum",
+   "rule": "3a = 6e; 3b = 6j; 9a = 6a; 9b = 6b; 9c = 6c; 9d = 6f; 9e = 6g; 9f = 6h. Lines 6d and 6i are not copied anywhere on their own",
+   "source": "README and Form 106Sum; not stated on the face of Schedule E/F. Confirm against the locked 106Sum sequence",
+   "checked_by_test": false
+  },
+  {
+   "why": "Only the two Part 4 totals are in 'formulas'. The test evaluates formulas over numbered lines, one value per line. The claim amounts in Parts 1 and 2 are unnumbered and repeat per claim, so the per-type sums (6a-6d, 6f-6i) cannot be written as formulas the test would run. The draw function must compute and enforce them, and must refuse a claim with no type box."
+  }
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106E/F"
+    },
+    {
+     "text": "Schedule E/F: Creditors Who Have Unsecured Claims"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. Use Part 1 for creditors with PRIORITY claims and Part 2 for creditors with NONPRIORITY claims. List the other party to any executory contracts or unexpired leases that could result in a claim. Also list executory contracts on Schedule A/B: Property (Official Form 106A/B) and on Schedule G: Executory Contracts and Unexpired Leases (Official Form 106G). Do not include any creditors with partially secured claims that are listed in Schedule D: Creditors Who Have Claims Secured by Property. If more space is needed, copy the Part you need, fill it out, number the entries in the boxes on the left. Attach the Continuation Page to this page. On the top of any additional pages, write your name and case number (if known)."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: List All of Your PRIORITY Unsecured Claims"
+    }
+   ]
+  },
+  {
+   "name": "line1",
+   "items": [
+    {
+     "n": "1",
+     "text": "Do any creditors have priority unsecured claims against you?"
+    },
+    {
+     "text": "No. Go to Part 2.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_no"
+     }
+    },
+    {
+     "text": "Yes.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_yes"
+     }
+    }
+   ]
+  },
+  {
+   "name": "line2_claims",
+   "repeat": {
+    "unit": "priority_claim",
+    "row_key": "row",
+    "emit": "one entry per priority unsecured claim, in alphabetical order by creditor name; entry 2.1 is always drawn because the official page prints it; do not draw a later entry unless a claim exists for it",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-incurred box",
+     "exactly one offset box (No or Yes)",
+     "date debt was incurred",
+     "exactly one type-of-claim box (write-in when Other is checked)",
+     "Total claim amount",
+     "Priority amount"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Priority Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's amounts on its 'Last 4 digits of account number' row or the row below it, each starting at or right of its column heading's left edge. Nonpriority amount may be blank when the whole claim is priority.",
+    "rows_shown": 2,
+    "overflow": "part1_continuation_claims"
+   },
+   "why": "line 2 and the repeating priority claim entries. The official page shows exactly 2 entries, 2.1 to 2.2. Entry 2.1's official text is required on every filing; its answers and checkbox rules apply only when line 1 is Yes (if_checked l1_yes), so a No filing shows 2.1 blank and anything written there fails. Later entries are drawn only when a claim exists for them. Claim 3 and later go to the Continuation Page of Part 1. The 'creditor' column is listed first because the line 2 label must be matched before the column headings that share its rows.",
+   "columns": {
+    "creditor": [
+     {
+      "n": "2",
+      "text": "List all of your priority unsecured claims. If a creditor has more than one priority unsecured claim, list the creditor separately for each claim. For each claim listed, identify what type of claim it is. If a claim has both priority and nonpriority amounts, list that claim here and show both priority and nonpriority amounts. As much as possible, list the claims in alphabetical order according to the creditor’s name. If you have more than two priority unsecured claims, fill out the Continuation Page of Part 1. If more than one creditor holds a particular claim, list the other creditors in Part 3."
+     },
+     {
+      "text": "(For an explanation of each type of claim, see the instructions for this form in the instruction booklet.)",
+      "why": "last row of the line 2 paragraph on the official form; listed on its own so the paragraph can wrap freely."
+     },
+     {
+      "text": "2.1",
+      "id": "p1r1_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 2.1 and above the caption \"Priority Creditor’s Name\" (the official caption sits under its line).",
+      "row": 1
+     },
+     {
+      "text": "Priority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 1
+     },
+     {
+      "text": "Number",
+      "row": 1
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 1
+     },
+     {
+      "text": "City",
+      "row": 1
+     },
+     {
+      "text": "State",
+      "row": 1
+     },
+     {
+      "text": "ZIP Code",
+      "row": 1
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r1_incurred",
+       "id": "p1r1_d1"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r1_incurred",
+       "id": "p1r1_d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r1_incurred",
+       "id": "p1r1_d1d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r1_incurred",
+       "id": "p1r1_another"
+      },
+      "row": 1
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p1r1_community",
+       "id": "p1r1_community"
+      },
+      "row": 1
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 1
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p1r1_offset",
+       "id": "p1r1_offset_no"
+      },
+      "row": 1
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p1r1_offset",
+       "id": "p1r1_offset_yes"
+      },
+      "row": 1
+     },
+     {
+      "text": "2.2",
+      "id": "p1r2_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 2.2 and above the caption \"Priority Creditor’s Name\" (the official caption sits under its line).",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Priority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r2_incurred",
+       "id": "p1r2_d1"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r2_incurred",
+       "id": "p1r2_d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r2_incurred",
+       "id": "p1r2_d1d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r2_incurred",
+       "id": "p1r2_another"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p1r2_community",
+       "id": "p1r2_community"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p1r2_offset",
+       "id": "p1r2_offset_no"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p1r2_offset",
+       "id": "p1r2_offset_yes"
+      },
+      "row": 2,
+      "optional": true
+     }
+    ],
+    "details": [
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 1
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 1
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 1
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_contingent"
+      },
+      "row": 1
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_unliquidated"
+      },
+      "row": 1
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_disputed"
+      },
+      "row": 1
+     },
+     {
+      "text": "Type of PRIORITY unsecured claim:",
+      "row": 1
+     },
+     {
+      "text": "Domestic support obligations",
+      "option": {
+       "group": "p1r1_type",
+       "id": "p1r1_dso"
+      },
+      "row": 1
+     },
+     {
+      "text": "Taxes and certain other debts you owe the government",
+      "option": {
+       "group": "p1r1_type",
+       "id": "p1r1_taxes"
+      },
+      "row": 1
+     },
+     {
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "option": {
+       "group": "p1r1_type",
+       "id": "p1r1_injury"
+      },
+      "row": 1
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p1r1_type",
+       "id": "p1r1_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r1_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 1
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_contingent"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_unliquidated"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_disputed"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Type of PRIORITY unsecured claim:",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Domestic support obligations",
+      "option": {
+       "group": "p1r2_type",
+       "id": "p1r2_dso"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Taxes and certain other debts you owe the government",
+      "option": {
+       "group": "p1r2_type",
+       "id": "p1r2_taxes"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "option": {
+       "group": "p1r2_type",
+       "id": "p1r2_injury"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p1r2_type",
+       "id": "p1r2_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r2_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 2,
+      "optional": true
+     }
+    ],
+    "col_total": [
+     {
+      "text": "Total claim",
+      "id": "p1_col_total",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1 of Part 1: one dollar amount per drawn claim, on the claim's 'Last 4 digits of account number' row or the row below it, each a single token such as $8,450.00. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it."
+     }
+    ],
+    "col_priority": [
+     {
+      "text": "Priority amount",
+      "id": "p1_col_priority",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1 of Part 1: the part of the claim entitled to priority, one amount per drawn claim on the same row as its Total claim. The heading wraps on the official form ('Priority' over 'amount'). The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it."
+     }
+    ],
+    "col_nonpriority": [
+     {
+      "text": "Nonpriority amount",
+      "id": "p1_col_nonpriority",
+      "answer": {
+       "kind": "money_optional",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1 of Part 1: the part of the claim NOT entitled to priority. Optional for the test because a claim that is all priority has none; write $0.00 or leave blank, but do it the same way for every claim. See top-level 'computed' for the Total = Priority + Nonpriority rule."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part1_continuation_claims",
+   "repeat": {
+    "unit": "priority_claim",
+    "row_key": "row",
+    "emit": "one entry per claim beyond entry 2.2, continuing the alphabetical order; do not draw an entry that has no claim",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-incurred box",
+     "exactly one offset box (No or Yes)",
+     "date debt was incurred",
+     "exactly one type-of-claim box (write-in when Other is checked)",
+     "Total claim amount",
+     "Priority amount"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Priority Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's amounts on its 'Last 4 digits of account number' row or the row below it, each starting at or right of its column heading's left edge. Nonpriority amount may be blank when the whole claim is priority.",
+    "rows_shown": 3,
+    "overflow": "another copy of the Continuation Page"
+   },
+   "why": "continuation of the line 2 entries; every item is optional because the page exists only when claim 2.3 exists. The official form calls this the 'Continuation Page' (Schedule D calls it the 'Additional Page'). It shows exactly 3 entries, so this file covers 2 + 3 = 5 priority claims. Claim 2.6 and later need a further copy of the page (entries 2.6, 2.7, 2.8); this file does not list a second copy, so the test as written cannot check one. Row keys 3-5 match the entry numbers 2.3-2.5. The page has no page total and no grand total; Schedule E/F totals appear only in Part 4.",
+   "columns": {
+    "creditor": [
+     {
+      "text": "Part 1: Your PRIORITY Unsecured Claims - Continuation Page",
+      "optional": true,
+      "why": "first text on the page after the continuation header. The official form shows 'Part 1:' in the part box with the rest beside it; listed as one item. The dash is the official character U+2500 (-), not a hyphen or an en dash; the redraw font must contain it or this item fails."
+     },
+     {
+      "text": "After listing any entries on this page, number them beginning with 2.3, followed by 2.4, and so forth.",
+      "optional": true
+     },
+     {
+      "text": "2.3",
+      "id": "p1r3_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.3. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Priority Creditor’s Name\".",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Priority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r3_incurred",
+       "id": "p1r3_d1"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r3_incurred",
+       "id": "p1r3_d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r3_incurred",
+       "id": "p1r3_d1d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r3_incurred",
+       "id": "p1r3_another"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p1r3_community",
+       "id": "p1r3_community"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p1r3_offset",
+       "id": "p1r3_offset_no"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p1r3_offset",
+       "id": "p1r3_offset_yes"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "2.4",
+      "id": "p1r4_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.4. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Priority Creditor’s Name\".",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Priority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r4_incurred",
+       "id": "p1r4_d1"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r4_incurred",
+       "id": "p1r4_d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r4_incurred",
+       "id": "p1r4_d1d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r4_incurred",
+       "id": "p1r4_another"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p1r4_community",
+       "id": "p1r4_community"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p1r4_offset",
+       "id": "p1r4_offset_no"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p1r4_offset",
+       "id": "p1r4_offset_yes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "2.5",
+      "id": "p1r5_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.5. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Priority Creditor’s Name\".",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Priority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r5_incurred",
+       "id": "p1r5_d1"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r5_incurred",
+       "id": "p1r5_d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r5_incurred",
+       "id": "p1r5_d1d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r5_incurred",
+       "id": "p1r5_another"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p1r5_community",
+       "id": "p1r5_community"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p1r5_offset",
+       "id": "p1r5_offset_no"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p1r5_offset",
+       "id": "p1r5_offset_yes"
+      },
+      "row": 5,
+      "optional": true
+     }
+    ],
+    "details": [
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_contingent"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_unliquidated"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_disputed"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Type of PRIORITY unsecured claim:",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Domestic support obligations",
+      "option": {
+       "group": "p1r3_type",
+       "id": "p1r3_dso"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Taxes and certain other debts you owe the government",
+      "option": {
+       "group": "p1r3_type",
+       "id": "p1r3_taxes"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "option": {
+       "group": "p1r3_type",
+       "id": "p1r3_injury"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p1r3_type",
+       "id": "p1r3_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r3_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_contingent"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_unliquidated"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_disputed"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Type of PRIORITY unsecured claim:",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Domestic support obligations",
+      "option": {
+       "group": "p1r4_type",
+       "id": "p1r4_dso"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Taxes and certain other debts you owe the government",
+      "option": {
+       "group": "p1r4_type",
+       "id": "p1r4_taxes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "option": {
+       "group": "p1r4_type",
+       "id": "p1r4_injury"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p1r4_type",
+       "id": "p1r4_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r4_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_contingent"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_unliquidated"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_disputed"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Type of PRIORITY unsecured claim:",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Domestic support obligations",
+      "option": {
+       "group": "p1r5_type",
+       "id": "p1r5_dso"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Taxes and certain other debts you owe the government",
+      "option": {
+       "group": "p1r5_type",
+       "id": "p1r5_taxes"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "option": {
+       "group": "p1r5_type",
+       "id": "p1r5_injury"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p1r5_type",
+       "id": "p1r5_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r5_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 5,
+      "optional": true
+     }
+    ],
+    "col_total": [
+     {
+      "text": "Total claim",
+      "id": "p1c_col_total",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, the Part 1 Continuation Page: one dollar amount per drawn claim, on the claim's 'Last 4 digits of account number' row or the row below it, each a single token such as $8,450.00. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it.",
+      "optional": true
+     }
+    ],
+    "col_priority": [
+     {
+      "text": "Priority amount",
+      "id": "p1c_col_priority",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, the Part 1 Continuation Page: the part of the claim entitled to priority, one amount per drawn claim on the same row as its Total claim. The heading wraps on the official form ('Priority' over 'amount'). The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it.",
+      "optional": true
+     }
+    ],
+    "col_nonpriority": [
+     {
+      "text": "Nonpriority amount",
+      "id": "p1c_col_nonpriority",
+      "answer": {
+       "kind": "money_optional",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, the Part 1 Continuation Page: the part of the claim NOT entitled to priority. Optional for the test because a claim that is all priority has none; write $0.00 or leave blank, but do it the same way for every claim. See top-level 'computed' for the Total = Priority + Nonpriority rule.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: List All of Your NONPRIORITY Unsecured Claims",
+     "why": "first text on its page after the continuation header; the official form starts Part 2 on a new page."
+    }
+   ]
+  },
+  {
+   "name": "line3",
+   "items": [
+    {
+     "n": "3",
+     "text": "Do any creditors have nonpriority unsecured claims against you?"
+    },
+    {
+     "text": "No. You have nothing to report in this part. Submit this form to the court with your other schedules.",
+     "parent": "3",
+     "option": {
+      "group": "line3",
+      "id": "l3_no"
+     }
+    },
+    {
+     "text": "Yes",
+     "parent": "3",
+     "option": {
+      "group": "line3",
+      "id": "l3_yes"
+     },
+     "why": "no full stop here on the official form (line 1 prints 'Yes.')."
+    }
+   ]
+  },
+  {
+   "name": "line4_claims",
+   "repeat": {
+    "unit": "nonpriority_claim",
+    "row_key": "row",
+    "emit": "one entry per nonpriority unsecured claim, in alphabetical order by creditor name; entry 4.1 is always drawn because the official page prints it; do not draw a later entry unless a claim exists for it",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-incurred box",
+     "exactly one offset box (No or Yes)",
+     "date debt was incurred",
+     "exactly one type-of-claim box (write-in when Other is checked)",
+     "Total claim amount"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Nonpriority Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's amount on its 'Last 4 digits of account number' row or the row below it, each starting at or right of its column heading's left edge. One amount per claim.",
+    "rows_shown": 3,
+    "overflow": "part2_continuation_claims"
+   },
+   "why": "line 4 and the repeating nonpriority claim entries. The official page shows exactly 3 entries, 4.1 to 4.3. Entry 4.1's official text is required on every filing; its answers and checkbox rules apply only when line 3 is Yes (if_checked l3_yes), so a No filing shows 4.1 blank and anything written there fails. Later entries are drawn only when a claim exists for them. Claim 4 and later go to the Continuation Page of Part 2. The 'creditor' column is listed first because the line 4 label must be matched before the column headings that share its rows.",
+   "columns": {
+    "creditor": [
+     {
+      "n": "4",
+      "text": "List all of your nonpriority unsecured claims in the alphabetical order of the creditor who holds each claim. If a creditor has more than one nonpriority unsecured claim, list the creditor separately for each claim. For each claim listed, identify what type of claim it is. Do not list claims already included in Part 1. If more than one creditor holds a particular claim, list the other creditors in Part 3.If you have more than three nonpriority unsecured claims fill out the Continuation Page of Part 2.",
+      "why": "copied exactly, including the official form's missing space in 'Part 3.If' and the missing comma after 'claims'. The test compares word by word, so the redraw must print '3.If' as one word."
+     },
+     {
+      "text": "4.1",
+      "id": "p2r1_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 4.1 and above the caption \"Nonpriority Creditor’s Name\" (the official caption sits under its line).",
+      "row": 1
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 1
+     },
+     {
+      "text": "Number",
+      "row": 1
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 1
+     },
+     {
+      "text": "City",
+      "row": 1
+     },
+     {
+      "text": "State",
+      "row": 1
+     },
+     {
+      "text": "ZIP Code",
+      "row": 1
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r1_incurred",
+       "id": "p2r1_d1"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r1_incurred",
+       "id": "p2r1_d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r1_incurred",
+       "id": "p2r1_d1d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r1_incurred",
+       "id": "p2r1_another"
+      },
+      "row": 1
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r1_community",
+       "id": "p2r1_community"
+      },
+      "row": 1
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 1
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r1_offset",
+       "id": "p2r1_offset_no"
+      },
+      "row": 1
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r1_offset",
+       "id": "p2r1_offset_yes"
+      },
+      "row": 1
+     },
+     {
+      "text": "4.2",
+      "id": "p2r2_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 4.2 and above the caption \"Nonpriority Creditor’s Name\" (the official caption sits under its line).",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r2_incurred",
+       "id": "p2r2_d1"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r2_incurred",
+       "id": "p2r2_d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r2_incurred",
+       "id": "p2r2_d1d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r2_incurred",
+       "id": "p2r2_another"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r2_community",
+       "id": "p2r2_community"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r2_offset",
+       "id": "p2r2_offset_no"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r2_offset",
+       "id": "p2r2_offset_yes"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "4.3",
+      "id": "p2r3_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 4.3 and above the caption \"Nonpriority Creditor’s Name\" (the official caption sits under its line).",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r3_incurred",
+       "id": "p2r3_d1"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r3_incurred",
+       "id": "p2r3_d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r3_incurred",
+       "id": "p2r3_d1d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r3_incurred",
+       "id": "p2r3_another"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r3_community",
+       "id": "p2r3_community"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r3_offset",
+       "id": "p2r3_offset_no"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r3_offset",
+       "id": "p2r3_offset_yes"
+      },
+      "row": 3,
+      "optional": true
+     }
+    ],
+    "details": [
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 1
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 1
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 1
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r1_status",
+       "id": "p2r1_contingent"
+      },
+      "row": 1
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r1_status",
+       "id": "p2r1_unliquidated"
+      },
+      "row": 1
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r1_status",
+       "id": "p2r1_disputed"
+      },
+      "row": 1
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 1
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r1_type",
+       "id": "p2r1_student"
+      },
+      "row": 1
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r1_type",
+       "id": "p2r1_separation"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r1_type",
+       "id": "p2r1_pension"
+      },
+      "row": 1
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r1_type",
+       "id": "p2r1_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r1_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 1
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r2_status",
+       "id": "p2r2_contingent"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r2_status",
+       "id": "p2r2_unliquidated"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r2_status",
+       "id": "p2r2_disputed"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r2_type",
+       "id": "p2r2_student"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r2_type",
+       "id": "p2r2_separation"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r2_type",
+       "id": "p2r2_pension"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r2_type",
+       "id": "p2r2_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r2_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r3_status",
+       "id": "p2r3_contingent"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r3_status",
+       "id": "p2r3_unliquidated"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r3_status",
+       "id": "p2r3_disputed"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r3_type",
+       "id": "p2r3_student"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r3_type",
+       "id": "p2r3_separation"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r3_type",
+       "id": "p2r3_pension"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r3_type",
+       "id": "p2r3_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r3_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 3,
+      "optional": true
+     }
+    ],
+    "col_total": [
+     {
+      "text": "Total claim",
+      "id": "p2_col_total",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l3_yes"
+      },
+      "why": "column answer, the first Part 2 page: one dollar amount per drawn claim, on the claim's 'Last 4 digits of account number' row or the row below it, each a single token such as $8,450.00. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_continuation_claims",
+   "repeat": {
+    "unit": "nonpriority_claim",
+    "row_key": "row",
+    "emit": "one entry per claim beyond entry 4.3, continuing the alphabetical order; do not draw an entry that has no claim",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-incurred box",
+     "exactly one offset box (No or Yes)",
+     "date debt was incurred",
+     "exactly one type-of-claim box (write-in when Other is checked)",
+     "Total claim amount"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Nonpriority Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's amount on its 'Last 4 digits of account number' row or the row below it, each starting at or right of its column heading's left edge. One amount per claim.",
+    "rows_shown": 3,
+    "overflow": "another copy of the Continuation Page"
+   },
+   "why": "continuation of the line 4 entries; every item is optional because the page exists only when claim 4.4 exists. The official form calls this the 'Continuation Page' (Schedule D calls it the 'Additional Page'). It shows exactly 3 entries, so this file covers 3 + 3 = 6 nonpriority claims. Claim 4.7 and later need a further copy of the page (entries 4.7, 4.8, 4.9); this file does not list a second copy, so the test as written cannot check one. Row keys 4-6 match the entry numbers 4.4-4.6. The page has no page total and no grand total; Schedule E/F totals appear only in Part 4.",
+   "columns": {
+    "creditor": [
+     {
+      "text": "Part 2: Your NONPRIORITY Unsecured Claims - Continuation Page",
+      "optional": true,
+      "why": "first text on the page after the continuation header. The official form shows 'Part 2:' in the part box with the rest beside it; listed as one item. The dash is the official character U+2500 (-), not a hyphen or an en dash; the redraw font must contain it or this item fails."
+     },
+     {
+      "text": "After listing any entries on this page, number them beginning with 4.4, followed by 4.5, and so forth.",
+      "optional": true
+     },
+     {
+      "text": "4.4",
+      "id": "p2r4_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 4.4, so on the first copy this entry is always 4.4. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Nonpriority Creditor’s Name\".",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r4_incurred",
+       "id": "p2r4_d1"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r4_incurred",
+       "id": "p2r4_d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r4_incurred",
+       "id": "p2r4_d1d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r4_incurred",
+       "id": "p2r4_another"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r4_community",
+       "id": "p2r4_community"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r4_offset",
+       "id": "p2r4_offset_no"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r4_offset",
+       "id": "p2r4_offset_yes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "4.5",
+      "id": "p2r5_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 4.4, so on the first copy this entry is always 4.5. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Nonpriority Creditor’s Name\".",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r5_incurred",
+       "id": "p2r5_d1"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r5_incurred",
+       "id": "p2r5_d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r5_incurred",
+       "id": "p2r5_d1d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r5_incurred",
+       "id": "p2r5_another"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r5_community",
+       "id": "p2r5_community"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r5_offset",
+       "id": "p2r5_offset_no"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r5_offset",
+       "id": "p2r5_offset_yes"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "4.6",
+      "id": "p2r6_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "entry number. NOT printed on the official Continuation Page: the page tells the filer to number the entries beginning with 4.4, so on the first copy this entry is always 4.6. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Nonpriority Creditor’s Name\".",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Nonpriority Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Who incurred the debt? Check one.",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p2r6_incurred",
+       "id": "p2r6_d1"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p2r6_incurred",
+       "id": "p2r6_d2"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p2r6_incurred",
+       "id": "p2r6_d1d2"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p2r6_incurred",
+       "id": "p2r6_another"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim is for a community debt",
+      "option": {
+       "group": "p2r6_community",
+       "id": "p2r6_community"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Is the claim subject to offset?",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "p2r6_offset",
+       "id": "p2r6_offset_no"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "p2r6_offset",
+       "id": "p2r6_offset_yes"
+      },
+      "row": 6,
+      "optional": true
+     }
+    ],
+    "details": [
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r4_status",
+       "id": "p2r4_contingent"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r4_status",
+       "id": "p2r4_unliquidated"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r4_status",
+       "id": "p2r4_disputed"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r4_type",
+       "id": "p2r4_student"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r4_type",
+       "id": "p2r4_separation"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r4_type",
+       "id": "p2r4_pension"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r4_type",
+       "id": "p2r4_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r4_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r5_status",
+       "id": "p2r5_contingent"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r5_status",
+       "id": "p2r5_unliquidated"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r5_status",
+       "id": "p2r5_disputed"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r5_type",
+       "id": "p2r5_student"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r5_type",
+       "id": "p2r5_separation"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r5_type",
+       "id": "p2r5_pension"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r5_type",
+       "id": "p2r5_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r5_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every unsecured claim has an account number (a personal loan or a tax debt, for example). Digits only; never a full account number.",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "When was the debt incurred?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l3_yes"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p2r6_status",
+       "id": "p2r6_contingent"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p2r6_status",
+       "id": "p2r6_unliquidated"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p2r6_status",
+       "id": "p2r6_disputed"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Type of NONPRIORITY unsecured claim:",
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Student loans",
+      "option": {
+       "group": "p2r6_type",
+       "id": "p2r6_student"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "option": {
+       "group": "p2r6_type",
+       "id": "p2r6_separation"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "option": {
+       "group": "p2r6_type",
+       "id": "p2r6_pension"
+      },
+      "row": 6,
+      "optional": true
+     },
+     {
+      "text": "Other. Specify",
+      "option": {
+       "group": "p2r6_type",
+       "id": "p2r6_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r6_other"
+      },
+      "why": "the write-in after 'Specify' is required when this box is checked and must be blank when it is not.",
+      "row": 6,
+      "optional": true
+     }
+    ],
+    "col_total": [
+     {
+      "text": "Total claim",
+      "id": "p2c_col_total",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l3_yes"
+      },
+      "why": "column answer, the Part 2 Continuation Page: one dollar amount per drawn claim, on the claim's 'Last 4 digits of account number' row or the row below it, each a single token such as $8,450.00. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3",
+   "items": [
+    {
+     "text": "Part 3: List Others to Be Notified About a Debt That You Already Listed",
+     "optional": true,
+     "why": "first text on its page after the continuation header. The form says not to fill out or submit this page when there is nobody else to notify, so the whole of Part 3 is optional."
+    },
+    {
+     "n": "5",
+     "optional": true,
+     "text": "Use this page only if you have others to be notified about your bankruptcy, for a debt that you already listed in Parts 1 or 2. For example, if a collection agency is trying to collect from you for a debt you owe to someone else, list the original creditor in Parts 1 or 2, then list the collection agency here. Similarly, if you have more than one creditor for any of the debts that you listed in Parts 1 or 2, list the additional creditors here. If you do not have additional persons to be notified for any debts in Parts 1 or 2, do not fill out or submit this page."
+    }
+   ]
+  },
+  {
+   "name": "part3_entry1",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 1,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 1 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e1_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e1_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e1_part",
+       "id": "p3e1_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e1_part",
+       "id": "p3e1_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry2",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 2,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 2 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e2_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e2_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e2_part",
+       "id": "p3e2_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e2_part",
+       "id": "p3e2_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry3",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 3,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 3 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e3_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e3_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e3_part",
+       "id": "p3e3_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e3_part",
+       "id": "p3e3_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry4",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 4,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 4 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e4_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e4_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e4_part",
+       "id": "p3e4_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e4_part",
+       "id": "p3e4_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry5",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 5,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 5 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e5_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e5_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e5_part",
+       "id": "p3e5_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e5_part",
+       "id": "p3e5_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry6",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 6,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 6 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e6_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e6_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e6_part",
+       "id": "p3e6_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e6_part",
+       "id": "p3e6_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_entry7",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 7,
+    "rows_shown": 7,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "entry number of the original creditor (2.1, 4.3, ...)",
+     "exactly one Part box",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 3 page"
+   },
+   "why": "fixed block 7 of the 7 the official Part 3 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which entry' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which entry' item. 'Line' owns the entry number. 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Parts 1 and 2.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which entry in Part 1 or Part 2 did you list the original creditor?",
+      "id": "p3e7_entry",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "its answer is the NAME of the person to notify, written on the line under this row (the name line has no official text above it in its own column).",
+      "optional": true
+     },
+     {
+      "text": "Line",
+      "id": "p3e7_line",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "the entry number of the original creditor (2.1, 4.3, ...), written between 'Line' and 'of (Check one):'.",
+      "optional": true
+     },
+     {
+      "text": "of (Check one):",
+      "optional": true
+     },
+     {
+      "text": "Part 1: Creditors with Priority Unsecured Claims",
+      "option": {
+       "group": "p3e7_part",
+       "id": "p3e7_part1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Part 2: Creditors with Nonpriority Unsecured Claims",
+      "option": {
+       "group": "p3e7_part",
+       "id": "p3e7_part2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part4",
+   "items": [
+    {
+     "text": "Part 4: Add the Amounts for Each Type of Unsecured Claim",
+     "why": "first text on its page after the continuation header. Always drawn: the Part 4 lines are filled on every filing, with $0.00 where there is nothing to add."
+    },
+    {
+     "n": "6",
+     "text": "Total the amounts of certain types of unsecured claims. This information is for statistical reporting purposes only. 28 U.S.C. § 159."
+    },
+    {
+     "text": "Add the amounts for each type of unsecured claim."
+    }
+   ]
+  },
+  {
+   "name": "part4_part1_totals",
+   "why": "Part 4, totals of the Part 1 (priority) claims. 'lines' is listed first so each numbered label is matched before the side label that shares its rows. Each numbered line owns the dollar amount drawn on its rows; the '+' before the 6d amount is the form's own operator sign.",
+   "columns": {
+    "lines": [
+     {
+      "text": "Total claim",
+      "why": "column heading above the amounts; no answer of its own."
+     },
+     {
+      "n": "6a",
+      "text": "Domestic support obligations",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 1 claim whose type box is 'Domestic support obligations'; $0.00 if none. Form 106Sum line 9a copies this line. The official form prints the line number a second time beside the amount ('6a.'); the test accepts that repeat as the form's own mark when it is drawn more than 100 pt right of the label, so it is not listed as a separate item."
+     },
+     {
+      "n": "6b",
+      "text": "Taxes and certain other debts you owe the government",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 1 claim of this type; $0.00 if none. Form 106Sum line 9b copies this line."
+     },
+     {
+      "n": "6c",
+      "text": "Claims for death or personal injury while you were intoxicated",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 1 claim of this type; $0.00 if none. Form 106Sum line 9c copies this line."
+     },
+     {
+      "n": "6d",
+      "text": "Other. Add all other priority unsecured claims. Write that amount here.",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 1 claim whose type box is 'Other'; $0.00 if none."
+     },
+     {
+      "n": "6e",
+      "text": "Total. Add lines 6a through 6d.",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed and checked by the test: 6a + 6b + 6c + 6d. Equals the sum of Total claim over all Part 1 claims. Form 106Sum line 3a copies this line."
+     }
+    ],
+    "side": [
+     {
+      "text": "Total claims from Part 1",
+      "why": "side label at the left of lines 6a to 6e; it wraps on the official form ('Total claims' over 'from Part 1')."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part4_part2_totals",
+   "why": "Part 4, totals of the Part 2 (nonpriority) claims. Same layout as the block above; the '+' before the 6i amount is the form's own operator sign.",
+   "columns": {
+    "lines": [
+     {
+      "text": "Total claim",
+      "why": "column heading, printed a second time above the Part 2 amounts."
+     },
+     {
+      "n": "6f",
+      "text": "Student loans",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 2 claim whose type box is 'Student loans'; $0.00 if none. Form 106Sum line 9d copies this line."
+     },
+     {
+      "n": "6g",
+      "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 2 claim of this type; $0.00 if none. Form 106Sum line 9e copies this line."
+     },
+     {
+      "n": "6h",
+      "text": "Debts to pension or profit-sharing plans, and other similar debts",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 2 claim of this type; $0.00 if none. Form 106Sum line 9f copies this line."
+     },
+     {
+      "n": "6i",
+      "text": "Other. Add all other nonpriority unsecured claims. Write that amount here.",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed: sum of Total claim for every Part 2 claim whose type box is 'Other'; $0.00 if none."
+     },
+     {
+      "n": "6j",
+      "text": "Total. Add lines 6f through 6i.",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "computed and checked by the test: 6f + 6g + 6h + 6i. Equals the sum of Total claim over all Part 2 claims. Form 106Sum line 3b copies this line."
+     }
+    ],
+    "side": [
+     {
+      "text": "Total claims from Part 2",
+      "why": "side label at the left of lines 6f to 6j."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "form": "106Sum",
+ "source": "official_text/106Sum.txt (Official Form 106Sum, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106Sum",
+  "title": "Summary of Your Assets and Liabilities and Certain Statistical Information",
+  "page_format": "page {n} of {total}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line6": {
+   "rule": "exactly_one",
+   "why": "line 6"
+  },
+  "line7": {
+   "rule": "exactly_one",
+   "if_checked": "l6_yes",
+   "why": "line 7; answered only when line 6 is Yes (line 6 No ends the form)"
+  }
+ },
+ "formulas": [
+  "1c = 1a + 1b",
+  "total_liabilities = 2a + 3a + 3b",
+  "9g = 9a + 9b + 9c + 9d + 9e + 9f"
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106Sum"
+    },
+    {
+     "text": "Summary of Your Assets and Liabilities and Certain Statistical Information"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. Fill out all of your schedules first; then complete the information on this form. If you are filing amended schedules after you file your original forms, you must fill out a new Summary and check the box at the top of this page."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: Summarize Your Assets"
+    },
+    {
+     "text": "Your assets"
+    },
+    {
+     "text": "Value of what you own"
+    },
+    {
+     "n": "1",
+     "text": "Schedule A/B: Property (Official Form 106A/B)"
+    },
+    {
+     "n": "1a",
+     "text": "Copy line 55, Total real estate, from Schedule A/B",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "1b",
+     "text": "Copy line 62, Total personal property, from Schedule A/B",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "1c",
+     "text": "Copy line 63, Total of all property on Schedule A/B",
+     "answer": {
+      "kind": "money"
+     }
+    }
+   ]
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Summarize Your Liabilities"
+    },
+    {
+     "text": "Your liabilities"
+    },
+    {
+     "text": "Amount you owe"
+    },
+    {
+     "n": "2",
+     "text": "Schedule D: Creditors Who Have Claims Secured by Property (Official Form 106D)"
+    },
+    {
+     "n": "2a",
+     "text": "Copy the total you listed in Column A, Amount of claim, at the bottom of the last page of Part 1 of Schedule D",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "3",
+     "text": "Schedule E/F: Creditors Who Have Unsecured Claims (Official Form 106E/F)"
+    },
+    {
+     "n": "3a",
+     "text": "Copy the total claims from Part 1 (priority unsecured claims) from line 6e of Schedule E/F",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "3b",
+     "text": "Copy the total claims from Part 2 (nonpriority unsecured claims) from line 6j of Schedule E/F",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Your total liabilities",
+     "id": "total_liabilities",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "unnumbered total under line 3b: 2a + 3a + 3b"
+    }
+   ]
+  },
+  {
+   "name": "part3",
+   "items": [
+    {
+     "text": "Part 3: Summarize Your Income and Expenses"
+    },
+    {
+     "n": "4",
+     "text": "Schedule I: Your Income (Official Form 106I)",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Copy your combined monthly income from line 12 of Schedule I",
+     "parent": "4"
+    },
+    {
+     "n": "5",
+     "text": "Schedule J: Your Expenses (Official Form 106J)",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Copy your monthly expenses from line 22c of Schedule J",
+     "parent": "5"
+    }
+   ]
+  },
+  {
+   "name": "part4",
+   "items": [
+    {
+     "text": "Part 4: Answer These Questions for Administrative and Statistical Records",
+     "why": "first text on page 2; the official form breaks after line 5 (page 1 of 2)"
+    },
+    {
+     "n": "6",
+     "text": "Are you filing for bankruptcy under Chapters 7, 11, or 13?"
+    },
+    {
+     "text": "No. You have nothing to report on this part of the form. Check this box and submit this form to the court with your other schedules.",
+     "parent": "6",
+     "option": {
+      "group": "line6",
+      "id": "l6_no"
+     }
+    },
+    {
+     "text": "Yes",
+     "parent": "6",
+     "option": {
+      "group": "line6",
+      "id": "l6_yes"
+     }
+    },
+    {
+     "n": "7",
+     "text": "What kind of debt do you have?"
+    },
+    {
+     "text": "Your debts are primarily consumer debts. Consumer debts are those “incurred by an individual primarily for a personal, family, or household purpose.” 11 U.S.C. § 101(8). Fill out lines 8-9g for statistical purposes. 28 U.S.C. § 159.",
+     "parent": "7",
+     "option": {
+      "group": "line7",
+      "id": "l7_consumer"
+     }
+    },
+    {
+     "text": "Your debts are not primarily consumer debts. You have nothing to report on this part of the form. Check this box and submit this form to the court with your other schedules.",
+     "parent": "7",
+     "option": {
+      "group": "line7",
+      "id": "l7_not_consumer"
+     }
+    },
+    {
+     "n": "8",
+     "text": "From the Statement of Your Current Monthly Income: Copy your total current monthly income from Official Form 122A-1 Line 11; OR, Form 122B Line 11; OR, Form 122C-1 Line 14.",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9",
+     "text": "Copy the following special categories of claims from Part 4, line 6 of Schedule E/F:"
+    },
+    {
+     "text": "Total claim"
+    },
+    {
+     "text": "From Part 4 on Schedule E/F, copy the following:",
+     "parent": "9"
+    },
+    {
+     "n": "9a",
+     "text": "Domestic support obligations (Copy line 6a.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9b",
+     "text": "Taxes and certain other debts you owe the government. (Copy line 6b.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9c",
+     "text": "Claims for death or personal injury while you were intoxicated. (Copy line 6c.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9d",
+     "text": "Student loans. (Copy line 6f.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9e",
+     "text": "Obligations arising out of a separation agreement or divorce that you did not report as priority claims. (Copy line 6g.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9f",
+     "text": "Debts to pension or profit-sharing plans, and other similar debts. (Copy line 6h.)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    },
+    {
+     "n": "9g",
+     "text": "Total. Add lines 9a through 9f.",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l7_consumer"
+     }
+    }
+   ]
+  }
+ ]
+}

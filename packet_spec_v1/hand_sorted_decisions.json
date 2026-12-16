@@ -1,0 +1,756 @@
+[
+  {
+    "item": {
+      "form": "106C",
+      "slot": "lists",
+      "raw": "c.exemption_claims[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "c.exemption_claims",
+    "items": "c.exemption_claims"
+  },
+  {
+    "item": {
+      "form": "106D",
+      "slot": "lists",
+      "raw": "d.claims[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent d.claims -> d.answer",
+    "status": "updated",
+    "answer": "d.answer",
+    "items": "d.claims"
+  },
+  {
+    "item": {
+      "form": "106D",
+      "slot": "lists",
+      "raw": "d.notice_parties[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent d.notice_parties -> d.answer",
+    "status": "updated",
+    "answer": "d.answer",
+    "items": "d.notice_parties"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "lists",
+      "raw": "ef.priority_claims[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent ef.priority_claims -> ef.priority.answer",
+    "status": "updated",
+    "answer": "ef.priority.answer",
+    "items": "ef.priority_claims"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "lists",
+      "raw": "ef.nonpriority_claims[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent ef.nonpriority_claims -> ef.nonpriority.answer",
+    "status": "updated",
+    "answer": "ef.nonpriority.answer",
+    "items": "ef.nonpriority_claims"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "lists",
+      "raw": "ef.notice_parties[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "ef.notice_parties",
+    "items": "ef.notice_parties"
+  },
+  {
+    "item": {
+      "form": "106G",
+      "slot": "lists",
+      "raw": "g.contracts[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent g.contracts -> g.answer",
+    "status": "updated",
+    "answer": "g.answer",
+    "items": "g.contracts"
+  },
+  {
+    "item": {
+      "form": "106H",
+      "slot": "lists",
+      "raw": "h.codebtors[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent h.codebtors -> h.has_codebtors",
+    "status": "updated",
+    "answer": "h.has_codebtors",
+    "items": "h.codebtors"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "lists",
+      "raw": "sched_i.debtor.employers[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sched_i.debtor.employers -> sched_i.debtor.employment_status",
+    "status": "updated",
+    "answer": "sched_i.debtor.employment_status",
+    "items": "sched_i.debtor.employers"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "lists",
+      "raw": "sched_i.spouse.employers[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sched_i.spouse.employers -> sched_i.spouse.employment_status",
+    "status": "updated",
+    "answer": "sched_i.spouse.employment_status",
+    "items": "sched_i.spouse.employers"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "lists",
+      "raw": "sched_i.noncash_assistance[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "sched_i.noncash_assistance",
+    "items": "sched_i.noncash_assistance"
+  },
+  {
+    "item": {
+      "form": "106J",
+      "slot": "lists",
+      "raw": "sched_i.noncash_assistance[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "sched_i.noncash_assistance",
+    "items": "sched_i.noncash_assistance"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q5.cal_ytd[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q5.cal_ytd -> sofa.q5.answer",
+    "status": "updated",
+    "answer": "sofa.q5.answer",
+    "items": "sofa.q5.cal_ytd"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q5.cal_prior_1[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q5.cal_prior_1 -> sofa.q5.answer",
+    "status": "updated",
+    "answer": "sofa.q5.answer",
+    "items": "sofa.q5.cal_prior_1"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q5.cal_prior_2[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q5.cal_prior_2 -> sofa.q5.answer",
+    "status": "updated",
+    "answer": "sofa.q5.answer",
+    "items": "sofa.q5.cal_prior_2"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q6.payments[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q6.payments -> sofa.q6.paid_600_or_more",
+    "status": "updated",
+    "answer": "sofa.q6.paid_600_or_more",
+    "items": "sofa.q6.payments"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q13.recipients[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q13.recipients -> sofa.q13.answer",
+    "status": "updated",
+    "answer": "sofa.q13.answer",
+    "items": "sofa.q13.recipients"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q13.recipients[].gifts[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: nested per-item list (parent is the list item; no separate yes/no)",
+    "status": "confirmed_as_is",
+    "answer": "sofa.q13.recipients.gifts",
+    "items": "sofa.q13.recipients.gifts"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q14.charities[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q14.charities -> sofa.q14.answer",
+    "status": "updated",
+    "answer": "sofa.q14.answer",
+    "items": "sofa.q14.charities"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q14.charities[].contributions[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: nested per-item list (parent is the list item; no separate yes/no)",
+    "status": "confirmed_as_is",
+    "answer": "sofa.q14.charities.contributions",
+    "items": "sofa.q14.charities.contributions"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "lists",
+      "raw": "sofa.q27.businesses[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent sofa.q27.businesses -> sofa.q27.answer",
+    "status": "updated",
+    "answer": "sofa.q27.answer",
+    "items": "sofa.q27.businesses"
+  },
+  {
+    "item": {
+      "form": "108",
+      "slot": "lists",
+      "raw": "d.claims[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent d.claims -> d.answer",
+    "status": "updated",
+    "answer": "d.answer",
+    "items": "d.claims"
+  },
+  {
+    "item": {
+      "form": "108",
+      "slot": "lists",
+      "raw": "g.contracts[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "set answer parent g.contracts -> g.answer",
+    "status": "updated",
+    "answer": "g.answer",
+    "items": "g.contracts"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "lists",
+      "raw": "cmi.debtor.other_sources[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "cmi.debtor.other_sources",
+    "items": "cmi.debtor.other_sources"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "lists",
+      "raw": "cmi.spouse.other_sources[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "cmi.spouse.other_sources",
+    "items": "cmi.spouse.other_sources"
+  },
+  {
+    "item": {
+      "form": "EDVA-cscredit",
+      "slot": "lists",
+      "raw": "parties[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "parties",
+    "items": "parties"
+  },
+  {
+    "item": {
+      "form": "EDVA-matrix",
+      "slot": "lists",
+      "raw": "parties[]",
+      "reason": "answer path guessed; confirm yes/no parent"
+    },
+    "action": "confirmed: list itself is the indicator (no separate yes/no parent)",
+    "status": "confirmed_as_is",
+    "answer": "parties",
+    "items": "parties"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "required",
+      "raw": "debtor.name.first",
+      "reason": "duplicate"
+    },
+    "action": "dropped: already expanded by converter; uniqueItems rejects dupes",
+    "status": "dropped"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "required",
+      "raw": "debtor.name.middle",
+      "reason": "duplicate"
+    },
+    "action": "dropped: already expanded by converter; uniqueItems rejects dupes",
+    "status": "dropped"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "required",
+      "raw": "debtor.name.last",
+      "reason": "duplicate"
+    },
+    "action": "dropped: already expanded by converter; uniqueItems rejects dupes",
+    "status": "dropped"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "required",
+      "raw": "debtor.name.suffix",
+      "reason": "duplicate"
+    },
+    "action": "dropped: already expanded by converter; uniqueItems rejects dupes",
+    "status": "dropped"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "blocks",
+      "raw": "counseling.within_180_days: meta.planned_filing_date - counseling.certificate_date <= 180 days; else BLOCK generate",
+      "reason": "unparseable / prose"
+    },
+    "action": "block with check:counseling_within_180_days",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "101",
+      "slot": "cross_checks",
+      "raw": "['line 18 bucket from live creditor count', 'line 19 bucket from A/B line 63', 'line 20 bucket from 106Sum total liabilities', 'line 16 / 107 Q6 / 106Sum 7 all follow the ONE accepted judgments.debt_character']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:form101_line_buckets",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106C",
+      "slot": "cross_checks",
+      "raw": "[\"every exemption claim references an existing A/B item; value_copy == that item's value\"]",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:exemption_claims_reference_ab",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106D",
+      "slot": "cross_checks",
+      "raw": "['Column B == referenced A/B value (or shown mismatch must be resolved)', 'Column C == max(0, A - B)']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:d_column_math",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "conditional",
+      "raw": "duplicate_detector.pairs not empty",
+      "reason": "unparseable"
+    },
+    "action": "block with check:duplicate_detector_pairs",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "judgments",
+      "raw": "judgments.possible_duplicates  [when duplicate_detector.pairs not empty]",
+      "reason": "unparseable when"
+    },
+    "action": "judgment with when (detector); real condition is the check",
+    "status": "judgment"
+  },
+  {
+    "item": {
+      "form": "106E/F",
+      "slot": "cross_checks",
+      "raw": "['priority_split amounts sum to total_claim', 'claims sorted alphabetically by creditor name', 'every Part 3 notice points to a listed claim', 'possible duplicates flagged; none hidden']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:ef_claim_integrity",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106H",
+      "slot": "blocks",
+      "raw": "sofa.q3_consistency: if sofa.q3.answer == yes then cp.lived_in_cp_state_8y must be yes and cp.spouse_lived_with_you must be yes; if cp.spouse_lived_with_you == yes then sofa.q3.answer must be yes; mismatch BLOCKs 107 and 106H",
+      "reason": "unparseable / prose"
+    },
+    "action": "block with check:q3_cp_consistency",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "blocks",
+      "raw": "sched_i.debtor.business_statement_attached: if net_rental_business != 0 the packet must include a statement of gross receipts, expenses, and net; BLOCK until supplied (v1 has no builder)",
+      "reason": "unparseable / prose"
+    },
+    "action": "manual:business_statement_v1",
+    "status": "manual"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "blocks",
+      "raw": "sched_i.spouse.business_statement_attached: if net_rental_business != 0 the packet must include a statement of gross receipts, expenses, and net; BLOCK until supplied (v1 has no builder)",
+      "reason": "unparseable / prose"
+    },
+    "action": "manual:business_statement_v1",
+    "status": "manual"
+  },
+  {
+    "item": {
+      "form": "106I",
+      "slot": "cross_checks",
+      "raw": "['line 12 == 106J 23a == 106Sum 4', 'Schedule I, 122A-1, and 107 Q4 code paths stay separate (no copying across periods)']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:i_j_sum_equality",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106J",
+      "slot": "cross_checks",
+      "raw": "['rent figure changes J line 4, 22a, 22c, 23b, 23c and 106Sum line 5 only']",
+      "reason": "not auto-converted"
+    },
+    "action": "manual:rent_figure_scope",
+    "status": "manual"
+  },
+  {
+    "item": {
+      "form": "106Sum",
+      "slot": "cross_checks",
+      "raw": "['1a/1b/1c == A/B 55/62/63', '2a == D Column A last-page total', '3a == E/F 6e', '3b == E/F 6j', '4 == I line 12', '5 == J line 22c', '8 == 122A-1 line 11 (consumer box only)', '9a-9f == E/F 6a,6b,6c,6f,6g,6h']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:sum_rollups",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "106Dec",
+      "slot": "blocks",
+      "raw": "No official 106Dec blank in hand: wording lock cannot be pinned (BLOCK until uploaded)",
+      "reason": "unparseable / prose"
+    },
+    "action": "requires_assets:form_106Dec_blank + block (placeholder sha256)",
+    "status": "requires_assets"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "blocks",
+      "raw": "sofa.q27_consistency: answer == yes requires at least one box == yes; answer == no requires all five boxes == no; any mismatch BLOCKs 107",
+      "reason": "unparseable / prose"
+    },
+    "action": "block with check:q27_consistency",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "blocks",
+      "raw": "sofa.q3_consistency: if sofa.q3.answer == yes then cp.lived_in_cp_state_8y must be yes and cp.spouse_lived_with_you must be yes; if cp.spouse_lived_with_you == yes then sofa.q3.answer must be yes; mismatch BLOCKs 107 and 106H",
+      "reason": "unparseable / prose"
+    },
+    "action": "block with check:q3_cp_consistency",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "107",
+      "slot": "cross_checks",
+      "raw": "['Q6 branch follows judgments.debt_character', 'Q3 follows cp.* answers', 'preparer question == preparer.paid_non_attorney']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:q6_q3_preparer",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "108",
+      "slot": "generate_when",
+      "raw": "always generated; Part 1 rows from d.claims, Part 2 rows from g.contracts where contract_kind == personal_property_lease; empty parts print as blank rows",
+      "reason": "not auto-converted"
+    },
+    "action": "set generate:always (empty parts print as blank rows)",
+    "status": "schema"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "conditional",
+      "raw": "any(cmi.debtor.unemployment) > 0",
+      "reason": "unparseable"
+    },
+    "action": "block with check:unemployment_gt0_debtor",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "conditional",
+      "raw": "household.include_spouse_income == true and any(cmi.spouse.unemployment) > 0",
+      "reason": "unparseable"
+    },
+    "action": "block with check:unemployment_gt0_spouse",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "blocks",
+      "raw": "means_test.line14: 12b <= 13 -> 14a and box 1; 12b > 13 -> 14b and box 2 and Form 122A-2 required (BLOCK in v1)",
+      "reason": "unparseable / prose"
+    },
+    "action": "block with check:means_test_line14",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "blocks",
+      "raw": "122A-1 blank pinned 28 Sep 2026: Official Form 122A-1 (12/19), sha256 555618ee62800998658dbc9ec8c19da24308b8296b6782e4cabc12e9560a11ea; superseded B 22A1 12/14 retired to form_122A1_blank_SUPERSEDED_B22A1_1214.pdf",
+      "reason": "unparseable / prose"
+    },
+    "action": "assets:form_122A1_blank + requires_assets",
+    "status": "assets"
+  },
+  {
+    "item": {
+      "form": "122A-1",
+      "slot": "blocks",
+      "raw": "judgments.debt_character accepted as not primarily consumer -> Form 122A-1Supp path; 122A-1Supp blank not in hand (BLOCK)",
+      "reason": "unparseable / prose"
+    },
+    "action": "manual:122a1supp_not_in_hand",
+    "status": "manual"
+  },
+  {
+    "item": {
+      "form": "122A-2",
+      "slot": "blocks",
+      "raw": "Form 122A-2 not built in v1 and no blank in hand (BLOCK whenever required)",
+      "reason": "unparseable / prose"
+    },
+    "action": "manual:122a2_not_built_v1",
+    "status": "manual"
+  },
+  {
+    "item": {
+      "form": "122A-2",
+      "slot": "generate_when",
+      "raw": "means_test.line14 == 14b",
+      "reason": "not auto-converted"
+    },
+    "action": "set generate:when + generate_when eq means_test.line14 == 14b",
+    "status": "schema"
+  },
+  {
+    "item": {
+      "form": "121",
+      "slot": "generate",
+      "raw": "never",
+      "reason": "not auto-converted"
+    },
+    "action": "set generate:never",
+    "status": "schema"
+  },
+  {
+    "item": {
+      "form": "121",
+      "slot": "output",
+      "raw": "instruction sheet only (hand-fill at clerk with the card in hand)",
+      "reason": "not auto-converted"
+    },
+    "action": "set output",
+    "status": "schema"
+  },
+  {
+    "item": {
+      "form": "121",
+      "slot": "stored_fields",
+      "raw": "[]",
+      "reason": "not auto-converted"
+    },
+    "action": "set stored_fields:[]",
+    "status": "schema"
+  },
+  {
+    "item": {
+      "form": "EDVA-cscredit",
+      "slot": "cross_checks",
+      "raw": "[\"In re name == header.debtor_name; chapter == 7; case no from meta.case_number ('none' prints blank); signature and date left blank.\"]",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:cscredit_header",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "EDVA-matrix",
+      "slot": "cross_checks",
+      "raw": "['Matrix party set == union of parties on D (claims + Part 2), E/F (Parts 1, 2, 3), G, H codebtors.', 'Each entry: name line, then street or P.O. Box on line 2, then city/state/ZIP; single column; two blank lines between entries.', 'No account numbers and no dollar amounts anywhere in the matrix.']",
+      "reason": "not auto-converted"
+    },
+    "action": "cross_check:matrix_party_set_and_format",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "Missing != No. Missing != $0. An absent answer_id blocks every form it maps to.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:missing_not_default",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "sworn_yn == not-yet-reviewed blocks the form. money.status == not-yet-reviewed blocks. text_or_none.status == not-yet-reviewed blocks.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:not_yet_reviewed_blocks",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "Every judgment in scope must have status == accepted. Door B (meta.filing_mode == door_b_lawyer): accepted_by.role must be lawyer.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:judgments_accepted",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "The tool never writes a default into a judgment. A judgment with no accepted_by is not-yet-reviewed.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:judgment_no_default",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "A 'yes' parent requires at least one list item, and every required field of every item (rules under each form: each_item).",
+      "reason": "prose"
+    },
+    "action": "packet_block check:yes_parent_requires_items",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "A 'no' parent requires the list to be empty. A 'no' with items is a contradiction and blocks.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:no_parent_empty_list",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "Any blocks_generate_if condition that is true blocks the whole packet (unsupported v1 branch).",
+      "reason": "prose"
+    },
+    "action": "packet_block check:blocks_generate_if",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "No full SSN: any 9-digit SSN-shaped string anywhere in answers.json blocks the packet (verifier regex; schema allows last4 only).",
+      "reason": "prose"
+    },
+    "action": "packet_block check:no_full_ssn",
+    "status": "check"
+  },
+  {
+    "item": {
+      "form": "_global",
+      "slot": "global_rules",
+      "raw": "A failed form produces no PDF and no zip. No 'close enough'.",
+      "reason": "prose"
+    },
+    "action": "packet_block check:no_pdf_on_failure",
+    "status": "check"
+  }
+]

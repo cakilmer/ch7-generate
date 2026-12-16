@@ -1,0 +1,953 @@
+{
+ "form": "106C",
+ "source": "official_text/106C.txt (Official Form 106C, 04/25)",
+ "footer": {
+  "form_label": "Official Form 106C",
+  "title": "Schedule C: The Property You Claim as Exempt",
+  "page_format": "page {n} of {total}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1; check one only, even if your spouse is filing with you"
+  },
+  "p1r1_amount": {
+   "rule": "exactly_one",
+   "why": "line 2, row 1: check only one box for each exemption"
+  },
+  "p1r2_amount": {
+   "rule": "exactly_one",
+   "why": "line 2, row 2: check only one box for each exemption"
+  },
+  "p1r3_amount": {
+   "rule": "exactly_one",
+   "why": "line 2, row 3: check only one box for each exemption"
+  },
+  "line3": {
+   "rule": "exactly_one",
+   "why": "line 3"
+  },
+  "line3a": {
+   "rule": "exactly_one",
+   "if_checked": "l3_yes",
+   "why": "line 3 follow-up; answered only when line 3 is Yes"
+  },
+  "p2r1_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 1: check only one box for each exemption"
+  },
+  "p2r2_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 2: check only one box for each exemption"
+  },
+  "p2r3_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 3: check only one box for each exemption"
+  },
+  "p2r4_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 4: check only one box for each exemption"
+  },
+  "p2r5_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 5: check only one box for each exemption"
+  },
+  "p2r6_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 6: check only one box for each exemption"
+  },
+  "p2r7_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 7: check only one box for each exemption"
+  },
+  "p2r8_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 8: check only one box for each exemption"
+  },
+  "p2r9_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 9: check only one box for each exemption"
+  },
+  "p2r10_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 10: check only one box for each exemption"
+  },
+  "p2r11_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 11: check only one box for each exemption"
+  },
+  "p2r12_amount": {
+   "rule": "exactly_one",
+   "why": "Part 2: Additional Page, row 12: check only one box for each exemption"
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106C"
+    },
+    {
+     "text": "Schedule C: The Property You Claim as Exempt"
+    },
+    {
+     "text": "04/25"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. Using the property you listed on Schedule A/B: Property (Official Form 106A/B) as your source, list the property that you claim as exempt. If more space is needed, fill out and attach to this page as many copies of Part 2: Additional Page as necessary. On the top of any additional pages, write your name and case number (if known)."
+    },
+    {
+     "text": "For each item of property you claim as exempt, you must specify the amount of the exemption you claim. One way of doing so is to state a specific dollar amount as exempt. Alternatively, you may claim the full fair market value of the property being exempted up to the amount of any applicable statutory limit. Some exemptions—such as those for health aids, rights to receive certain benefits, and tax-exempt retirement funds—may be unlimited in dollar amount. However, if you claim an exemption of 100% of fair market value under a law that limits the exemption to a particular dollar amount and the value of the property is determined to exceed that amount, your exemption would be limited to the applicable statutory amount."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: Identify the Property You Claim as Exempt"
+    },
+    {
+     "n": "1",
+     "text": "Which set of exemptions are you claiming? Check one only, even if your spouse is filing with you."
+    },
+    {
+     "text": "You are claiming state and federal nonbankruptcy exemptions. 11 U.S.C. § 522(b)(3)",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_state"
+     }
+    },
+    {
+     "text": "You are claiming federal exemptions. 11 U.S.C. § 522(b)(2)",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_federal"
+     }
+    },
+    {
+     "n": "2",
+     "text": "For any property you list on Schedule A/B that you claim as exempt, fill in the information below."
+    }
+   ]
+  },
+  {
+   "name": "line2_rows",
+   "repeat": {
+    "unit": "exemption_row",
+    "row_key": "row",
+    "emit": "one row per claimed item, in the order claimed; do not draw a row that has no item",
+    "row_requires": [
+     "brief description",
+     "line from Schedule A/B",
+     "current value",
+     "exactly one amount box",
+     "specific law"
+    ],
+    "dollar_box": "the official label beside the first box is a bare $. Draw that $ as its own word just right of the box, then the amount as a separate word without a second dollar sign (for example: $ 5,000.00). The amount is required when this box is checked and must be absent when it is not.",
+    "rows_shown": 3,
+    "overflow": "part2_rows"
+   },
+   "why": "the repeating exemption rows under line 2. The official page 1 shows exactly 3 rows. Row 1 is required (a Schedule C with nothing claimed is refused); rows 2 and 3 are drawn only when there is a 2nd and 3rd claimed item. A 4th item and later go to Part 2: Additional Page.",
+   "columns": {
+    "property": [
+     {
+      "text": "Brief description of the property and line on Schedule A/B that lists this property"
+     },
+     {
+      "text": "Brief description:",
+      "row": 1,
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 1,
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Brief description:",
+      "row": 2,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 2,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 3,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 3,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     }
+    ],
+    "value": [
+     {
+      "text": "Current value of the portion you own",
+      "id": "p1_value",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "column answer: one dollar amount per drawn row, each written as a single token such as $1,200.00. The rows carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a row that has no value."
+     },
+     {
+      "text": "Copy the value from Schedule A/B",
+      "parent": "p1_value"
+     }
+    ],
+    "amount": [
+     {
+      "text": "Amount of the exemption you claim"
+     },
+     {
+      "text": "Check only one box for each exemption."
+     },
+     {
+      "text": "$",
+      "row": 1,
+      "option": {
+       "group": "p1r1_amount",
+       "id": "p1r1_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r1_dollar"
+      }
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 1,
+      "option": {
+       "group": "p1r1_amount",
+       "id": "p1r1_fmv"
+      }
+     },
+     {
+      "text": "$",
+      "row": 2,
+      "option": {
+       "group": "p1r2_amount",
+       "id": "p1r2_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r2_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 2,
+      "option": {
+       "group": "p1r2_amount",
+       "id": "p1r2_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 3,
+      "option": {
+       "group": "p1r3_amount",
+       "id": "p1r3_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r3_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 3,
+      "option": {
+       "group": "p1r3_amount",
+       "id": "p1r3_fmv"
+      },
+      "optional": true
+     }
+    ],
+    "laws": [
+     {
+      "text": "Specific laws that allow exemption",
+      "id": "p1_laws",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "column answer: the citation for each drawn row, written on that row's lines. The rows carry no official text in this column, so the test can only confirm that at least one citation is present; the draw function must refuse a row that has no law."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line3",
+   "items": [
+    {
+     "n": "3",
+     "text": "Are you claiming a homestead exemption of more than $214,000?"
+    },
+    {
+     "text": "(Subject to adjustment on 4/01/28 and every 3 years after that for cases filed on or after the date of adjustment.)",
+     "parent": "3"
+    },
+    {
+     "text": "No",
+     "parent": "3",
+     "option": {
+      "group": "line3",
+      "id": "l3_no"
+     }
+    },
+    {
+     "text": "Yes. Did you acquire the property covered by the exemption within 1,215 days before you filed this case?",
+     "parent": "3",
+     "option": {
+      "group": "line3",
+      "id": "l3_yes"
+     }
+    },
+    {
+     "text": "No",
+     "parent": "3",
+     "option": {
+      "group": "line3a",
+      "id": "l3a_no"
+     }
+    },
+    {
+     "text": "Yes",
+     "parent": "3",
+     "option": {
+      "group": "line3a",
+      "id": "l3a_yes"
+     }
+    }
+   ]
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Additional Page",
+     "optional": true,
+     "why": "first text on page 2 after the continuation header; the official form breaks after line 3 (page 1 of __). Drawn only when more than 3 items are claimed."
+    }
+   ]
+  },
+  {
+   "name": "part2_rows",
+   "repeat": {
+    "unit": "exemption_row",
+    "row_key": "row",
+    "emit": "one row per claimed item, in the order claimed; do not draw a row that has no item",
+    "row_requires": [
+     "brief description",
+     "line from Schedule A/B",
+     "current value",
+     "exactly one amount box",
+     "specific law"
+    ],
+    "dollar_box": "the official label beside the first box is a bare $. Draw that $ as its own word just right of the box, then the amount as a separate word without a second dollar sign (for example: $ 5,000.00). The amount is required when this box is checked and must be absent when it is not.",
+    "rows_shown": 12,
+    "overflow": "another copy of Part 2: Additional Page"
+   },
+   "why": "continuation of the line 2 rows; every item here is optional because the page exists only when a 4th claimed item exists. The official Additional Page shows exactly 12 rows, so this file covers 3 + 12 = 15 claimed items. A 16th item needs a further copy of Part 2: Additional Page (the form says to attach as many copies as necessary); this file does not list a second copy, so the test as written cannot check one. Column wording is copied from the Additional Page, where 'Check only one box for each exemption' has no closing period.",
+   "columns": {
+    "property": [
+     {
+      "text": "Brief description of the property and line on Schedule A/B that lists this property",
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 1,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 1,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 2,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 2,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 3,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 3,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 4,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 4,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 5,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 5,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 6,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 6,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 7,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 7,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 8,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 8,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 9,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 9,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 10,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 10,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 11,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 11,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Brief description:",
+      "row": 12,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     },
+     {
+      "text": "Line from Schedule A/B:",
+      "row": 12,
+      "answer": {
+       "kind": "text"
+      },
+      "optional": true
+     }
+    ],
+    "value": [
+     {
+      "text": "Current value of the portion you own",
+      "id": "p2_value",
+      "answer": {
+       "kind": "money"
+      },
+      "why": "column answer: one dollar amount per drawn row, each written as a single token such as $1,200.00. The rows carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a row that has no value.",
+      "optional": true
+     },
+     {
+      "text": "Copy the value from Schedule A/B",
+      "parent": "p2_value",
+      "optional": true
+     }
+    ],
+    "amount": [
+     {
+      "text": "Amount of the exemption you claim",
+      "optional": true
+     },
+     {
+      "text": "Check only one box for each exemption",
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 1,
+      "option": {
+       "group": "p2r1_amount",
+       "id": "p2r1_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r1_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 1,
+      "option": {
+       "group": "p2r1_amount",
+       "id": "p2r1_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 2,
+      "option": {
+       "group": "p2r2_amount",
+       "id": "p2r2_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r2_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 2,
+      "option": {
+       "group": "p2r2_amount",
+       "id": "p2r2_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 3,
+      "option": {
+       "group": "p2r3_amount",
+       "id": "p2r3_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r3_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 3,
+      "option": {
+       "group": "p2r3_amount",
+       "id": "p2r3_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 4,
+      "option": {
+       "group": "p2r4_amount",
+       "id": "p2r4_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r4_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 4,
+      "option": {
+       "group": "p2r4_amount",
+       "id": "p2r4_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 5,
+      "option": {
+       "group": "p2r5_amount",
+       "id": "p2r5_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r5_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 5,
+      "option": {
+       "group": "p2r5_amount",
+       "id": "p2r5_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 6,
+      "option": {
+       "group": "p2r6_amount",
+       "id": "p2r6_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r6_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 6,
+      "option": {
+       "group": "p2r6_amount",
+       "id": "p2r6_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 7,
+      "option": {
+       "group": "p2r7_amount",
+       "id": "p2r7_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r7_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 7,
+      "option": {
+       "group": "p2r7_amount",
+       "id": "p2r7_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 8,
+      "option": {
+       "group": "p2r8_amount",
+       "id": "p2r8_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r8_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 8,
+      "option": {
+       "group": "p2r8_amount",
+       "id": "p2r8_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 9,
+      "option": {
+       "group": "p2r9_amount",
+       "id": "p2r9_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r9_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 9,
+      "option": {
+       "group": "p2r9_amount",
+       "id": "p2r9_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 10,
+      "option": {
+       "group": "p2r10_amount",
+       "id": "p2r10_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r10_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 10,
+      "option": {
+       "group": "p2r10_amount",
+       "id": "p2r10_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 11,
+      "option": {
+       "group": "p2r11_amount",
+       "id": "p2r11_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r11_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 11,
+      "option": {
+       "group": "p2r11_amount",
+       "id": "p2r11_fmv"
+      },
+      "optional": true
+     },
+     {
+      "text": "$",
+      "row": 12,
+      "option": {
+       "group": "p2r12_amount",
+       "id": "p2r12_dollar"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p2r12_dollar"
+      },
+      "optional": true
+     },
+     {
+      "text": "100% of fair market value, up to any applicable statutory limit",
+      "row": 12,
+      "option": {
+       "group": "p2r12_amount",
+       "id": "p2r12_fmv"
+      },
+      "optional": true
+     }
+    ],
+    "laws": [
+     {
+      "text": "Specific laws that allow exemption",
+      "id": "p2_laws",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "column answer: the citation for each drawn row, written on that row's lines. The rows carry no official text in this column, so the test can only confirm that at least one citation is present; the draw function must refuse a row that has no law.",
+      "optional": true
+     }
+    ]
+   }
+  }
+ ]
+}

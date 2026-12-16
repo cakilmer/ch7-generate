@@ -1,0 +1,2428 @@
+{
+ "form": "101",
+ "source": "official_text/101.txt (Official Form 101, 06/24)",
+ "footer": {
+  "form_label": "Official Form 101",
+  "title": "Voluntary Petition for Individuals Filing for Bankruptcy",
+  "page_format": "page {n}",
+  "why": "official 101.txt footer is \"Official Form 101  Voluntary Petition for Individuals Filing for Bankruptcy  page N\" on every page, with no \"of N\". The redraw numbers its own pages. Continuation header (\"Debtor 1 ... Case number (if known)\" plus the First Name / Middle Name / Last Name row) and the Print / Save As... / Add Attachment / Reset buttons are furniture and are not listed."
+ },
+ "groups": {
+  "caption_amended": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original filing."
+  },
+  "caption_chapter": {
+   "rule": "exactly_one",
+   "why": "caption chapter boxes from meta.chapter. Refuse if meta.chapter is not exactly one of \"7\", \"11\", \"12\", \"13\". Must match group chapter (line 7)."
+  },
+  "venue_d1": {
+   "rule": "exactly_one",
+   "why": "line 6, Debtor 1 (venue.basis)."
+  },
+  "venue_d2": {
+   "rule": "any",
+   "why": "line 6, Debtor 2; no key; solo filing; leave blank."
+  },
+  "chapter": {
+   "rule": "exactly_one",
+   "why": "line 7 from meta.chapter; same value as caption_chapter."
+  },
+  "fee": {
+   "rule": "exactly_one",
+   "why": "line 8 (fee.method)."
+  },
+  "prior_cases": {
+   "rule": "exactly_one",
+   "why": "line 9 No or Yes (prior_cases.answer)."
+  },
+  "related_cases": {
+   "rule": "exactly_one",
+   "why": "line 10 No or Yes (related_cases.answer)."
+  },
+  "rents": {
+   "rule": "exactly_one",
+   "why": "line 11 No or Yes (residence.rents)."
+  },
+  "eviction": {
+   "rule": "exactly_one",
+   "if_checked": "rents_yes",
+   "why": "line 11 nested No or Yes (residence.eviction_judgment); blank unless rents_yes."
+  },
+  "sole_prop": {
+   "rule": "exactly_one",
+   "why": "line 12 No or Yes (sole_prop.answer)."
+  },
+  "sole_prop_type": {
+   "rule": "exactly_one",
+   "if_checked": "sole_prop_yes",
+   "why": "line 12 business type; blank unless sole_prop_yes."
+  },
+  "small_business": {
+   "rule": "exactly_one",
+   "why": "line 13, derived from meta.chapter; refuse Chapter 11 (no key)."
+  },
+  "hazard": {
+   "rule": "exactly_one",
+   "why": "line 14 No or Yes (hazard.answer)."
+  },
+  "counseling_d1": {
+   "rule": "exactly_one",
+   "why": "line 15 Debtor 1 main choice (counseling.status)."
+  },
+  "counseling_d1_reason": {
+   "rule": "exactly_one",
+   "if_checked": "counseling_d1_not_required",
+   "why": "line 15 Debtor 1 reason; blank unless counseling_d1_not_required."
+  },
+  "counseling_d2": {
+   "rule": "any",
+   "why": "line 15 Debtor 2; no key; solo filing; leave blank."
+  },
+  "counseling_d2_reason": {
+   "rule": "any",
+   "why": "line 15 Debtor 2 reason; no key; leave blank."
+  },
+  "debts_16a": {
+   "rule": "exactly_one",
+   "why": "line 16a (judgments.debt_character)."
+  },
+  "debts_16b": {
+   "rule": "exactly_one",
+   "if_checked": "debts_16a_no",
+   "why": "line 16b; blank unless debts_16a_no."
+  },
+  "ch7": {
+   "rule": "exactly_one",
+   "why": "line 17 first No or Yes, derived from meta.chapter."
+  },
+  "funds": {
+   "rule": "exactly_one",
+   "if_checked": "ch7_yes",
+   "why": "line 17 nested No or Yes (judgments.funds_available); blank unless ch7_yes."
+  },
+  "creditors": {
+   "rule": "exactly_one",
+   "why": "line 18 (judgments.creditors_bucket). Value is the id of the checked box; exactly one."
+  },
+  "assets": {
+   "rule": "exactly_one",
+   "why": "line 19 (judgments.assets_bucket). Value is the id of the checked box; exactly one."
+  },
+  "liabilities": {
+   "rule": "exactly_one",
+   "why": "line 20 (judgments.liabilities_bucket). Value is the id of the checked box; exactly one."
+  },
+  "aware_serious": {
+   "rule": "exactly_one",
+   "why": "pro se page (pro_se.aware_serious). Checked only when the page is drawn."
+  },
+  "aware_fraud": {
+   "rule": "exactly_one",
+   "why": "pro se page (pro_se.aware_fraud)."
+  },
+  "preparer": {
+   "rule": "exactly_one",
+   "why": "pro se page, paid non-attorney No or Yes (preparer.paid_non_attorney). Refuse if neither \"no\" nor \"yes\"."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "why": "Conventions in this file: (1) an option-type key's value is the id of the box it checks (for meta.chapter the value is \"7\", \"11\", \"12\" or \"13\"; for no/yes keys \"no\" or \"yes\"). Where one value checks a parent and a child box, the value is the child id and the parent box follows. (2) Label-value layout: each caption owns the value drawn on its own row(s), from the caption's row to the row before the next official text in the same column, as the test requires. (3) Underscores are drawn as lines, never as words.",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106H/106Dec: the district is the answer drawn after the colon, from the same shared caption source. No new answer key. The \"__________ District of __________\" fragment in 101.txt is fill-in layout, not a separate label."
+     },
+     {
+      "text": "Case number (If known):",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown. Copied as written in 101.txt (capital I, colon)."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Chapter you are filing under:"
+     },
+     {
+      "text": "Chapter 7",
+      "option": {
+       "group": "caption_chapter",
+       "id": "caption_ch7"
+      },
+      "why": "meta.chapter = \"7\". Must match line 7."
+     },
+     {
+      "text": "Chapter 11",
+      "option": {
+       "group": "caption_chapter",
+       "id": "caption_ch11"
+      },
+      "why": "meta.chapter = \"11\". Must match line 7."
+     },
+     {
+      "text": "Chapter 12",
+      "option": {
+       "group": "caption_chapter",
+       "id": "caption_ch12"
+      },
+      "why": "meta.chapter = \"12\". Must match line 7."
+     },
+     {
+      "text": "Chapter 13",
+      "option": {
+       "group": "caption_chapter",
+       "id": "caption_ch13"
+      },
+      "why": "meta.chapter = \"13\". Must match line 7."
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption_amended",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing; not checked on an original filing. The official text wraps \"amended filing\" to a second row; one item."
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 101"
+    },
+    {
+     "text": "Voluntary Petition for Individuals Filing for Bankruptcy"
+    },
+    {
+     "text": "06/24"
+    },
+    {
+     "text": "The bankruptcy forms use you and Debtor 1 to refer to a debtor filing alone. A married couple may file a bankruptcy case together-called a joint case-and in joint cases, these forms use you to ask for information from both debtors. For example, if a form asks, “Do you own a car,” the answer would be yes if either debtor owns a car. When information is needed about the spouses separately, the form uses Debtor 1 and Debtor 2 to distinguish between them. In joint cases, one of the spouses must report information as Debtor 1 and the other as Debtor 2. The same person must be Debtor 1 in all of the forms.",
+     "why": "the two official em dashes (U+2014, around \"called a joint case\") are drawn as plain hyphens per the closed decision, with no spaces added. Curly double quotes (U+201C/U+201D) copied as written."
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, attach a separate sheet to this form. On the top of any additional pages, write your name and case number (if known). Answer every question."
+    }
+   ]
+  },
+  {
+   "name": "part1_heading",
+   "items": [
+    {
+     "text": "Part 1: Identify Yourself",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "part1_about",
+   "columns": {
+    "d1": [
+     {
+      "text": "About Debtor 1:"
+     }
+    ],
+    "d2": [
+     {
+      "text": "About Debtor 2 (Spouse Only in a Joint Case):"
+     }
+    ]
+   }
+  },
+  {
+   "name": "line1",
+   "columns": {
+    "label": [
+     {
+      "n": "1",
+      "text": "Your full name"
+     },
+     {
+      "text": "Write the name that is on your government-issued picture identification (for example, your driver’s license or passport).",
+      "why": "official right single quote (U+2019) copied as written."
+     },
+     {
+      "text": "Bring your picture identification to your meeting with the trustee."
+     }
+    ],
+    "d1": [
+     {
+      "text": "First name",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.first (required)."
+     },
+     {
+      "text": "Middle name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "debtor.name.middle; may be blank."
+     },
+     {
+      "text": "Last name",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.last (required)."
+     },
+     {
+      "text": "Suffix (Sr., Jr., II, III)",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "debtor.name.suffix if present; may be blank."
+     }
+    ],
+    "d2": [
+     {
+      "text": "First name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Middle name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Last name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Suffix (Sr., Jr., II, III)",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line2",
+   "columns": {
+    "label": [
+     {
+      "n": "2",
+      "text": "All other names you have used in the last 8 years"
+     },
+     {
+      "text": "Include your married or maiden names and any assumed, trade names and doing business as names."
+     },
+     {
+      "text": "Do NOT list the name of any separate legal entity such as a corporation, partnership, or LLC that is not filing this petition."
+     }
+    ],
+    "d1": [
+     {
+      "text": "First name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 1 of debtor.other_names.items[] (first); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "Middle name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 1 of debtor.other_names.items[] (middle); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "Last name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 1 of debtor.other_names.items[] (last); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "First name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 2 of debtor.other_names.items[] (first); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "Middle name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 2 of debtor.other_names.items[] (middle); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "Last name",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 2 of debtor.other_names.items[] (last); drawn only when debtor.other_names.answer = yes. Line 2 has no No/Yes box on the official form, so none is drawn; when no, the line is left blank."
+     },
+     {
+      "text": "Business name (if applicable)",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 1 of debtor.business_names.items[] (name); drawn only when debtor.business_names.answer = yes. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "Business name (if applicable)",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 2 of debtor.business_names.items[] (name); drawn only when debtor.business_names.answer = yes. No No/Yes box on the official form; when no, left blank."
+     }
+    ],
+    "d2": [
+     {
+      "text": "First name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Middle name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Last name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "First name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Middle name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Last name",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Business name (if applicable)",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "Business name (if applicable)",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line3",
+   "why": "Line 3 draws only debtor.ssn_or_itin_last4 (exactly 4 digits). Never a full SSN. The official \"xxx [en dash] xx [en dash]\" (U+2013) is drawn as the words \"xxx - xx -\" (plain hyphens, official spacing), then the 4 digits as one separate word on the same row. Both rows are kind free because which row is used depends on debtor.ssn_or_itin_kind; a missing last 4 is caught by the refusal rule (not exactly 4 digits).",
+   "columns": {
+    "label": [
+     {
+      "n": "3",
+      "text": "Only the last 4 digits of your Social Security number or federal Individual Taxpayer Identification number (ITIN)"
+     }
+    ],
+    "d1": [
+     {
+      "text": "xxx - xx -",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "SSN row. When debtor.ssn_or_itin_kind = ssn, draw debtor.ssn_or_itin_last4 right after the last hyphen on this row. Otherwise blank."
+     },
+     {
+      "text": "OR"
+     },
+     {
+      "text": "9 xx - xx -",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "ITIN row. When debtor.ssn_or_itin_kind = itin, draw debtor.ssn_or_itin_last4 right after the last hyphen on this row. Otherwise blank."
+     }
+    ],
+    "d2": [
+     {
+      "text": "xxx - xx -",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "OR"
+     },
+     {
+      "text": "9 xx - xx -",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "page2_about",
+   "columns": {
+    "d1": [
+     {
+      "text": "About Debtor 1:"
+     }
+    ],
+    "d2": [
+     {
+      "text": "About Debtor 2 (Spouse Only in a Joint Case):"
+     }
+    ]
+   }
+  },
+  {
+   "name": "line4",
+   "columns": {
+    "label": [
+     {
+      "n": "4",
+      "text": "Your Employer Identification Number (EIN), if any."
+     }
+    ],
+    "d1": [
+     {
+      "text": "EIN",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 1 of debtor.eins.items[] (ein); drawn only when debtor.eins.answer = yes, written NN-NNNNNNN with a plain hyphen. The en dash (U+2013) inside the official EIN blank is part of the blank template and is not drawn as a separate word. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "EIN",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "entry 2 of debtor.eins.items[] (ein); drawn only when debtor.eins.answer = yes, written NN-NNNNNNN with a plain hyphen. The en dash (U+2013) inside the official EIN blank is part of the blank template and is not drawn as a separate word. No No/Yes box on the official form; when no, left blank."
+     }
+    ],
+    "d2": [
+     {
+      "text": "EIN",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "EIN",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line5",
+   "columns": {
+    "label": [
+     {
+      "n": "5",
+      "text": "Where you live"
+     }
+    ],
+    "d1": [
+     {
+      "text": "Number Street",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "street part of debtor.home_address (the official second street line is part of this caption's rows)."
+     },
+     {
+      "text": "City",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "city part of debtor.home_address."
+     },
+     {
+      "text": "State",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "state part of debtor.home_address."
+     },
+     {
+      "text": "ZIP Code",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "zip part of debtor.home_address."
+     },
+     {
+      "text": "County",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "no answer key for county in the closed spec (debtor.home_address is street, city, state, zip). Drawn blank. Flagged for review."
+     },
+     {
+      "text": "If your mailing address is different from the one above, fill it in here. Note that the court will send any notices to you at this mailing address."
+     },
+     {
+      "text": "Number Street",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "mailing address street; drawn only when debtor.mailing_address_different = yes. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "P.O. Box",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "mailing address P.O. box; drawn only when debtor.mailing_address_different = yes. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "City",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "mailing address city; drawn only when debtor.mailing_address_different = yes. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "State",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "mailing address state; drawn only when debtor.mailing_address_different = yes. No No/Yes box on the official form; when no, left blank."
+     },
+     {
+      "text": "ZIP Code",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "mailing address zip; drawn only when debtor.mailing_address_different = yes. No No/Yes box on the official form; when no, left blank."
+     }
+    ],
+    "d2": [
+     {
+      "text": "If Debtor 2 lives at a different address:"
+     },
+     {
+      "text": "Number Street",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "City",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "State",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "ZIP Code",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "County",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "If Debtor 2’s mailing address is different from yours, fill it in here. Note that the court will send any notices to this mailing address.",
+      "why": "official right single quote (U+2019) copied as written."
+     },
+     {
+      "text": "Number Street",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "P.O. Box",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "City",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "State",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     },
+     {
+      "text": "ZIP Code",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line6",
+   "columns": {
+    "label": [
+     {
+      "n": "6",
+      "text": "Why you are choosing this district to file for bankruptcy"
+     }
+    ],
+    "d1": [
+     {
+      "text": "Check one:"
+     },
+     {
+      "text": "Over the last 180 days before filing this petition, I have lived in this district longer than in any other district.",
+      "option": {
+       "group": "venue_d1",
+       "id": "venue_d1_180_days"
+      },
+      "why": "venue.basis = venue_d1_180_days."
+     },
+     {
+      "text": "I have another reason. Explain. (See 28 U.S.C. § 1408.)",
+      "option": {
+       "group": "venue_d1",
+       "id": "venue_d1_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "venue_d1_other"
+      },
+      "why": "venue.basis = venue_d1_other. The explanation is drawn on this option's rows, but the closed spec has no answer key for the explanation text: refuse this value until the human adds one. When not checked, the explanation lines stay empty."
+     }
+    ],
+    "d2": [
+     {
+      "text": "Check one:"
+     },
+     {
+      "text": "Over the last 180 days before filing this petition, I have lived in this district longer than in any other district.",
+      "option": {
+       "group": "venue_d2",
+       "id": "venue_d2_180_days"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "I have another reason. Explain. (See 28 U.S.C. § 1408.)",
+      "option": {
+       "group": "venue_d2",
+       "id": "venue_d2_other"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_heading",
+   "items": [
+    {
+     "text": "Part 2: Tell the Court About Your Bankruptcy Case",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "line7",
+   "columns": {
+    "label": [
+     {
+      "n": "7",
+      "text": "The chapter of the Bankruptcy Code you are choosing to file under"
+     }
+    ],
+    "main": [
+     {
+      "text": "Check one. (For a brief description of each, see Notice Required by 11 U.S.C. § 342(b) for Individuals Filing for Bankruptcy (Form 2010)). Also, go to the top of page 1 and check the appropriate box.",
+      "why": "\"page 1\" here is official text, not a footer."
+     },
+     {
+      "text": "Chapter 7",
+      "option": {
+       "group": "chapter",
+       "id": "ch_7"
+      },
+      "why": "meta.chapter = \"7\". Same value as the caption box."
+     },
+     {
+      "text": "Chapter 11",
+      "option": {
+       "group": "chapter",
+       "id": "ch_11"
+      },
+      "why": "meta.chapter = \"11\"."
+     },
+     {
+      "text": "Chapter 12",
+      "option": {
+       "group": "chapter",
+       "id": "ch_12"
+      },
+      "why": "meta.chapter = \"12\"."
+     },
+     {
+      "text": "Chapter 13",
+      "option": {
+       "group": "chapter",
+       "id": "ch_13"
+      },
+      "why": "meta.chapter = \"13\"."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line8",
+   "columns": {
+    "label": [
+     {
+      "n": "8",
+      "text": "How you will pay the fee"
+     }
+    ],
+    "main": [
+     {
+      "text": "I will pay the entire fee when I file my petition. Please check with the clerk’s office in your local court for more details about how you may pay. Typically, if you are paying the fee yourself, you may pay with cash, cashier’s check, or money order. If your attorney is submitting your payment on your behalf, your attorney may pay with a credit card or check with a pre-printed address.",
+      "option": {
+       "group": "fee",
+       "id": "fee_full"
+      },
+      "why": "fee.method = fee_full. Right single quotes (U+2019) copied as written; \"pre-printed\" already has a plain hyphen."
+     },
+     {
+      "text": "I need to pay the fee in installments. If you choose this option, sign and attach the Application for Individuals to Pay The Filing Fee in Installments (Official Form 103A).",
+      "option": {
+       "group": "fee",
+       "id": "fee_installments"
+      },
+      "why": "fee.method = fee_installments. Form 103A is the human's to file."
+     },
+     {
+      "text": "I request that my fee be waived (You may request this option only if you are filing for Chapter 7. By law, a judge may, but is not required to, waive your fee, and may do so only if your income is less than 150% of the official poverty line that applies to your family size and you are unable to pay the fee in installments). If you choose this option, you must fill out the Application to Have the Chapter 7 Filing Fee Waived (Official Form 103B) and file it with your petition.",
+      "option": {
+       "group": "fee",
+       "id": "fee_waiver"
+      },
+      "why": "fee.method = fee_waiver. Form 103B is the human's to file."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line9",
+   "why": "prior_cases.items[] sub-field names are not given in the closed spec; values are described here by the form's own captions.",
+   "columns": {
+    "label": [
+     {
+      "n": "9",
+      "text": "Have you filed for bankruptcy within the last 8 years?"
+     }
+    ],
+    "main": [
+     {
+      "text": "No",
+      "option": {
+       "group": "prior_cases",
+       "id": "prior_no"
+      },
+      "why": "prior_cases.answer = no. Refuse if prior_cases.items[] is present."
+     },
+     {
+      "text": "Yes.",
+      "option": {
+       "group": "prior_cases",
+       "id": "prior_yes"
+      },
+      "why": "prior_cases.answer = yes. Entry 1 of prior_cases.items[] is drawn on this row."
+     },
+     {
+      "text": "District",
+      "answer": {
+       "kind": "text",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[0] district; drawn only when Yes is checked."
+     },
+     {
+      "text": "When",
+      "answer": {
+       "kind": "text",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[0] filing date, MM/DD/YYYY; drawn only when Yes is checked."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "text",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[0] case number; drawn only when Yes is checked."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the When underline. Plain \"/\" as written."
+     },
+     {
+      "text": "District",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[1] (if any) district; drawn only when Yes is checked."
+     },
+     {
+      "text": "When",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[1] (if any) filing date, MM/DD/YYYY; drawn only when Yes is checked."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[1] (if any) case number; drawn only when Yes is checked."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the When underline. Plain \"/\" as written."
+     },
+     {
+      "text": "District",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[2] (if any) district; drawn only when Yes is checked."
+     },
+     {
+      "text": "When",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[2] (if any) filing date, MM/DD/YYYY; drawn only when Yes is checked."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free",
+       "if_checked": "prior_yes"
+      },
+      "why": "prior_cases.items[2] (if any) case number; drawn only when Yes is checked."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the When underline. Plain \"/\" as written."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line10",
+   "why": "related_cases.items[] sub-field names are not given in the closed spec; values are described here by the form's own captions.",
+   "columns": {
+    "label": [
+     {
+      "n": "10",
+      "text": "Are any bankruptcy cases pending or being filed by a spouse who is not filing this case with you, or by a business partner, or by an affiliate?"
+     }
+    ],
+    "main": [
+     {
+      "text": "No",
+      "option": {
+       "group": "related_cases",
+       "id": "related_no"
+      },
+      "why": "related_cases.answer = no. Refuse if related_cases.items[] is present."
+     },
+     {
+      "text": "Yes.",
+      "option": {
+       "group": "related_cases",
+       "id": "related_yes"
+      },
+      "why": "related_cases.answer = yes. Entry 1 of related_cases.items[] starts on this row."
+     },
+     {
+      "text": "Debtor",
+      "answer": {
+       "kind": "text",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[0] debtor name; drawn only when Yes is checked."
+     },
+     {
+      "text": "Relationship to you",
+      "answer": {
+       "kind": "text",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[0] relationship; drawn only when Yes is checked."
+     },
+     {
+      "text": "District",
+      "answer": {
+       "kind": "text",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[0] district; drawn only when Yes is checked."
+     },
+     {
+      "text": "When",
+      "answer": {
+       "kind": "text",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[0] filing date, MM/DD/YYYY; drawn only when Yes is checked."
+     },
+     {
+      "text": "Case number, if known",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[0] case number; may be blank even when Yes."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the When underline. Plain \"/\" as written."
+     },
+     {
+      "text": "Debtor",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[1] (if any) debtor name; drawn only when Yes is checked."
+     },
+     {
+      "text": "Relationship to you",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[1] (if any) relationship; drawn only when Yes is checked."
+     },
+     {
+      "text": "District",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[1] (if any) district; drawn only when Yes is checked."
+     },
+     {
+      "text": "When",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[1] (if any) filing date, MM/DD/YYYY; drawn only when Yes is checked."
+     },
+     {
+      "text": "Case number, if known",
+      "answer": {
+       "kind": "free",
+       "if_checked": "related_yes"
+      },
+      "why": "related_cases.items[1] (if any) case number; may be blank even when Yes."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the When underline. Plain \"/\" as written."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line11",
+   "columns": {
+    "label": [
+     {
+      "n": "11",
+      "text": "Do you rent your residence?"
+     }
+    ],
+    "main": [
+     {
+      "text": "No. Go to line 12.",
+      "option": {
+       "group": "rents",
+       "id": "rents_no"
+      },
+      "why": "residence.rents = no. Refuse if residence.eviction_judgment is present. \"12.\" here is official text inside this option, not a numbered label."
+     },
+     {
+      "text": "Yes. Has your landlord obtained an eviction judgment against you?",
+      "option": {
+       "group": "rents",
+       "id": "rents_yes"
+      },
+      "why": "residence.rents = yes; then residence.eviction_judgment is required."
+     },
+     {
+      "text": "No. Go to line 12.",
+      "option": {
+       "group": "eviction",
+       "id": "eviction_no"
+      },
+      "why": "residence.eviction_judgment = no. Only when rents_yes is checked."
+     },
+     {
+      "text": "Yes. Fill out Initial Statement About an Eviction Judgment Against You (Form 101A) and file it as part of this bankruptcy petition.",
+      "option": {
+       "group": "eviction",
+       "id": "eviction_yes"
+      },
+      "why": "residence.eviction_judgment = yes. Form 101A is the human's to file."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_heading",
+   "items": [
+    {
+     "text": "Part 3: Report About Any Businesses You Own as a Sole Proprietor",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "line12",
+   "columns": {
+    "label": [
+     {
+      "n": "12",
+      "text": "Are you a sole proprietor of any full- or part-time business?",
+      "why": "\"full-\" and \"part-time\" use plain hyphens as written."
+     },
+     {
+      "text": "A sole proprietorship is a business you operate as an individual, and is not a separate legal entity such as a corporation, partnership, or LLC."
+     },
+     {
+      "text": "If you have more than one sole proprietorship, use a separate sheet and attach it to this petition."
+     }
+    ],
+    "main": [
+     {
+      "text": "No. Go to Part 4.",
+      "option": {
+       "group": "sole_prop",
+       "id": "sole_prop_no"
+      },
+      "why": "sole_prop.answer = no. Refuse if sole_prop.items[] is present. \"4.\" is official text inside this option."
+     },
+     {
+      "text": "Yes. Name and location of business",
+      "option": {
+       "group": "sole_prop",
+       "id": "sole_prop_yes"
+      },
+      "why": "sole_prop.answer = yes."
+     },
+     {
+      "text": "Name of business, if any",
+      "answer": {
+       "kind": "free",
+       "if_checked": "sole_prop_yes"
+      },
+      "why": "sole_prop.items[0] business name; may be blank; drawn only when sole_prop_yes is checked. Sub-field names are not given in the closed spec."
+     },
+     {
+      "text": "Number Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "sole_prop_yes"
+      },
+      "why": "sole_prop.items[0] street; drawn only when sole_prop_yes is checked. Sub-field names are not given in the closed spec."
+     },
+     {
+      "text": "City",
+      "answer": {
+       "kind": "text",
+       "if_checked": "sole_prop_yes"
+      },
+      "why": "sole_prop.items[0] city; drawn only when sole_prop_yes is checked. Sub-field names are not given in the closed spec."
+     },
+     {
+      "text": "State",
+      "answer": {
+       "kind": "text",
+       "if_checked": "sole_prop_yes"
+      },
+      "why": "sole_prop.items[0] state; drawn only when sole_prop_yes is checked. Sub-field names are not given in the closed spec."
+     },
+     {
+      "text": "ZIP Code",
+      "answer": {
+       "kind": "text",
+       "if_checked": "sole_prop_yes"
+      },
+      "why": "sole_prop.items[0] zip; drawn only when sole_prop_yes is checked. Sub-field names are not given in the closed spec."
+     },
+     {
+      "text": "Check the appropriate box to describe your business:"
+     },
+     {
+      "text": "Health Care Business (as defined in 11 U.S.C. § 101(27A))",
+      "option": {
+       "group": "sole_prop_type",
+       "id": "biz_health_care"
+      },
+      "why": "business type of sole_prop.items[0]; box value is this id."
+     },
+     {
+      "text": "Single Asset Real Estate (as defined in 11 U.S.C. § 101(51B))",
+      "option": {
+       "group": "sole_prop_type",
+       "id": "biz_single_asset_real_estate"
+      },
+      "why": "business type of sole_prop.items[0]."
+     },
+     {
+      "text": "Stockbroker (as defined in 11 U.S.C. § 101(53A))",
+      "option": {
+       "group": "sole_prop_type",
+       "id": "biz_stockbroker"
+      },
+      "why": "business type of sole_prop.items[0]."
+     },
+     {
+      "text": "Commodity Broker (as defined in 11 U.S.C. § 101(6))",
+      "option": {
+       "group": "sole_prop_type",
+       "id": "biz_commodity_broker"
+      },
+      "why": "business type of sole_prop.items[0]."
+     },
+     {
+      "text": "None of the above",
+      "option": {
+       "group": "sole_prop_type",
+       "id": "biz_none"
+      },
+      "why": "business type of sole_prop.items[0]."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line13",
+   "why": "No answer key for line 13 in the closed spec. Derived from meta.chapter (no new key): when meta.chapter is not \"11\", check sb_not_ch11. When meta.chapter is \"11\", there is no key for small-business status: refuse until the human adds one.",
+   "columns": {
+    "label": [
+     {
+      "n": "13",
+      "text": "Are you filing under Chapter 11 of the Bankruptcy Code, and are you a small business debtor?"
+     },
+     {
+      "text": "For a definition of small business debtor, see 11 U.S.C. § 101(51D)."
+     }
+    ],
+    "main": [
+     {
+      "text": "If you are filing under Chapter 11, the court must know whether you are a small business debtor so that it can set appropriate deadlines. If you indicate that you are a small business debtor, you must attach your most recent balance sheet, statement of operations, cash-flow statement, and federal income tax return or if any of these documents do not exist, follow the procedure in 11 U.S.C. § 1116(1)(B)."
+     },
+     {
+      "text": "No. I am not filing under Chapter 11.",
+      "option": {
+       "group": "small_business",
+       "id": "sb_not_ch11"
+      },
+      "why": "checked when meta.chapter is not \"11\". \"11.\" is official text inside this option."
+     },
+     {
+      "text": "No. I am filing under Chapter 11, but I am NOT a small business debtor according to the definition in the Bankruptcy Code.",
+      "option": {
+       "group": "small_business",
+       "id": "sb_ch11_not_small"
+      },
+      "why": "Chapter 11 only; no key; refuse."
+     },
+     {
+      "text": "Yes. I am filing under Chapter 11, I am a small business debtor according to the definition in the Bankruptcy Code, and I do not choose to proceed under Subchapter V of Chapter 11.",
+      "option": {
+       "group": "small_business",
+       "id": "sb_small_no_subv"
+      },
+      "why": "Chapter 11 only; no key; refuse."
+     },
+     {
+      "text": "Yes. I am filing under Chapter 11, I am a small business debtor according to the definition in the Bankruptcy Code, and I choose to proceed under Subchapter V of Chapter 11.",
+      "option": {
+       "group": "small_business",
+       "id": "sb_small_subv"
+      },
+      "why": "Chapter 11 only; no key; refuse."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part4_heading",
+   "items": [
+    {
+     "text": "Part 4: Report if You Own or Have Any Hazardous Property or Any Property That Needs Immediate Attention",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "line14",
+   "columns": {
+    "label": [
+     {
+      "n": "14",
+      "text": "Do you own or have any property that poses or is alleged to pose a threat of imminent and identifiable hazard to public health or safety? Or do you own any property that needs immediate attention?"
+     },
+     {
+      "text": "For example, do you own perishable goods, or livestock that must be fed, or a building that needs urgent repairs?"
+     }
+    ],
+    "main": [
+     {
+      "text": "No",
+      "option": {
+       "group": "hazard",
+       "id": "hazard_no"
+      },
+      "why": "hazard.answer = no. Refuse if any hazard.* value is present."
+     },
+     {
+      "text": "Yes. What is the hazard?",
+      "option": {
+       "group": "hazard",
+       "id": "hazard_yes"
+      },
+      "answer": {
+       "kind": "free",
+       "if_checked": "hazard_yes"
+      },
+      "why": "hazard.answer = yes. hazard.what_hazard is drawn on this option's rows; may be blank if the property only needs immediate attention."
+     },
+     {
+      "text": "If immediate attention is needed, why is it needed?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "hazard_yes"
+      },
+      "why": "hazard.why_urgent; drawn only when hazard_yes is checked; may be blank."
+     },
+     {
+      "text": "Where is the property?",
+      "why": "question only; the location is drawn on the captions below."
+     },
+     {
+      "text": "Number Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "hazard_yes"
+      },
+      "why": "street part of hazard.location; drawn only when hazard_yes is checked."
+     },
+     {
+      "text": "City",
+      "answer": {
+       "kind": "text",
+       "if_checked": "hazard_yes"
+      },
+      "why": "city part of hazard.location."
+     },
+     {
+      "text": "State",
+      "answer": {
+       "kind": "text",
+       "if_checked": "hazard_yes"
+      },
+      "why": "state part of hazard.location."
+     },
+     {
+      "text": "ZIP Code",
+      "answer": {
+       "kind": "text",
+       "if_checked": "hazard_yes"
+      },
+      "why": "zip part of hazard.location."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part5_heading",
+   "items": [
+    {
+     "text": "Part 5: Explain Your Efforts to Receive a Briefing About Credit Counseling",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "part5_about",
+   "columns": {
+    "d1": [
+     {
+      "text": "About Debtor 1:"
+     }
+    ],
+    "d2": [
+     {
+      "text": "About Debtor 2 (Spouse Only in a Joint Case):"
+     }
+    ]
+   }
+  },
+  {
+   "name": "line15",
+   "columns": {
+    "label": [
+     {
+      "n": "15",
+      "text": "Tell the court whether you have received a briefing about credit counseling."
+     },
+     {
+      "text": "The law requires that you receive a briefing about credit counseling before you file for bankruptcy. You must truthfully check one of the following choices. If you cannot do so, you are not eligible to file."
+     },
+     {
+      "text": "If you file anyway, the court can dismiss your case, you will lose whatever filing fee you paid, and your creditors can begin collection activities again."
+     }
+    ],
+    "d1": [
+     {
+      "text": "You must check one:"
+     },
+     {
+      "text": "I received a briefing from an approved credit counseling agency within the 180 days before I filed this bankruptcy petition, and I received a certificate of completion.",
+      "option": {
+       "group": "counseling_d1",
+       "id": "counseling_d1_cert"
+      },
+      "why": "counseling.status = counseling_d1_cert."
+     },
+     {
+      "text": "Attach a copy of the certificate and the payment plan, if any, that you developed with the agency."
+     },
+     {
+      "text": "I received a briefing from an approved credit counseling agency within the 180 days before I filed this bankruptcy petition, but I do not have a certificate of completion.",
+      "option": {
+       "group": "counseling_d1",
+       "id": "counseling_d1_no_cert"
+      },
+      "why": "counseling.status = counseling_d1_no_cert."
+     },
+     {
+      "text": "Within 14 days after you file this bankruptcy petition, you MUST file a copy of the certificate and payment plan, if any."
+     },
+     {
+      "text": "I certify that I asked for credit counseling services from an approved agency, but was unable to obtain those services during the 7 days after I made my request, and exigent circumstances merit a 30-day temporary waiver of the requirement.",
+      "option": {
+       "group": "counseling_d1",
+       "id": "counseling_d1_waiver"
+      },
+      "why": "counseling.status = counseling_d1_waiver. The separate explanation sheet is the human's to attach."
+     },
+     {
+      "text": "To ask for a 30-day temporary waiver of the requirement, attach a separate sheet explaining what efforts you made to obtain the briefing, why you were unable to obtain it before you filed for bankruptcy, and what exigent circumstances required you to file this case."
+     },
+     {
+      "text": "Your case may be dismissed if the court is dissatisfied with your reasons for not receiving a briefing before you filed for bankruptcy."
+     },
+     {
+      "text": "If the court is satisfied with your reasons, you must still receive a briefing within 30 days after you file."
+     },
+     {
+      "text": "You must file a certificate from the approved agency, along with a copy of the payment plan you developed, if any. If you do not do so, your case may be dismissed."
+     },
+     {
+      "text": "Any extension of the 30-day deadline is granted only for cause and is limited to a maximum of 15 days."
+     },
+     {
+      "text": "I am not required to receive a briefing about credit counseling because of:",
+      "option": {
+       "group": "counseling_d1",
+       "id": "counseling_d1_not_required"
+      },
+      "why": "checked when counseling.status is counseling_d1_incapacity, counseling_d1_disability or counseling_d1_active_duty; exactly one reason box below is then checked."
+     },
+     {
+      "text": "Incapacity.",
+      "option": {
+       "group": "counseling_d1_reason",
+       "id": "counseling_d1_incapacity"
+      },
+      "why": "counseling.status = counseling_d1_incapacity (also checks counseling_d1_not_required)."
+     },
+     {
+      "text": "I have a mental illness or a mental deficiency that makes me incapable of realizing or making rational decisions about finances."
+     },
+     {
+      "text": "Disability.",
+      "option": {
+       "group": "counseling_d1_reason",
+       "id": "counseling_d1_disability"
+      },
+      "why": "counseling.status = counseling_d1_disability (also checks counseling_d1_not_required)."
+     },
+     {
+      "text": "My physical disability causes me to be unable to participate in a briefing in person, by phone, or through the internet, even after I reasonably tried to do so."
+     },
+     {
+      "text": "Active duty.",
+      "option": {
+       "group": "counseling_d1_reason",
+       "id": "counseling_d1_active_duty"
+      },
+      "why": "counseling.status = counseling_d1_active_duty (also checks counseling_d1_not_required)."
+     },
+     {
+      "text": "I am currently on active military duty in a military combat zone."
+     },
+     {
+      "text": "If you believe you are not required to receive a briefing about credit counseling, you must file a motion for waiver of credit counseling with the court."
+     }
+    ],
+    "d2": [
+     {
+      "text": "You must check one:"
+     },
+     {
+      "text": "I received a briefing from an approved credit counseling agency within the 180 days before I filed this bankruptcy petition, and I received a certificate of completion.",
+      "option": {
+       "group": "counseling_d2",
+       "id": "counseling_d2_cert"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "Attach a copy of the certificate and the payment plan, if any, that you developed with the agency."
+     },
+     {
+      "text": "I received a briefing from an approved credit counseling agency within the 180 days before I filed this bankruptcy petition, but I do not have a certificate of completion.",
+      "option": {
+       "group": "counseling_d2",
+       "id": "counseling_d2_no_cert"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "Within 14 days after you file this bankruptcy petition, you MUST file a copy of the certificate and payment plan, if any."
+     },
+     {
+      "text": "I certify that I asked for credit counseling services from an approved agency, but was unable to obtain those services during the 7 days after I made my request, and exigent circumstances merit a 30-day temporary waiver of the requirement.",
+      "option": {
+       "group": "counseling_d2",
+       "id": "counseling_d2_waiver"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "To ask for a 30-day temporary waiver of the requirement, attach a separate sheet explaining what efforts you made to obtain the briefing, why you were unable to obtain it before you filed for bankruptcy, and what exigent circumstances required you to file this case."
+     },
+     {
+      "text": "Your case may be dismissed if the court is dissatisfied with your reasons for not receiving a briefing before you filed for bankruptcy."
+     },
+     {
+      "text": "If the court is satisfied with your reasons, you must still receive a briefing within 30 days after you file."
+     },
+     {
+      "text": "You must file a certificate from the approved agency, along with a copy of the payment plan you developed, if any. If you do not do so, your case may be dismissed."
+     },
+     {
+      "text": "Any extension of the 30-day deadline is granted only for cause and is limited to a maximum of 15 days."
+     },
+     {
+      "text": "I am not required to receive a briefing about credit counseling because of:",
+      "option": {
+       "group": "counseling_d2",
+       "id": "counseling_d2_not_required"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "Incapacity.",
+      "option": {
+       "group": "counseling_d2_reason",
+       "id": "counseling_d2_incapacity"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "I have a mental illness or a mental deficiency that makes me incapable of realizing or making rational decisions about finances."
+     },
+     {
+      "text": "Disability.",
+      "option": {
+       "group": "counseling_d2_reason",
+       "id": "counseling_d2_disability"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "My physical disability causes me to be unable to participate in a briefing in person, by phone, or through the internet, even after I reasonably tried to do so."
+     },
+     {
+      "text": "Active duty.",
+      "option": {
+       "group": "counseling_d2_reason",
+       "id": "counseling_d2_active_duty"
+      },
+      "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
+     },
+     {
+      "text": "I am currently on active military duty in a military combat zone."
+     },
+     {
+      "text": "If you believe you are not required to receive a briefing about credit counseling, you must file a motion for waiver of credit counseling with the court."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part6_heading",
+   "items": [
+    {
+     "text": "Part 6: Answer These Questions for Reporting Purposes",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "line16",
+   "why": "judgments.debt_character value is the id of the deciding box: debts_16a_yes (consumer); debts_16b_yes (business; 16a No is checked too); debts_16b_no (neither; 16a No is checked too, and 16c needs a description). The closed spec has no key for the 16c description: refuse debts_16b_no until the human adds one. \"16b.\", \"16c.\" and \"17.\" inside the options are official text, not numbered labels.",
+   "columns": {
+    "label": [
+     {
+      "n": "16",
+      "text": "What kind of debts do you have?"
+     }
+    ],
+    "main": [
+     {
+      "n": "16a",
+      "text": "Are your debts primarily consumer debts? Consumer debts are defined in 11 U.S.C. § 101(8) as “incurred by an individual primarily for a personal, family, or household purpose.”",
+      "why": "curly double quotes (U+201C/U+201D) copied as written."
+     },
+     {
+      "text": "No. Go to line 16b.",
+      "option": {
+       "group": "debts_16a",
+       "id": "debts_16a_no"
+      },
+      "why": "checked when judgments.debt_character is debts_16b_yes or debts_16b_no."
+     },
+     {
+      "text": "Yes. Go to line 17.",
+      "option": {
+       "group": "debts_16a",
+       "id": "debts_16a_yes"
+      },
+      "why": "judgments.debt_character = debts_16a_yes."
+     },
+     {
+      "n": "16b",
+      "text": "Are your debts primarily business debts? Business debts are debts that you incurred to obtain money for a business or investment or through the operation of the business or investment."
+     },
+     {
+      "text": "No. Go to line 16c.",
+      "option": {
+       "group": "debts_16b",
+       "id": "debts_16b_no"
+      },
+      "why": "judgments.debt_character = debts_16b_no. Only when debts_16a_no is checked."
+     },
+     {
+      "text": "Yes. Go to line 17.",
+      "option": {
+       "group": "debts_16b",
+       "id": "debts_16b_yes"
+      },
+      "why": "judgments.debt_character = debts_16b_yes. Only when debts_16a_no is checked."
+     },
+     {
+      "n": "16c",
+      "text": "State the type of debts you owe that are not consumer debts or business debts.",
+      "answer": {
+       "kind": "text",
+       "if_checked": "debts_16b_no"
+      },
+      "why": "drawn only when debts_16b_no is checked. No answer key exists in the closed spec; see block why."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line17",
+   "why": "The first No/Yes is derived from meta.chapter (no new key): ch7_yes when meta.chapter = \"7\", else ch7_no. The nested No/Yes is judgments.funds_available, value funds_no or funds_yes, only when ch7_yes is checked. Refuse a funds_available value when meta.chapter is not \"7\".",
+   "columns": {
+    "label": [
+     {
+      "n": "17",
+      "text": "Are you filing under Chapter 7?"
+     },
+     {
+      "text": "Do you estimate that after any exempt property is excluded and administrative expenses are paid that funds will be available for distribution to unsecured creditors?"
+     }
+    ],
+    "main": [
+     {
+      "text": "No. I am not filing under Chapter 7. Go to line 18.",
+      "option": {
+       "group": "ch7",
+       "id": "ch7_no"
+      },
+      "why": "checked when meta.chapter is not \"7\". \"7.\" and \"18.\" are official text inside this option."
+     },
+     {
+      "text": "Yes. I am filing under Chapter 7. Do you estimate that after any exempt property is excluded and administrative expenses are paid that funds will be available to distribute to unsecured creditors?",
+      "option": {
+       "group": "ch7",
+       "id": "ch7_yes"
+      },
+      "why": "checked when meta.chapter = \"7\". Wording differs from the label column (\"to distribute\" vs \"for distribution\"); both copied as written."
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "funds",
+       "id": "funds_no"
+      },
+      "why": "judgments.funds_available = funds_no."
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "funds",
+       "id": "funds_yes"
+      },
+      "why": "judgments.funds_available = funds_yes."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line18",
+   "why": "Line 18: answer key judgments.creditors_bucket. Its value is the id of the one checked box, taken from the creditors bucket ids below (no new ids). Group is exactly_one because the official form says \"Answer every question\".",
+   "columns": {
+    "label": [
+     {
+      "n": "18",
+      "text": "How many creditors do you estimate that you owe?"
+     }
+    ],
+    "c1": [
+     {
+      "text": "1-49",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_1_49"
+      },
+      "why": "judgments.creditors_bucket = creditors_1_49."
+     },
+     {
+      "text": "50-99",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_50_99"
+      },
+      "why": "judgments.creditors_bucket = creditors_50_99."
+     },
+     {
+      "text": "100-199",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_100_199"
+      },
+      "why": "judgments.creditors_bucket = creditors_100_199."
+     },
+     {
+      "text": "200-999",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_200_999"
+      },
+      "why": "judgments.creditors_bucket = creditors_200_999."
+     }
+    ],
+    "c2": [
+     {
+      "text": "1,000-5,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_1000_5000"
+      },
+      "why": "judgments.creditors_bucket = creditors_1000_5000."
+     },
+     {
+      "text": "5,001-10,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_5001_10000"
+      },
+      "why": "judgments.creditors_bucket = creditors_5001_10000."
+     },
+     {
+      "text": "10,001-25,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_10001_25000"
+      },
+      "why": "judgments.creditors_bucket = creditors_10001_25000."
+     }
+    ],
+    "c3": [
+     {
+      "text": "25,001-50,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_25001_50000"
+      },
+      "why": "judgments.creditors_bucket = creditors_25001_50000."
+     },
+     {
+      "text": "50,001-100,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_50001_100000"
+      },
+      "why": "judgments.creditors_bucket = creditors_50001_100000."
+     },
+     {
+      "text": "More than 100,000",
+      "option": {
+       "group": "creditors",
+       "id": "creditors_over_100000"
+      },
+      "why": "judgments.creditors_bucket = creditors_over_100000."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line19",
+   "why": "Line 19: answer key judgments.assets_bucket. Its value is the id of the one checked box, taken from the assets bucket ids below (no new ids). Group is exactly_one because the official form says \"Answer every question\".",
+   "columns": {
+    "label": [
+     {
+      "n": "19",
+      "text": "How much do you estimate your assets to be worth?"
+     }
+    ],
+    "c1": [
+     {
+      "text": "$0-$50,000",
+      "option": {
+       "group": "assets",
+       "id": "assets_0_50k"
+      },
+      "why": "judgments.assets_bucket = assets_0_50k."
+     },
+     {
+      "text": "$50,001-$100,000",
+      "option": {
+       "group": "assets",
+       "id": "assets_50k_100k"
+      },
+      "why": "judgments.assets_bucket = assets_50k_100k."
+     },
+     {
+      "text": "$100,001-$500,000",
+      "option": {
+       "group": "assets",
+       "id": "assets_100k_500k"
+      },
+      "why": "judgments.assets_bucket = assets_100k_500k."
+     },
+     {
+      "text": "$500,001-$1 million",
+      "option": {
+       "group": "assets",
+       "id": "assets_500k_1m"
+      },
+      "why": "judgments.assets_bucket = assets_500k_1m."
+     }
+    ],
+    "c2": [
+     {
+      "text": "$1,000,001-$10 million",
+      "option": {
+       "group": "assets",
+       "id": "assets_1m_10m"
+      },
+      "why": "judgments.assets_bucket = assets_1m_10m."
+     },
+     {
+      "text": "$10,000,001-$50 million",
+      "option": {
+       "group": "assets",
+       "id": "assets_10m_50m"
+      },
+      "why": "judgments.assets_bucket = assets_10m_50m."
+     },
+     {
+      "text": "$50,000,001-$100 million",
+      "option": {
+       "group": "assets",
+       "id": "assets_50m_100m"
+      },
+      "why": "judgments.assets_bucket = assets_50m_100m."
+     },
+     {
+      "text": "$100,000,001-$500 million",
+      "option": {
+       "group": "assets",
+       "id": "assets_100m_500m"
+      },
+      "why": "judgments.assets_bucket = assets_100m_500m."
+     }
+    ],
+    "c3": [
+     {
+      "text": "$500,000,001-$1 billion",
+      "option": {
+       "group": "assets",
+       "id": "assets_500m_1b"
+      },
+      "why": "judgments.assets_bucket = assets_500m_1b."
+     },
+     {
+      "text": "$1,000,000,001-$10 billion",
+      "option": {
+       "group": "assets",
+       "id": "assets_1b_10b"
+      },
+      "why": "judgments.assets_bucket = assets_1b_10b."
+     },
+     {
+      "text": "$10,000,000,001-$50 billion",
+      "option": {
+       "group": "assets",
+       "id": "assets_10b_50b"
+      },
+      "why": "judgments.assets_bucket = assets_10b_50b."
+     },
+     {
+      "text": "More than $50 billion",
+      "option": {
+       "group": "assets",
+       "id": "assets_over_50b"
+      },
+      "why": "judgments.assets_bucket = assets_over_50b."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line20",
+   "why": "Line 20: answer key judgments.liabilities_bucket. Its value is the id of the one checked box, taken from the liabilities bucket ids below (no new ids). Group is exactly_one because the official form says \"Answer every question\".",
+   "columns": {
+    "label": [
+     {
+      "n": "20",
+      "text": "How much do you estimate your liabilities to be?"
+     }
+    ],
+    "c1": [
+     {
+      "text": "$0-$50,000",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_0_50k"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_0_50k."
+     },
+     {
+      "text": "$50,001-$100,000",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_50k_100k"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_50k_100k."
+     },
+     {
+      "text": "$100,001-$500,000",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_100k_500k"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_100k_500k."
+     },
+     {
+      "text": "$500,001-$1 million",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_500k_1m"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_500k_1m."
+     }
+    ],
+    "c2": [
+     {
+      "text": "$1,000,001-$10 million",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_1m_10m"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_1m_10m."
+     },
+     {
+      "text": "$10,000,001-$50 million",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_10m_50m"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_10m_50m."
+     },
+     {
+      "text": "$50,000,001-$100 million",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_50m_100m"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_50m_100m."
+     },
+     {
+      "text": "$100,000,001-$500 million",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_100m_500m"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_100m_500m."
+     }
+    ],
+    "c3": [
+     {
+      "text": "$500,000,001-$1 billion",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_500m_1b"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_500m_1b."
+     },
+     {
+      "text": "$1,000,000,001-$10 billion",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_1b_10b"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_1b_10b."
+     },
+     {
+      "text": "$10,000,000,001-$50 billion",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_10b_50b"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_10b_50b."
+     },
+     {
+      "text": "More than $50 billion",
+      "option": {
+       "group": "liabilities",
+       "id": "liabilities_over_50b"
+      },
+      "why": "judgments.liabilities_bucket = liabilities_over_50b."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part7_heading",
+   "items": [
+    {
+     "text": "Part 7: Sign Below",
+     "why": "Part heading as written."
+    }
+   ]
+  },
+  {
+   "name": "sign_below",
+   "columns": {
+    "label": [
+     {
+      "text": "For you"
+     }
+    ],
+    "main": [
+     {
+      "text": "I have examined this petition, and I declare under penalty of perjury that the information provided is true and correct."
+     },
+     {
+      "text": "If I have chosen to file under Chapter 7, I am aware that I may proceed, if eligible, under Chapter 7, 11,12, or 13 of title 11, United States Code. I understand the relief available under each chapter, and I choose to proceed under Chapter 7.",
+      "why": "\"11,12,\" (no space) copied as written."
+     },
+     {
+      "text": "If no attorney represents me and I did not pay or agree to pay someone who is not an attorney to help me fill out this document, I have obtained and read the notice required by 11 U.S.C. § 342(b)."
+     },
+     {
+      "text": "I request relief in accordance with the chapter of title 11, United States Code, specified in this petition."
+     },
+     {
+      "text": "I understand making a false statement, concealing property, or obtaining money or property by fraud in connection with a bankruptcy case can result in fines up to $250,000, or imprisonment for up to 20 years, or both. 18 U.S.C. §§ 152, 1341, 1519, and 3571.",
+      "why": "copied as written, including \"§§\". \"$250,000,\" is official text, not an answer."
+     }
+    ]
+   }
+  },
+  {
+   "name": "signatures",
+   "why": "signature and date lines are official text with no answer key. Draw the underlines empty. Refuse any supplied signature or date value. Any word written here fails the test as X.",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "left blank."
+     },
+     {
+      "text": "Executed on",
+      "why": "date underline; left blank."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the date underline. Plain \"/\"."
+     }
+    ],
+    "right": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "left blank."
+     },
+     {
+      "text": "Executed on",
+      "why": "left blank."
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ]
+   }
+  },
+  {
+   "name": "attorney",
+   "why": "Attorney page: drawn only when representation.status = attorney. Every item here is optional so the test accepts the page being absent.",
+   "columns": {
+    "label": [
+     {
+      "text": "For your attorney, if you are represented by one",
+      "optional": true
+     },
+     {
+      "text": "If you are not represented by an attorney, you do not need to file this page.",
+      "optional": true
+     }
+    ],
+    "main": [
+     {
+      "text": "I, the attorney for the debtor(s) named in this petition, declare that I have informed the debtor(s) about eligibility to proceed under Chapter 7, 11, 12, or 13 of title 11, United States Code, and have explained the relief available under each chapter for which the person is eligible. I also certify that I have delivered to the debtor(s) the notice required by 11 U.S.C. § 342(b) and, in a case in which § 707(b)(4)(D) applies, certify that I have no knowledge after an inquiry that the information in the schedules filed with the petition is incorrect.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "attorney_signature",
+   "why": "Attorney page: drawn only when representation.status = attorney. Every item here is optional so the test accepts the page being absent. Signature and date left blank; refuse any supplied value.",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Attorney for Debtor",
+      "why": "left blank.",
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Date",
+      "why": "left blank.",
+      "optional": true
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "attorney_details",
+   "why": "Attorney page: drawn only when representation.status = attorney. Every item here is optional so the test accepts the page being absent. First item is \"Printed name\" so an undrawn page cannot claim the pro se page's \"Contact phone\" captions.",
+   "items": [
+    {
+     "text": "Printed name",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.printed_name",
+     "optional": true
+    },
+    {
+     "text": "Firm name",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.firm_name",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "street part of attorney.address (second street line is part of this caption's rows).",
+     "optional": true
+    },
+    {
+     "text": "City",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "city part of attorney.address.",
+     "optional": true
+    },
+    {
+     "text": "State",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "state part of attorney.address.",
+     "optional": true
+    },
+    {
+     "text": "ZIP Code",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "zip part of attorney.address.",
+     "optional": true
+    },
+    {
+     "text": "Contact phone",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.phone",
+     "optional": true
+    },
+    {
+     "text": "Email address",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.email",
+     "optional": true
+    },
+    {
+     "text": "Bar number",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.bar_number",
+     "optional": true
+    },
+    {
+     "text": "State",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "attorney.bar_state",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "pro_se",
+   "why": "Pro se page: drawn only when representation.status = pro_se. Items are optional so the test accepts the page being absent on an attorney filing; the drawer must draw it whenever status is pro_se.",
+   "columns": {
+    "label": [
+     {
+      "text": "For you if you are filing this bankruptcy without an attorney",
+      "optional": true
+     },
+     {
+      "text": "If you are represented by an attorney, you do not need to file this page.",
+      "optional": true
+     }
+    ],
+    "main": [
+     {
+      "text": "The law allows you, as an individual, to represent yourself in bankruptcy court, but you should understand that many people find it extremely difficult to represent themselves successfully. Because bankruptcy has long-term financial and legal consequences, you are strongly urged to hire a qualified attorney.",
+      "optional": true
+     },
+     {
+      "text": "To be successful, you must correctly file and handle your bankruptcy case. The rules are very technical, and a mistake or inaction may affect your rights. For example, your case may be dismissed because you did not file a required document, pay a fee on time, attend a meeting or hearing, or cooperate with the court, case trustee, U.S. trustee, bankruptcy administrator, or audit firm if your case is selected for audit. If that happens, you could lose your right to file another case, or you may lose protections, including the benefit of the automatic stay.",
+      "optional": true
+     },
+     {
+      "text": "You must list all your property and debts in the schedules that you are required to file with the court. Even if you plan to pay a particular debt outside of your bankruptcy, you must list that debt in your schedules. If you do not list a debt, the debt may not be discharged. If you do not list property or properly claim it as exempt, you may not be able to keep the property. The judge can also deny you a discharge of all your debts if you do something dishonest in your bankruptcy case, such as destroying or hiding property, falsifying records, or lying. Individual bankruptcy cases are randomly audited to determine if debtors have been accurate, truthful, and complete. Bankruptcy fraud is a serious crime; you could be fined and imprisoned.",
+      "optional": true
+     },
+     {
+      "text": "If you decide to file without an attorney, the court expects you to follow the rules as if you had hired an attorney. The court will not treat you differently because you are filing for yourself. To be successful, you must be familiar with the United States Bankruptcy Code, the Federal Rules of Bankruptcy Procedure, and the local rules of the court in which your case is filed. You must also be familiar with any state exemption laws that apply.",
+      "optional": true
+     },
+     {
+      "text": "Are you aware that filing for bankruptcy is a serious action with long-term financial and legal consequences?",
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "aware_serious",
+       "id": "aware_serious_no"
+      },
+      "why": "pro_se.aware_serious = no.",
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "aware_serious",
+       "id": "aware_serious_yes"
+      },
+      "why": "pro_se.aware_serious = yes.",
+      "optional": true
+     },
+     {
+      "text": "Are you aware that bankruptcy fraud is a serious crime and that if your bankruptcy forms are inaccurate or incomplete, you could be fined or imprisoned?",
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "aware_fraud",
+       "id": "aware_fraud_no"
+      },
+      "why": "pro_se.aware_fraud = no.",
+      "optional": true
+     },
+     {
+      "text": "Yes",
+      "option": {
+       "group": "aware_fraud",
+       "id": "aware_fraud_yes"
+      },
+      "why": "pro_se.aware_fraud = yes.",
+      "optional": true
+     },
+     {
+      "text": "Did you pay or agree to pay someone who is not an attorney to help you fill out your bankruptcy forms?",
+      "optional": true
+     },
+     {
+      "text": "No",
+      "option": {
+       "group": "preparer",
+       "id": "preparer_no"
+      },
+      "why": "preparer.paid_non_attorney = no.",
+      "optional": true
+     },
+     {
+      "text": "Yes. Name of Person",
+      "option": {
+       "group": "preparer",
+       "id": "preparer_yes"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "preparer_yes"
+      },
+      "why": "preparer.paid_non_attorney = yes. The name goes on the underline after \"Person\" on the same row, but the 101 key list has no name key (106Dec's preparer.non_attorney_name is not on it): refuse yes until the human adds one. When Yes is not checked the underline stays empty. Capital P \"Person\" as written in 101.txt.",
+      "optional": true
+     },
+     {
+      "text": ".",
+      "why": "the period that closes the name blank (\"____.\"), drawn as its own word right after the underline, as 106Dec does.",
+      "optional": true
+     },
+     {
+      "text": "Attach Bankruptcy Petition Preparer’s Notice, Declaration, and Signature (Official Form 119).",
+      "why": "on the row after the blank in 101.txt. U+2019 copied as written. Form 119 is the human's to file.",
+      "optional": true
+     },
+     {
+      "text": "By signing here, I acknowledge that I understand the risks involved in filing without an attorney. I have read and understood this notice, and I am aware that filing a bankruptcy case without an attorney may cause me to lose my rights or property if I do not properly handle the case.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "pro_se_signatures",
+   "why": "Pro se page: drawn only when representation.status = pro_se. Items are optional so the test accepts the page being absent on an attorney filing; the drawer must draw it whenever status is pro_se. Signature and date underlines left blank; refuse any supplied value. Contact lines use the pro se keys.",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "left blank.",
+      "optional": true
+     },
+     {
+      "text": "Date",
+      "why": "left blank.",
+      "optional": true
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "optional": true
+     },
+     {
+      "text": "Contact phone",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.contact_phone",
+      "optional": true
+     },
+     {
+      "text": "Cell phone",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "debtor.cell_phone; may be blank.",
+      "optional": true
+     },
+     {
+      "text": "Email address",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "debtor.email; may be blank.",
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "left blank.",
+      "optional": true
+     },
+     {
+      "text": "Date",
+      "why": "left blank.",
+      "optional": true
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "optional": true
+     },
+     {
+      "text": "Contact phone",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X).",
+      "optional": true
+     },
+     {
+      "text": "Cell phone",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X).",
+      "optional": true
+     },
+     {
+      "text": "Email address",
+      "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X).",
+      "optional": true
+     }
+    ]
+   }
+  }
+ ]
+}

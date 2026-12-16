@@ -1,0 +1,4825 @@
+{
+ "form": "107",
+ "source": "official_text/107.txt (Official Form 107, 04/25)",
+ "footer": {
+  "form_label": "Official Form 107",
+  "title": "Statement of Financial Affairs for Individuals Filing for Bankruptcy",
+  "page_format": "page {n}",
+  "why": "official 107.txt footer is \"Official Form 107  Statement of Financial Affairs for Individuals Filing for Bankruptcy  page N\". Copied as written; no added words. Continuation pages start with the official \"Debtor 1 ... Case number (if known)\" header, which the test treats as furniture. Print / Save As / Add Attachment / Reset are left out."
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original chapter 7 filing"
+  },
+  "q1": {
+   "rule": "exactly_one",
+   "why": "household.marital_status (text). Draw Married when the value is \"Married\", Not married when it is \"Not married\" (compared without regard to case). Refuse any other value rather than guess which box it means."
+  },
+  "q2": {
+   "rule": "exactly_one",
+   "why": "sofa.prior_addresses.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q2_d2_addr_same_1": {
+   "rule": "any",
+   "why": "slot 1: Debtor 2 address \"Same as Debtor 1\". Unchecked on a solo filing.",
+   "if_checked": "q2_yes"
+  },
+  "q2_d2_dates_same_1": {
+   "rule": "any",
+   "why": "slot 1: Debtor 2 dates \"Same as Debtor 1\". Unchecked on a solo filing.",
+   "if_checked": "q2_yes"
+  },
+  "q2_d2_addr_same_2": {
+   "rule": "any",
+   "why": "slot 2: Debtor 2 address \"Same as Debtor 1\". Unchecked on a solo filing.",
+   "if_checked": "q2_yes"
+  },
+  "q2_d2_dates_same_2": {
+   "rule": "any",
+   "why": "slot 2: Debtor 2 dates \"Same as Debtor 1\". Unchecked on a solo filing.",
+   "if_checked": "q2_yes"
+  },
+  "q3": {
+   "rule": "exactly_one",
+   "why": "sofa.q3.answer: No or Yes. The README also lists cp.lived_in_cp_state_8y, the shared community-property answer for the same question: when it is present it must equal sofa.q3.answer. Refuse if either value is neither \"no\" nor \"yes\", or if the two disagree. No entries on this line."
+  },
+  "q4": {
+   "rule": "exactly_one",
+   "why": "sofa.q4.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q4_ytd_d1_sources": {
+   "rule": "any",
+   "why": "ytd row, Debtor 1 sources of income: Check all that apply. Wages box checked when sofa.q4.cal_ytd.wages_gross is more than $0.00; Operating a business box checked when sofa.q4.cal_ytd.business_gross is more than $0.00.",
+   "if_checked": "q4_yes"
+  },
+  "q4_ytd_d2_sources": {
+   "rule": "any",
+   "why": "ytd row, Debtor 2 sources of income. Unchecked on a solo filing.",
+   "if_checked": "q4_yes"
+  },
+  "q4_last_d1_sources": {
+   "rule": "any",
+   "why": "last row, Debtor 1 sources of income: Check all that apply. Wages box checked when sofa.q4.cal_prior_1.wages_gross is more than $0.00; Operating a business box checked when sofa.q4.cal_prior_1.business_gross is more than $0.00.",
+   "if_checked": "q4_yes"
+  },
+  "q4_last_d2_sources": {
+   "rule": "any",
+   "why": "last row, Debtor 2 sources of income. Unchecked on a solo filing.",
+   "if_checked": "q4_yes"
+  },
+  "q4_prior_d1_sources": {
+   "rule": "any",
+   "why": "prior row, Debtor 1 sources of income: Check all that apply. Wages box checked when sofa.q4.cal_prior_2.wages_gross is more than $0.00; Operating a business box checked when sofa.q4.cal_prior_2.business_gross is more than $0.00.",
+   "if_checked": "q4_yes"
+  },
+  "q4_prior_d2_sources": {
+   "rule": "any",
+   "why": "prior row, Debtor 2 sources of income. Unchecked on a solo filing.",
+   "if_checked": "q4_yes"
+  },
+  "q5": {
+   "rule": "exactly_one",
+   "why": "sofa.q5.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q6_consumer": {
+   "rule": "exactly_one",
+   "why": "consumer-debt question. The README lists no key for it; its only q6 key, sofa.q6.paid_600_or_more, is the follow-up asked under the consumer-debt Yes. So the Yes box (primarily consumer debts) is drawn checked and the No box empty whenever that key is present, and the $8,575 branch is never drawn checked. Flagged for human confirmation against Form 101 line 16a; no key invented."
+  },
+  "q6_8575": {
+   "rule": "exactly_one",
+   "why": "$8,575 follow-up under the non-consumer No. Left blank: no listed key answers it, and this branch is not taken (see q6_consumer).",
+   "if_checked": "q6_not_consumer"
+  },
+  "q6_600": {
+   "rule": "exactly_one",
+   "why": "sofa.q6.paid_600_or_more: No or Yes. Refuse if the value is neither \"no\" nor \"yes\".",
+   "if_checked": "q6_consumer"
+  },
+  "q6_purpose_1": {
+   "rule": "any",
+   "why": "slot 1: Was this payment for… The official form gives no check-one instruction, so no count is enforced.",
+   "if_checked": "q6_600_yes"
+  },
+  "q6_purpose_2": {
+   "rule": "any",
+   "why": "slot 2: Was this payment for… The official form gives no check-one instruction, so no count is enforced.",
+   "if_checked": "q6_600_yes"
+  },
+  "q6_purpose_3": {
+   "rule": "any",
+   "why": "slot 3: Was this payment for… The official form gives no check-one instruction, so no count is enforced.",
+   "if_checked": "q6_600_yes"
+  },
+  "q7": {
+   "rule": "exactly_one",
+   "why": "sofa.q7.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q8": {
+   "rule": "exactly_one",
+   "why": "sofa.q8.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q9": {
+   "rule": "exactly_one",
+   "why": "sofa.q9.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q9_status_1": {
+   "rule": "exactly_one",
+   "why": "slot 1: status of the case; a case has one status.",
+   "if_checked": "q9_yes"
+  },
+  "q9_status_2": {
+   "rule": "exactly_one",
+   "why": "slot 2: status of the case; a case has one status.",
+   "if_checked": "q9_yes"
+  },
+  "q10": {
+   "rule": "exactly_one",
+   "why": "sofa.q10.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q10_what_1": {
+   "rule": "any",
+   "why": "slot 1: Explain what happened. Check all that apply.",
+   "if_checked": "q10_yes"
+  },
+  "q10_what_2": {
+   "rule": "any",
+   "why": "slot 2: Explain what happened. Check all that apply.",
+   "if_checked": "q10_yes"
+  },
+  "q11": {
+   "rule": "exactly_one",
+   "why": "sofa.q11.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q12": {
+   "rule": "exactly_one",
+   "why": "sofa.q12.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q13": {
+   "rule": "exactly_one",
+   "why": "sofa.q13.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q14": {
+   "rule": "exactly_one",
+   "why": "sofa.q14.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q15": {
+   "rule": "exactly_one",
+   "why": "sofa.q15.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q16": {
+   "rule": "exactly_one",
+   "why": "sofa.q16.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q17": {
+   "rule": "exactly_one",
+   "why": "sofa.q17.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q18": {
+   "rule": "exactly_one",
+   "why": "sofa.q18.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q19": {
+   "rule": "exactly_one",
+   "why": "sofa.q19.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q20": {
+   "rule": "exactly_one",
+   "why": "sofa.q20.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q20_type_1": {
+   "rule": "exactly_one",
+   "why": "slot 1: type of account or instrument; one type per account.",
+   "if_checked": "q20_yes"
+  },
+  "q20_type_2": {
+   "rule": "exactly_one",
+   "why": "slot 2: type of account or instrument; one type per account.",
+   "if_checked": "q20_yes"
+  },
+  "q21": {
+   "rule": "exactly_one",
+   "why": "sofa.q21.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q21_still_have_1": {
+   "rule": "exactly_one",
+   "why": "slot 1: Do you still have it? No or Yes.",
+   "if_checked": "q21_yes"
+  },
+  "q22": {
+   "rule": "exactly_one",
+   "why": "sofa.q22.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q22_still_have_1": {
+   "rule": "exactly_one",
+   "why": "slot 1: Do you still have it? No or Yes.",
+   "if_checked": "q22_yes"
+  },
+  "q23": {
+   "rule": "exactly_one",
+   "why": "sofa.q23.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q24": {
+   "rule": "exactly_one",
+   "why": "sofa.q24.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q25": {
+   "rule": "exactly_one",
+   "why": "sofa.q25.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q26": {
+   "rule": "exactly_one",
+   "why": "sofa.q26.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q26_status_1": {
+   "rule": "exactly_one",
+   "why": "slot 1: status of the case; a case has one status.",
+   "if_checked": "q26_yes"
+  },
+  "q27_connections": {
+   "rule": "any",
+   "why": "sofa.q27.connections (multi-select text). Each value must equal one of the five official box texts exactly; refuse any other value. Must be empty when sofa.q27.answer = no (the group must be blank then); refuse an empty list when it is yes (the Yes text says \"Check all that apply above\").",
+   "if_checked": "q27_yes"
+  },
+  "q27": {
+   "rule": "exactly_one",
+   "why": "sofa.q27.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "q28": {
+   "rule": "exactly_one",
+   "why": "sofa.q28.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\"."
+  },
+  "attached_pages": {
+   "rule": "exactly_one",
+   "why": "no answer key is listed for this question. The redraw draws no additional pages, so No is drawn and Yes is left empty. Refuse when any list has more items than its official slots (the overflow would need a separate sheet, which the human files and would make this answer wrong). Flagged for review."
+  },
+  "preparer": {
+   "rule": "exactly_one",
+   "why": "paid non-attorney question: No or Yes. No 107 key is listed; this is the same question 106Dec answers from preparer.paid_non_attorney, used here as that shared source the way the caption reuses its shared source. No new key. Flagged for review. Refuse if the value is neither \"no\" nor \"yes\"."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.first, debtor.name.middle, debtor.name.last, then debtor.name.suffix if present. first and last are required; middle and suffix may be blank."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "blank on a solo filing"
+     },
+     {
+      "text": "(Spouse, if filing)",
+      "why": "copied as written in 107.txt (comma, lower-case if); same as 106Dec."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106Dec/106H: the district is the answer drawn after the colon, from the same shared caption source. No new 107 answer key. The scattered \"District of\" fragments in 107.txt are fill-in furniture from the PDF field layout, not separate official labels."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 107"
+    },
+    {
+     "text": "Statement of Financial Affairs for Individuals Filing for Bankruptcy"
+    },
+    {
+     "text": "04/25"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, attach a separate sheet to this form. On the top of any additional pages, write your name and case number (if known). Answer every question.",
+     "why": "one paragraph as written. The redraw attaches no separate sheet (see the additional-pages question in Part 12)."
+    }
+   ]
+  },
+  {
+   "name": "part1_q1",
+   "items": [
+    {
+     "text": "Part 1: Give Details About Your Marital Status and Where You Lived Before"
+    },
+    {
+     "n": "1",
+     "text": "What is your current marital status?"
+    },
+    {
+     "text": "Married",
+     "option": {
+      "group": "q1",
+      "id": "q1_married"
+     },
+     "why": "household.marital_status = Married."
+    },
+    {
+     "text": "Not married",
+     "option": {
+      "group": "q1",
+      "id": "q1_not_married"
+     },
+     "why": "household.marital_status = Not married."
+    }
+   ]
+  },
+  {
+   "name": "part1_q2",
+   "items": [
+    {
+     "n": "2",
+     "text": "During the last 3 years, have you lived anywhere other than where you live now?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q2",
+      "id": "q2_no"
+     },
+     "why": "sofa.prior_addresses.answer = no. Refuse if sofa.prior_addresses.items[] is present."
+    },
+    {
+     "text": "Yes. List all of the places you lived in the last 3 years. Do not include where you live now.",
+     "option": {
+      "group": "q2",
+      "id": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.answer = yes. Draw one slot per sofa.prior_addresses.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Debtor 1:",
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[1]: Debtor 1 street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates Debtor 1 lived there",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[1]: start date (text).",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[1]: end date (text).",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2:",
+     "why": "Debtor 2 side of the slot; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Same as Debtor 1",
+     "option": {
+      "group": "q2_d2_addr_same_1",
+      "id": "q2_d2_addr_same_1"
+     },
+     "why": "Debtor 2 address same as Debtor 1; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Dates Debtor 2 lived there",
+     "optional": true
+    },
+    {
+     "text": "Same as Debtor 1",
+     "option": {
+      "group": "q2_d2_dates_same_1",
+      "id": "q2_d2_dates_same_1"
+     },
+     "why": "Debtor 2 dates same as Debtor 1; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1:",
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[2]: Debtor 1 street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates Debtor 1 lived there",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[2]: start date (text).",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q2_yes"
+     },
+     "why": "sofa.prior_addresses.items[2]: end date (text).",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2:",
+     "why": "Debtor 2 side of the slot; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Same as Debtor 1",
+     "option": {
+      "group": "q2_d2_addr_same_2",
+      "id": "q2_d2_addr_same_2"
+     },
+     "why": "Debtor 2 address same as Debtor 1; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Dates Debtor 2 lived there",
+     "optional": true
+    },
+    {
+     "text": "Same as Debtor 1",
+     "option": {
+      "group": "q2_d2_dates_same_2",
+      "id": "q2_d2_dates_same_2"
+     },
+     "why": "Debtor 2 dates same as Debtor 1; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q2_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part1_q3",
+   "items": [
+    {
+     "n": "3",
+     "text": "Within the last 8 years, did you ever live with a spouse or legal equivalent in a community property state or territory? (Community property states and territories include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Puerto Rico, Texas, Washington, and Wisconsin.)"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q3",
+      "id": "q3_no"
+     },
+     "why": "sofa.q3.answer = no."
+    },
+    {
+     "text": "Yes. Make sure you fill out Schedule H: Your Codebtors (Official Form 106H).",
+     "option": {
+      "group": "q3",
+      "id": "q3_yes"
+     },
+     "why": "sofa.q3.answer = yes."
+    }
+   ]
+  },
+  {
+   "name": "part2_q4",
+   "items": [
+    {
+     "text": "Part 2: Explain the Sources of Your Income"
+    },
+    {
+     "n": "4",
+     "text": "Did you have any income from employment or from operating a business during this year or the two previous calendar years?"
+    },
+    {
+     "text": "Fill in the total amount of income you received from all jobs and all businesses, including part-time activities."
+    },
+    {
+     "text": "If you are filing a joint case and you have income that you receive together, list it only once under Debtor 1.",
+     "why": "\"receive\" as written in 107.txt (line 5 says \"received\")."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q4",
+      "id": "q4_no"
+     },
+     "why": "sofa.q4.answer = no. No table rows are drawn; the year blanks are empty and the year keys are ignored. Refuse if any of sofa.q4.cal_ytd.wages_gross, sofa.q4.cal_ytd.business_gross, sofa.q4.cal_prior_1.wages_gross, sofa.q4.cal_prior_1.business_gross, sofa.q4.cal_prior_2.wages_gross, sofa.q4.cal_prior_2.business_gross, sofa.q4.cal_prior_1.year, sofa.q4.cal_prior_2.year is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q4",
+      "id": "q4_yes"
+     },
+     "why": "sofa.q4.answer = yes. Draw the three period rows below. Required: sofa.q4.cal_ytd.wages_gross, sofa.q4.cal_ytd.business_gross, sofa.q4.cal_prior_1.wages_gross, sofa.q4.cal_prior_1.business_gross, sofa.q4.cal_prior_2.wages_gross, sofa.q4.cal_prior_2.business_gross (money); sofa.q4.cal_prior_1.year, sofa.q4.cal_prior_2.year (text). Refuse if any is missing."
+    },
+    {
+     "text": "From January 1 of current year until the date you filed for bankruptcy:",
+     "why": "period row 1 of 3. Drawn only when the controlling Yes is checked, all three rows together; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. Keys: sofa.q4.cal_ytd.wages_gross, sofa.q4.cal_ytd.business_gross.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_ytd_d1_sources",
+      "id": "q4_ytd_d1_sources_wages"
+     },
+     "why": "checked when sofa.q4.cal_ytd.wages_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_ytd_d1_sources",
+      "id": "q4_ytd_d1_sources_business"
+     },
+     "why": "checked when sofa.q4.cal_ytd.business_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q4_yes"
+     },
+     "why": "sofa.q4.cal_ytd.wages_gross + sofa.q4.cal_ytd.business_gross, drawn as one amount. The official form has one Gross income blank per period and says \"Fill in the total amount of income you received from all jobs and all businesses\", so the two keys are drawn as their sum. Flagged: this is a computed amount and the test has no formula for it (the line is not numbered); the human checks it.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_ytd_d2_sources",
+      "id": "q4_ytd_d2_sources_wages"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_ytd_d2_sources",
+      "id": "q4_ytd_d2_sources_business"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q4_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "For last calendar year:",
+     "why": "period row 2 of 3. Drawn only when the controlling Yes is checked, all three rows together; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. Keys: sofa.q4.cal_prior_1.year, sofa.q4.cal_prior_1.wages_gross, sofa.q4.cal_prior_1.business_gross.",
+     "optional": true
+    },
+    {
+     "text": "(January 1 to December 31,",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q4_yes"
+     },
+     "id": "q4_last_year",
+     "why": "year blank (text, YYYY): sofa.q4.cal_prior_1.year, drawn as text as given in the official blank, right after this label and before \")\". Not derived from the filing date or any other value. Required when sofa.q4.answer = yes; refuse a Yes without it. When No, the blank is not drawn and the key is ignored (a No with the key present is refused).",
+     "optional": true
+    },
+    {
+     "text": ")",
+     "parent": "q4_last_year",
+     "why": "official text after the year blank, drawn as its own word right after the year, the same way 106Dec draws \".\" after its name blank.",
+     "optional": true
+    },
+    {
+     "text": "YYYY",
+     "parent": "q4_last_year",
+     "why": "caption under the year blank.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_last_d1_sources",
+      "id": "q4_last_d1_sources_wages"
+     },
+     "why": "checked when sofa.q4.cal_prior_1.wages_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_last_d1_sources",
+      "id": "q4_last_d1_sources_business"
+     },
+     "why": "checked when sofa.q4.cal_prior_1.business_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q4_yes"
+     },
+     "why": "sofa.q4.cal_prior_1.wages_gross + sofa.q4.cal_prior_1.business_gross, drawn as one amount. The official form has one Gross income blank per period and says \"Fill in the total amount of income you received from all jobs and all businesses\", so the two keys are drawn as their sum. Flagged: this is a computed amount and the test has no formula for it (the line is not numbered); the human checks it.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_last_d2_sources",
+      "id": "q4_last_d2_sources_wages"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_last_d2_sources",
+      "id": "q4_last_d2_sources_business"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q4_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "For the calendar year before that:",
+     "why": "period row 3 of 3. Drawn only when the controlling Yes is checked, all three rows together; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. Keys: sofa.q4.cal_prior_2.year, sofa.q4.cal_prior_2.wages_gross, sofa.q4.cal_prior_2.business_gross.",
+     "optional": true
+    },
+    {
+     "text": "(January 1 to December 31,",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q4_yes"
+     },
+     "id": "q4_prior_year",
+     "why": "year blank (text, YYYY): sofa.q4.cal_prior_2.year, drawn as text as given in the official blank, right after this label and before \")\". Not derived from the filing date or any other value. Required when sofa.q4.answer = yes; refuse a Yes without it. When No, the blank is not drawn and the key is ignored (a No with the key present is refused).",
+     "optional": true
+    },
+    {
+     "text": ")",
+     "parent": "q4_prior_year",
+     "why": "official text after the year blank, drawn as its own word right after the year, the same way 106Dec draws \".\" after its name blank.",
+     "optional": true
+    },
+    {
+     "text": "YYYY",
+     "parent": "q4_prior_year",
+     "why": "caption under the year blank.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_prior_d1_sources",
+      "id": "q4_prior_d1_sources_wages"
+     },
+     "why": "checked when sofa.q4.cal_prior_2.wages_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_prior_d1_sources",
+      "id": "q4_prior_d1_sources_business"
+     },
+     "why": "checked when sofa.q4.cal_prior_2.business_gross > 0.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q4_yes"
+     },
+     "why": "sofa.q4.cal_prior_2.wages_gross + sofa.q4.cal_prior_2.business_gross, drawn as one amount. The official form has one Gross income blank per period and says \"Fill in the total amount of income you received from all jobs and all businesses\", so the two keys are drawn as their sum. Flagged: this is a computed amount and the test has no formula for it (the line is not numbered); the human checks it.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Check all that apply.",
+     "optional": true
+    },
+    {
+     "text": "Wages, commissions, bonuses, tips",
+     "option": {
+      "group": "q4_prior_d2_sources",
+      "id": "q4_prior_d2_sources_wages"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Operating a business",
+     "option": {
+      "group": "q4_prior_d2_sources",
+      "id": "q4_prior_d2_sources_business"
+     },
+     "why": "Debtor 2; unchecked on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q4_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part2_q5",
+   "items": [
+    {
+     "n": "5",
+     "text": "Did you receive any other income during this year or the two previous calendar years?"
+    },
+    {
+     "text": "Include income regardless of whether that income is taxable. Examples of other income are alimony; child support; Social Security, unemployment, and other public benefit payments; pensions; rental income; interest; dividends; money collected from lawsuits; royalties; and gambling and lottery winnings. If you are filing a joint case and you have income that you received together, list it only once under Debtor 1."
+    },
+    {
+     "text": "List each source and the gross income from each source separately. Do not include income that you listed in line 4.",
+     "why": "\"4.\" is official text inside this sentence, not a numbered label."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q5",
+      "id": "q5_no"
+     },
+     "why": "sofa.q5.answer = no. No table rows are drawn; the year blanks and the source-description blanks are empty and their keys are ignored. Refuse if any of sofa.q5.cal_ytd, sofa.q5.cal_prior_1, sofa.q5.cal_prior_2, sofa.q5.cal_prior_1.year, sofa.q5.cal_prior_2.year, sofa.q5.source_description is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q5",
+      "id": "q5_yes"
+     },
+     "why": "sofa.q5.answer = yes. Draw the three period rows below. Required: sofa.q5.cal_ytd, sofa.q5.cal_prior_1, sofa.q5.cal_prior_2 (money); sofa.q5.cal_prior_1.year, sofa.q5.cal_prior_2.year, sofa.q5.source_description (text). Refuse if any is missing. Flagged: the closed list gives one amount per period and one source description (a single string), while the official form says to list each source separately; source lines 2 and 3 are never drawn. Multiple sources stay flagged; no list key is invented."
+    },
+    {
+     "text": "From January 1 of current year until the date you filed for bankruptcy:",
+     "why": "period row 1 of 3. Drawn only when Yes. Each source line repeats its two official column headings so the source and its amount each have a label. Only source line 1 is drawn: the closed list has one amount key per period (sofa.q5.cal_ytd) and one source description (sofa.q5.source_description).",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.source_description (text), drawn on this \"Sources of income Describe below.\" line, after the label, on its rows. The one string is drawn on source line 1 of each period. Required when sofa.q5.answer = yes; refuse a Yes without it. Flagged: one description per period, the same string in all three; multiple or differing sources are not drawn and stay flagged for the human.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.cal_ytd (money).",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "For last calendar year:",
+     "why": "period row 2 of 3. Drawn only when Yes. Each source line repeats its two official column headings so the source and its amount each have a label. Only source line 1 is drawn: the closed list has one amount key per period (sofa.q5.cal_prior_1) and one source description (sofa.q5.source_description); the year blank takes sofa.q5.cal_prior_1.year.",
+     "optional": true
+    },
+    {
+     "text": "(January 1 to December 31,",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "id": "q5_last_year",
+     "why": "year blank (text, YYYY): sofa.q5.cal_prior_1.year, drawn as text as given in the official blank, right after this label and before \")\". Not derived from the filing date or any other value. Required when sofa.q5.answer = yes; refuse a Yes without it. When No, the blank is not drawn and the key is ignored (a No with the key present is refused).",
+     "optional": true
+    },
+    {
+     "text": ")",
+     "parent": "q5_last_year",
+     "why": "official text after the year blank, its own word.",
+     "optional": true
+    },
+    {
+     "text": "YYYY",
+     "parent": "q5_last_year",
+     "why": "caption under the year blank.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.source_description (text), drawn on this \"Sources of income Describe below.\" line, after the label, on its rows. The one string is drawn on source line 1 of each period. Required when sofa.q5.answer = yes; refuse a Yes without it. Flagged: one description per period, the same string in all three; multiple or differing sources are not drawn and stay flagged for the human.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.cal_prior_1 (money).",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "For the calendar year before that:",
+     "why": "period row 3 of 3. Drawn only when Yes. Each source line repeats its two official column headings so the source and its amount each have a label. Only source line 1 is drawn: the closed list has one amount key per period (sofa.q5.cal_prior_2) and one source description (sofa.q5.source_description); the year blank takes sofa.q5.cal_prior_2.year.",
+     "optional": true
+    },
+    {
+     "text": "(January 1 to December 31,",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "id": "q5_prior_year",
+     "why": "year blank (text, YYYY): sofa.q5.cal_prior_2.year, drawn as text as given in the official blank, right after this label and before \")\". Not derived from the filing date or any other value. Required when sofa.q5.answer = yes; refuse a Yes without it. When No, the blank is not drawn and the key is ignored (a No with the key present is refused).",
+     "optional": true
+    },
+    {
+     "text": ")",
+     "parent": "q5_prior_year",
+     "why": "official text after the year blank, its own word.",
+     "optional": true
+    },
+    {
+     "text": "YYYY",
+     "parent": "q5_prior_year",
+     "why": "caption under the year blank.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 1",
+     "why": "column heading repeated for this row.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.source_description (text), drawn on this \"Sources of income Describe below.\" line, after the label, on its rows. The one string is drawn on source line 1 of each period. Required when sofa.q5.answer = yes; refuse a Yes without it. Flagged: one description per period, the same string in all three; multiple or differing sources are not drawn and stay flagged for the human.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 1: sofa.q5.cal_prior_2 (money).",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 2: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q5_yes"
+     },
+     "why": "source line 3: never drawn; the closed list has one amount key per period.",
+     "optional": true
+    },
+    {
+     "text": "Debtor 2",
+     "why": "column heading repeated for this row. Blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Sources of income Describe below.",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    },
+    {
+     "text": "Gross income from each source (before deductions and exclusions)",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q5_yes"
+     },
+     "why": "Debtor 2; blank on a solo filing.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part3_q6",
+   "items": [
+    {
+     "text": "Part 3: List Certain Payments You Made Before You Filed for Bankruptcy"
+    },
+    {
+     "n": "6",
+     "text": "Are either Debtor 1’s or Debtor 2’s debts primarily consumer debts?",
+     "why": "official right single quote (U+2019) as written."
+    },
+    {
+     "text": "No. Neither Debtor 1 nor Debtor 2 has primarily consumer debts.",
+     "option": {
+      "group": "q6_consumer",
+      "id": "q6_not_consumer"
+     },
+     "why": "not checked; see group q6_consumer."
+    },
+    {
+     "text": "Consumer debts are defined in 11 U.S.C. § 101(8) as “incurred by an individual primarily for a personal, family, or household purpose.”",
+     "why": "official curly double quotes (U+201C, U+201D) and § (U+00A7) as written."
+    },
+    {
+     "text": "During the 90 days before you filed for bankruptcy, did you pay any creditor a total of $8,575* or more?"
+    },
+    {
+     "text": "No. Go to line 7.",
+     "option": {
+      "group": "q6_8575",
+      "id": "q6_8575_no"
+     },
+     "why": "not checked; branch not taken."
+    },
+    {
+     "text": "Yes. List below each creditor to whom you paid a total of $8,575* or more in one or more payments and the total amount you paid that creditor. Do not include payments for domestic support obligations, such as child support and alimony. Also, do not include payments to an attorney for this bankruptcy case.",
+     "option": {
+      "group": "q6_8575",
+      "id": "q6_8575_yes"
+     },
+     "why": "not checked; branch not taken."
+    },
+    {
+     "text": "* Subject to adjustment on 4/01/28 and every 3 years after that for cases filed on or after the date of adjustment."
+    },
+    {
+     "text": "Yes. Debtor 1 or Debtor 2 or both have primarily consumer debts.",
+     "option": {
+      "group": "q6_consumer",
+      "id": "q6_consumer"
+     },
+     "why": "checked; see group q6_consumer."
+    },
+    {
+     "text": "During the 90 days before you filed for bankruptcy, did you pay any creditor a total of $600 or more?"
+    },
+    {
+     "text": "No. Go to line 7.",
+     "option": {
+      "group": "q6_600",
+      "id": "q6_600_no"
+     },
+     "why": "sofa.q6.paid_600_or_more = no. Refuse if sofa.q6.payments[] is present."
+    },
+    {
+     "text": "Yes. List below each creditor to whom you paid a total of $600 or more and the total amount you paid that creditor. Do not include payments for domestic support obligations, such as child support and alimony. Also, do not include payments to an attorney for this bankruptcy case.",
+     "option": {
+      "group": "q6_600",
+      "id": "q6_600_yes"
+     },
+     "why": "sofa.q6.paid_600_or_more = yes. Draw one slot per sofa.q6.payments[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "entry slot 1 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q6.payments[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[1]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[1]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[1]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Was this payment for…",
+     "why": "official horizontal ellipsis (U+2026) as written.",
+     "optional": true
+    },
+    {
+     "text": "Mortgage",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_mortgage"
+     },
+     "optional": true
+    },
+    {
+     "text": "Car",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_car"
+     },
+     "optional": true
+    },
+    {
+     "text": "Credit card",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_credit_card"
+     },
+     "optional": true
+    },
+    {
+     "text": "Loan repayment",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_loan"
+     },
+     "optional": true
+    },
+    {
+     "text": "Suppliers or vendors",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_suppliers"
+     },
+     "optional": true
+    },
+    {
+     "text": "Other",
+     "option": {
+      "group": "q6_purpose_1",
+      "id": "q6_purpose_1_other"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_purpose_1_other"
+     },
+     "why": "write-in after \"Other\" only when this box is checked.",
+     "optional": true
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "entry slot 2 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q6.payments[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[2]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[2]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[2]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Was this payment for…",
+     "why": "official horizontal ellipsis (U+2026) as written.",
+     "optional": true
+    },
+    {
+     "text": "Mortgage",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_mortgage"
+     },
+     "optional": true
+    },
+    {
+     "text": "Car",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_car"
+     },
+     "optional": true
+    },
+    {
+     "text": "Credit card",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_credit_card"
+     },
+     "optional": true
+    },
+    {
+     "text": "Loan repayment",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_loan"
+     },
+     "optional": true
+    },
+    {
+     "text": "Suppliers or vendors",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_suppliers"
+     },
+     "optional": true
+    },
+    {
+     "text": "Other",
+     "option": {
+      "group": "q6_purpose_2",
+      "id": "q6_purpose_2_other"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_purpose_2_other"
+     },
+     "why": "write-in after \"Other\" only when this box is checked.",
+     "optional": true
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "entry slot 3 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q6.payments[3]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[3]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[3]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[3]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[3]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q6_600_yes"
+     },
+     "why": "sofa.q6.payments[3]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Was this payment for…",
+     "why": "official horizontal ellipsis (U+2026) as written.",
+     "optional": true
+    },
+    {
+     "text": "Mortgage",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_mortgage"
+     },
+     "optional": true
+    },
+    {
+     "text": "Car",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_car"
+     },
+     "optional": true
+    },
+    {
+     "text": "Credit card",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_credit_card"
+     },
+     "optional": true
+    },
+    {
+     "text": "Loan repayment",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_loan"
+     },
+     "optional": true
+    },
+    {
+     "text": "Suppliers or vendors",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_suppliers"
+     },
+     "optional": true
+    },
+    {
+     "text": "Other",
+     "option": {
+      "group": "q6_purpose_3",
+      "id": "q6_purpose_3_other"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "q6_purpose_3_other"
+     },
+     "why": "write-in after \"Other\" only when this box is checked.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part3_q7",
+   "items": [
+    {
+     "n": "7",
+     "text": "Within 1 year before you filed for bankruptcy, did you make a payment on a debt you owed anyone who was an insider?"
+    },
+    {
+     "text": "Insiders include your relatives; any general partners; relatives of any general partners; partnerships of which you are a general partner; corporations of which you are an officer, director, person in control, or owner of 20% or more of their voting securities; and any managing agent, including one for a business you operate as a sole proprietor. 11 U.S.C. § 101. Include payments for domestic support obligations, such as child support and alimony."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q7",
+      "id": "q7_no"
+     },
+     "why": "sofa.q7.answer = no. Refuse if sofa.q7.items[] is present."
+    },
+    {
+     "text": "Yes. List all payments to an insider.",
+     "option": {
+      "group": "q7",
+      "id": "q7_yes"
+     },
+     "why": "sofa.q7.answer = yes. Draw one slot per sofa.q7.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Insider’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q7.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Reason for this payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[1]: reason (text).",
+     "optional": true
+    },
+    {
+     "text": "Insider’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q7.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Reason for this payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q7_yes"
+     },
+     "why": "sofa.q7.items[2]: reason (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part3_q8",
+   "items": [
+    {
+     "n": "8",
+     "text": "Within 1 year before you filed for bankruptcy, did you make any payments or transfer any property on account of a debt that benefited an insider?"
+    },
+    {
+     "text": "Include payments on debts guaranteed or cosigned by an insider."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q8",
+      "id": "q8_no"
+     },
+     "why": "sofa.q8.answer = no. Refuse if sofa.q8.items[] is present."
+    },
+    {
+     "text": "Yes. List all payments that benefited an insider.",
+     "option": {
+      "group": "q8",
+      "id": "q8_yes"
+     },
+     "why": "sofa.q8.answer = yes. Draw one slot per sofa.q8.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Insider’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q8.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[1]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[1]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[1]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Reason for this payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "id": "q8_reason_1",
+     "why": "sofa.q8.items[1]: reason (text), drawn after the next caption.",
+     "optional": true
+    },
+    {
+     "text": "Include creditor’s name",
+     "parent": "q8_reason_1",
+     "why": "official instruction under the heading; the reason must name the creditor.",
+     "optional": true
+    },
+    {
+     "text": "Insider’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q8.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Dates of payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[2]: payment date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Total amount paid",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[2]: total paid.",
+     "optional": true
+    },
+    {
+     "text": "Amount you still owe",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q8_yes"
+     },
+     "why": "sofa.q8.items[2]: amount still owed.",
+     "optional": true
+    },
+    {
+     "text": "Reason for this payment",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q8_yes"
+     },
+     "id": "q8_reason_2",
+     "why": "sofa.q8.items[2]: reason (text), drawn after the next caption.",
+     "optional": true
+    },
+    {
+     "text": "Include creditor’s name",
+     "parent": "q8_reason_2",
+     "why": "official instruction under the heading; the reason must name the creditor.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part4_q9",
+   "items": [
+    {
+     "text": "Part 4: Identify Legal Actions, Repossessions, and Foreclosures"
+    },
+    {
+     "n": "9",
+     "text": "Within 1 year before you filed for bankruptcy, were you a party in any lawsuit, court action, or administrative proceeding?"
+    },
+    {
+     "text": "List all such matters, including personal injury cases, small claims actions, divorces, collection suits, paternity actions, support or custody modifications, and contract disputes."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q9",
+      "id": "q9_no"
+     },
+     "why": "sofa.q9.answer = no. Refuse if sofa.q9.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q9",
+      "id": "q9_yes"
+     },
+     "why": "sofa.q9.answer = yes. Draw one slot per sofa.q9.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Case title",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q9.items[1]: case title (text).",
+     "optional": true
+    },
+    {
+     "text": "Case number",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[1]: case number (text).",
+     "optional": true
+    },
+    {
+     "text": "Nature of the case",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[1]: nature of the case (text).",
+     "optional": true
+    },
+    {
+     "text": "Court or agency",
+     "optional": true
+    },
+    {
+     "text": "Court Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[1]: court or agency name.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[1]: court street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[1]: court city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Status of the case",
+     "optional": true
+    },
+    {
+     "text": "Pending",
+     "option": {
+      "group": "q9_status_1",
+      "id": "q9_status_1_pending"
+     },
+     "optional": true
+    },
+    {
+     "text": "On appeal",
+     "option": {
+      "group": "q9_status_1",
+      "id": "q9_status_1_on_appeal"
+     },
+     "optional": true
+    },
+    {
+     "text": "Concluded",
+     "option": {
+      "group": "q9_status_1",
+      "id": "q9_status_1_concluded"
+     },
+     "optional": true
+    },
+    {
+     "text": "Case title",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q9.items[2]: case title (text).",
+     "optional": true
+    },
+    {
+     "text": "Case number",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[2]: case number (text).",
+     "optional": true
+    },
+    {
+     "text": "Nature of the case",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[2]: nature of the case (text).",
+     "optional": true
+    },
+    {
+     "text": "Court or agency",
+     "optional": true
+    },
+    {
+     "text": "Court Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[2]: court or agency name.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[2]: court street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q9_yes"
+     },
+     "why": "sofa.q9.items[2]: court city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Status of the case",
+     "optional": true
+    },
+    {
+     "text": "Pending",
+     "option": {
+      "group": "q9_status_2",
+      "id": "q9_status_2_pending"
+     },
+     "optional": true
+    },
+    {
+     "text": "On appeal",
+     "option": {
+      "group": "q9_status_2",
+      "id": "q9_status_2_on_appeal"
+     },
+     "optional": true
+    },
+    {
+     "text": "Concluded",
+     "option": {
+      "group": "q9_status_2",
+      "id": "q9_status_2_concluded"
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part4_q10",
+   "items": [
+    {
+     "n": "10",
+     "text": "Within 1 year before you filed for bankruptcy, was any of your property repossessed, foreclosed, garnished, attached, seized, or levied?"
+    },
+    {
+     "text": "Check all that apply and fill in the details below.",
+     "why": "applies to the \"Explain what happened\" boxes in each slot."
+    },
+    {
+     "text": "No. Go to line 11.",
+     "option": {
+      "group": "q10",
+      "id": "q10_no"
+     },
+     "why": "sofa.q10.answer = no. Refuse if sofa.q10.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the information below.",
+     "option": {
+      "group": "q10",
+      "id": "q10_yes"
+     },
+     "why": "sofa.q10.answer = yes. Draw one slot per sofa.q10.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q10.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the property",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[1]: property description.",
+     "optional": true
+    },
+    {
+     "text": "Date",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Value of the property",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[1]: value.",
+     "optional": true
+    },
+    {
+     "text": "Explain what happened",
+     "optional": true
+    },
+    {
+     "text": "Property was repossessed.",
+     "option": {
+      "group": "q10_what_1",
+      "id": "q10_what_1_repossessed"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was foreclosed.",
+     "option": {
+      "group": "q10_what_1",
+      "id": "q10_what_1_foreclosed"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was garnished.",
+     "option": {
+      "group": "q10_what_1",
+      "id": "q10_what_1_garnished"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was attached, seized, or levied.",
+     "option": {
+      "group": "q10_what_1",
+      "id": "q10_what_1_attached"
+     },
+     "optional": true
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q10.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the property",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[2]: property description.",
+     "optional": true
+    },
+    {
+     "text": "Date",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[2]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Value of the property",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q10_yes"
+     },
+     "why": "sofa.q10.items[2]: value.",
+     "optional": true
+    },
+    {
+     "text": "Explain what happened",
+     "optional": true
+    },
+    {
+     "text": "Property was repossessed.",
+     "option": {
+      "group": "q10_what_2",
+      "id": "q10_what_2_repossessed"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was foreclosed.",
+     "option": {
+      "group": "q10_what_2",
+      "id": "q10_what_2_foreclosed"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was garnished.",
+     "option": {
+      "group": "q10_what_2",
+      "id": "q10_what_2_garnished"
+     },
+     "optional": true
+    },
+    {
+     "text": "Property was attached, seized, or levied.",
+     "option": {
+      "group": "q10_what_2",
+      "id": "q10_what_2_attached"
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part4_q11",
+   "items": [
+    {
+     "n": "11",
+     "text": "Within 90 days before you filed for bankruptcy, did any creditor, including a bank or financial institution, set off any amounts from your accounts or refuse to make a payment because you owed a debt?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q11",
+      "id": "q11_no"
+     },
+     "why": "sofa.q11.answer = no. Refuse if sofa.q11.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q11",
+      "id": "q11_yes"
+     },
+     "why": "sofa.q11.answer = yes. Draw one slot per sofa.q11.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Creditor’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q11.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Last 4 digits of account number: XXXX-",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: last 4 digits only (text), drawn as a separate word after \"XXXX-\". Official text has an en dash (U+2013) after XXXX; drawn as a plain hyphen per the build instruction. Never a full account number.",
+     "optional": true
+    },
+    {
+     "text": "Describe the action the creditor took",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: action taken.",
+     "optional": true
+    },
+    {
+     "text": "Date action was taken",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Amount",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q11_yes"
+     },
+     "why": "sofa.q11.items[1]: amount.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part4_q12",
+   "items": [
+    {
+     "n": "12",
+     "text": "Within 1 year before you filed for bankruptcy, was any of your property in the possession of an assignee for the benefit of creditors, a court-appointed receiver, a custodian, or another official?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q12",
+      "id": "q12_no"
+     },
+     "why": "sofa.q12.answer = no."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "q12",
+      "id": "q12_yes"
+     },
+     "why": "sofa.q12.answer = yes. No entries on this line."
+    }
+   ]
+  },
+  {
+   "name": "part5_q13",
+   "items": [
+    {
+     "text": "Part 5: List Certain Gifts and Contributions"
+    },
+    {
+     "n": "13",
+     "text": "Within 2 years before you filed for bankruptcy, did you give any gifts with a total value of more than $600 per person?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q13",
+      "id": "q13_no"
+     },
+     "why": "sofa.q13.answer = no. Refuse if sofa.q13.recipients[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details for each gift.",
+     "option": {
+      "group": "q13",
+      "id": "q13_yes"
+     },
+     "why": "sofa.q13.answer = yes. Draw one slot per sofa.q13.recipients[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Gifts with a total value of more than $600 per person",
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. The official form already repeats this heading for slot 2.",
+     "optional": true
+    },
+    {
+     "text": "Person to Whom You Gave the Gift",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Person’s relationship to you",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: relationship.",
+     "optional": true
+    },
+    {
+     "text": "Describe the gifts",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: gifts.",
+     "optional": true
+    },
+    {
+     "text": "Dates you gave the gifts",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Value",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[1]: value.",
+     "optional": true
+    },
+    {
+     "text": "Gifts with a total value of more than $600 per person",
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. The official form already repeats this heading for slot 2.",
+     "optional": true
+    },
+    {
+     "text": "Person to Whom You Gave the Gift",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Person’s relationship to you",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: relationship.",
+     "optional": true
+    },
+    {
+     "text": "Describe the gifts",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: gifts.",
+     "optional": true
+    },
+    {
+     "text": "Dates you gave the gifts",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: date or dates (text).",
+     "optional": true
+    },
+    {
+     "text": "Value",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q13_yes"
+     },
+     "why": "sofa.q13.recipients[2]: value.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part5_q14",
+   "items": [
+    {
+     "n": "14",
+     "text": "Within 2 years before you filed for bankruptcy, did you give any gifts or contributions with a total value of more than $600 to any charity?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q14",
+      "id": "q14_no"
+     },
+     "why": "sofa.q14.answer = no. Refuse if sofa.q14.charities[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details for each gift or contribution.",
+     "option": {
+      "group": "q14",
+      "id": "q14_yes"
+     },
+     "why": "sofa.q14.answer = yes. Draw one slot per sofa.q14.charities[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Gifts or contributions to charities that total more than $600",
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words.",
+     "optional": true
+    },
+    {
+     "text": "Charity’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe what you contributed",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: what was contributed.",
+     "optional": true
+    },
+    {
+     "text": "Date you contributed",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Value",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q14_yes"
+     },
+     "why": "sofa.q14.charities[1]: value.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part6_q15",
+   "items": [
+    {
+     "text": "Part 6: List Certain Losses"
+    },
+    {
+     "n": "15",
+     "text": "Within 1 year before you filed for bankruptcy or since you filed for bankruptcy, did you lose anything because of theft, fire, other disaster, or gambling?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q15",
+      "id": "q15_no"
+     },
+     "why": "sofa.q15.answer = no. Refuse if sofa.q15.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q15",
+      "id": "q15_yes"
+     },
+     "why": "sofa.q15.answer = yes. Draw one slot per sofa.q15.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Describe the property you lost and how the loss occurred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q15_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q15.items[1]: property and how lost (text).",
+     "optional": true
+    },
+    {
+     "text": "Describe any insurance coverage for the loss",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q15_yes"
+     },
+     "id": "q15_insurance_1",
+     "why": "sofa.q15.items[1]: insurance coverage (text), drawn after the instruction below.",
+     "optional": true
+    },
+    {
+     "text": "Include the amount that insurance has paid. List pending insurance claims on line 33 of Schedule A/B: Property.",
+     "parent": "q15_insurance_1",
+     "why": "official instruction under the heading.",
+     "optional": true
+    },
+    {
+     "text": "Date of your loss",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q15_yes"
+     },
+     "why": "sofa.q15.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Value of property lost",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q15_yes"
+     },
+     "why": "sofa.q15.items[1]: value.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part7_q16",
+   "items": [
+    {
+     "text": "Part 7: List Certain Payments or Transfers"
+    },
+    {
+     "n": "16",
+     "text": "Within 1 year before you filed for bankruptcy, did you or anyone else acting on your behalf pay or transfer any property to anyone you consulted about seeking bankruptcy or preparing a bankruptcy petition?"
+    },
+    {
+     "text": "Include any attorneys, bankruptcy petition preparers, or credit counseling agencies for services required in your bankruptcy."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q16",
+      "id": "q16_no"
+     },
+     "why": "sofa.q16.answer = no. Refuse if sofa.q16.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q16",
+      "id": "q16_yes"
+     },
+     "why": "sofa.q16.answer = yes. Draw one slot per sofa.q16.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Person Who Was Paid",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q16.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Email or website address",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: may be blank.",
+     "optional": true
+    },
+    {
+     "text": "Person Who Made the Payment, if Not You",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: blank when the debtor paid.",
+     "optional": true
+    },
+    {
+     "text": "Description and value of any property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Date payment or transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Amount of payment",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[1]: amount.",
+     "optional": true
+    },
+    {
+     "text": "Person Who Was Paid",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q16.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Email or website address",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: may be blank.",
+     "optional": true
+    },
+    {
+     "text": "Person Who Made the Payment, if Not You",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: blank when the debtor paid.",
+     "optional": true
+    },
+    {
+     "text": "Description and value of any property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Date payment or transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Amount of payment",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q16_yes"
+     },
+     "why": "sofa.q16.items[2]: amount.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part7_q17",
+   "items": [
+    {
+     "n": "17",
+     "text": "Within 1 year before you filed for bankruptcy, did you or anyone else acting on your behalf pay or transfer any property to anyone who promised to help you deal with your creditors or to make payments to your creditors?"
+    },
+    {
+     "text": "Do not include any payment or transfer that you listed on line 16.",
+     "why": "\"16.\" is official text inside this sentence, not a numbered label."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q17",
+      "id": "q17_no"
+     },
+     "why": "sofa.q17.answer = no. Refuse if sofa.q17.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q17",
+      "id": "q17_yes"
+     },
+     "why": "sofa.q17.answer = yes. Draw one slot per sofa.q17.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Person Who Was Paid",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q17_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q17.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q17_yes"
+     },
+     "why": "sofa.q17.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q17_yes"
+     },
+     "why": "sofa.q17.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Description and value of any property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q17_yes"
+     },
+     "why": "sofa.q17.items[1]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Date payment or transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q17_yes"
+     },
+     "why": "sofa.q17.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Amount of payment",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q17_yes"
+     },
+     "why": "sofa.q17.items[1]: amount.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part7_q18",
+   "items": [
+    {
+     "n": "18",
+     "text": "Within 2 years before you filed for bankruptcy, did you sell, trade, or otherwise transfer any property to anyone, other than property transferred in the ordinary course of your business or financial affairs?"
+    },
+    {
+     "text": "Include both outright transfers and transfers made as security (such as the granting of a security interest or mortgage on your property)."
+    },
+    {
+     "text": "Do not include gifts and transfers that you have already listed on this statement."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q18",
+      "id": "q18_no"
+     },
+     "why": "sofa.q18.answer = no. Refuse if sofa.q18.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q18",
+      "id": "q18_yes"
+     },
+     "why": "sofa.q18.answer = yes. Draw one slot per sofa.q18.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Person Who Received Transfer",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q18.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Person’s relationship to you",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: relationship.",
+     "optional": true
+    },
+    {
+     "text": "Description and value of property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Describe any property or payments received or debts paid in exchange",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: what was received.",
+     "optional": true
+    },
+    {
+     "text": "Date transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Person Who Received Transfer",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q18.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Person’s relationship to you",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: relationship.",
+     "optional": true
+    },
+    {
+     "text": "Description and value of property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Describe any property or payments received or debts paid in exchange",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: what was received.",
+     "optional": true
+    },
+    {
+     "text": "Date transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q18_yes"
+     },
+     "why": "sofa.q18.items[2]: date (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part7_q19",
+   "items": [
+    {
+     "n": "19",
+     "text": "Within 10 years before you filed for bankruptcy, did you transfer any property to a self-settled trust or similar device of which you are a beneficiary? (These are often called asset-protection devices.)"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q19",
+      "id": "q19_no"
+     },
+     "why": "sofa.q19.answer = no. Refuse if sofa.q19.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q19",
+      "id": "q19_yes"
+     },
+     "why": "sofa.q19.answer = yes. Draw one slot per sofa.q19.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of trust",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q19_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q19.items[1]: trust name (text).",
+     "optional": true
+    },
+    {
+     "text": "Description and value of the property transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q19_yes"
+     },
+     "why": "sofa.q19.items[1]: description and value.",
+     "optional": true
+    },
+    {
+     "text": "Date transfer was made",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q19_yes"
+     },
+     "why": "sofa.q19.items[1]: date (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part8_q20",
+   "items": [
+    {
+     "text": "Part 8: List Certain Financial Accounts, Instruments, Safe Deposit Boxes, and Storage Units"
+    },
+    {
+     "n": "20",
+     "text": "Within 1 year before you filed for bankruptcy, were any financial accounts or instruments held in your name, or for your benefit, closed, sold, moved, or transferred?"
+    },
+    {
+     "text": "Include checking, savings, money market, or other financial accounts; certificates of deposit; shares in banks, credit unions, brokerage houses, pension funds, cooperatives, associations, and other financial institutions."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q20",
+      "id": "q20_no"
+     },
+     "why": "sofa.q20.answer = no. Refuse if sofa.q20.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q20",
+      "id": "q20_yes"
+     },
+     "why": "sofa.q20.answer = yes. Draw one slot per sofa.q20.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of Financial Institution",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "entry slot 1 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q20.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Last 4 digits of account number XXXX-",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[1]: last 4 digits only (text), drawn as a separate word after \"XXXX-\". Heading and prefix joined in one item. Official en dash (U+2013) after XXXX drawn as a plain hyphen per the build instruction.",
+     "optional": true
+    },
+    {
+     "text": "Type of account or instrument",
+     "optional": true
+    },
+    {
+     "text": "Checking",
+     "option": {
+      "group": "q20_type_1",
+      "id": "q20_type_1_checking"
+     },
+     "optional": true
+    },
+    {
+     "text": "Savings",
+     "option": {
+      "group": "q20_type_1",
+      "id": "q20_type_1_savings"
+     },
+     "optional": true
+    },
+    {
+     "text": "Money market",
+     "option": {
+      "group": "q20_type_1",
+      "id": "q20_type_1_money_market"
+     },
+     "optional": true
+    },
+    {
+     "text": "Brokerage",
+     "option": {
+      "group": "q20_type_1",
+      "id": "q20_type_1_brokerage"
+     },
+     "optional": true
+    },
+    {
+     "text": "Other",
+     "option": {
+      "group": "q20_type_1",
+      "id": "q20_type_1_other"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_type_1_other"
+     },
+     "why": "write-in after \"Other\" only when this box is checked.",
+     "optional": true
+    },
+    {
+     "text": "Date account was closed, sold, moved, or transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[1]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Last balance before closing or transfer",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[1]: last balance.",
+     "optional": true
+    },
+    {
+     "text": "Name of Financial Institution",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "entry slot 2 of 2. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q20.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Last 4 digits of account number XXXX-",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[2]: last 4 digits only (text), drawn as a separate word after \"XXXX-\". Heading and prefix joined in one item. Official en dash (U+2013) after XXXX drawn as a plain hyphen per the build instruction.",
+     "optional": true
+    },
+    {
+     "text": "Type of account or instrument",
+     "optional": true
+    },
+    {
+     "text": "Checking",
+     "option": {
+      "group": "q20_type_2",
+      "id": "q20_type_2_checking"
+     },
+     "optional": true
+    },
+    {
+     "text": "Savings",
+     "option": {
+      "group": "q20_type_2",
+      "id": "q20_type_2_savings"
+     },
+     "optional": true
+    },
+    {
+     "text": "Money market",
+     "option": {
+      "group": "q20_type_2",
+      "id": "q20_type_2_money_market"
+     },
+     "optional": true
+    },
+    {
+     "text": "Brokerage",
+     "option": {
+      "group": "q20_type_2",
+      "id": "q20_type_2_brokerage"
+     },
+     "optional": true
+    },
+    {
+     "text": "Other",
+     "option": {
+      "group": "q20_type_2",
+      "id": "q20_type_2_other"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_type_2_other"
+     },
+     "why": "write-in after \"Other\" only when this box is checked.",
+     "optional": true
+    },
+    {
+     "text": "Date account was closed, sold, moved, or transferred",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[2]: date (text).",
+     "optional": true
+    },
+    {
+     "text": "Last balance before closing or transfer",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q20_yes"
+     },
+     "why": "sofa.q20.items[2]: last balance.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part8_q21",
+   "items": [
+    {
+     "n": "21",
+     "text": "Do you now have, or did you have within 1 year before you filed for bankruptcy, any safe deposit box or other depository for securities, cash, or other valuables?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q21",
+      "id": "q21_no"
+     },
+     "why": "sofa.q21.answer = no. Refuse if sofa.q21.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q21",
+      "id": "q21_yes"
+     },
+     "why": "sofa.q21.answer = yes. Draw one slot per sofa.q21.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of Financial Institution",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q21_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q21.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Who else had access to it?",
+     "optional": true
+    },
+    {
+     "text": "Name",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: who else had access; may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "Describe the contents",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q21_yes"
+     },
+     "why": "sofa.q21.items[1]: contents.",
+     "optional": true
+    },
+    {
+     "text": "Do you still have it?",
+     "optional": true
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q21_still_have_1",
+      "id": "q21_still_have_1_no"
+     },
+     "optional": true
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "q21_still_have_1",
+      "id": "q21_still_have_1_yes"
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part8_q22",
+   "items": [
+    {
+     "n": "22",
+     "text": "Have you stored property in a storage unit or place other than your home within 1 year before you filed for bankruptcy?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q22",
+      "id": "q22_no"
+     },
+     "why": "sofa.q22.answer = no. Refuse if sofa.q22.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q22",
+      "id": "q22_yes"
+     },
+     "why": "sofa.q22.answer = yes. Draw one slot per sofa.q22.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of Storage Facility",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q22_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q22.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Who else has or had access to it?",
+     "optional": true
+    },
+    {
+     "text": "Name",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: who else had access; may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: may be blank if no one.",
+     "optional": true
+    },
+    {
+     "text": "Describe the contents",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q22_yes"
+     },
+     "why": "sofa.q22.items[1]: contents.",
+     "optional": true
+    },
+    {
+     "text": "Do you still have it?",
+     "optional": true
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q22_still_have_1",
+      "id": "q22_still_have_1_no"
+     },
+     "optional": true
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "q22_still_have_1",
+      "id": "q22_still_have_1_yes"
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part9_q23",
+   "items": [
+    {
+     "text": "Part 9: Identify Property You Hold or Control for Someone Else"
+    },
+    {
+     "n": "23",
+     "text": "Do you hold or control any property that someone else owns? Include any property you borrowed from, are storing for, or hold in trust for someone."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q23",
+      "id": "q23_no"
+     },
+     "why": "sofa.q23.answer = no. Refuse if sofa.q23.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q23",
+      "id": "q23_yes"
+     },
+     "why": "sofa.q23.answer = yes. Draw one slot per sofa.q23.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Owner’s Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q23.items[1]. sofa.q23.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Where is the property?",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: where the property is, street.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: where the property is, city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the property",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: property description.",
+     "optional": true
+    },
+    {
+     "text": "Value",
+     "answer": {
+      "kind": "money",
+      "if_checked": "q23_yes"
+     },
+     "why": "sofa.q23.items[1]: value.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part10_definitions",
+   "items": [
+    {
+     "text": "Part 10: Give Details About Environmental Information"
+    },
+    {
+     "text": "For the purpose of Part 10, the following definitions apply:"
+    },
+    {
+     "text": "Environmental law means any federal, state, or local statute or regulation concerning pollution, contamination, releases of hazardous or toxic substances, wastes, or material into the air, land, soil, surface water, groundwater, or other medium, including statutes or regulations controlling the cleanup of these substances, wastes, or material.",
+     "why": "the leading bullet in 107.txt is a private-use glyph (U+F06E), not a word; it is not drawn as text."
+    },
+    {
+     "text": "Site means any location, facility, or property as defined under any environmental law, whether you now own, operate, or utilize it or used to own, operate, or utilize it, including disposal sites.",
+     "why": "leading bullet glyph not drawn as text."
+    },
+    {
+     "text": "Hazardous material means anything an environmental law defines as a hazardous waste, hazardous substance, toxic substance, hazardous material, pollutant, contaminant, or similar term.",
+     "why": "leading bullet glyph not drawn as text."
+    },
+    {
+     "text": "Report all notices, releases, and proceedings that you know about, regardless of when they occurred."
+    }
+   ]
+  },
+  {
+   "name": "part10_q24",
+   "items": [
+    {
+     "n": "24",
+     "text": "Has any governmental unit notified you that you may be liable or potentially liable under or in violation of an environmental law?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q24",
+      "id": "q24_no"
+     },
+     "why": "sofa.q24.answer = no. Refuse if sofa.q24.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q24",
+      "id": "q24_yes"
+     },
+     "why": "sofa.q24.answer = yes. Draw one slot per sofa.q24.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of site",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q24.items[1]. sofa.q24.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Governmental unit",
+     "why": "column heading.",
+     "optional": true
+    },
+    {
+     "text": "Governmental unit",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: governmental unit name, under the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: governmental unit street.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: governmental unit city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Environmental law, if you know it",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: may be blank.",
+     "optional": true
+    },
+    {
+     "text": "Date of notice",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q24_yes"
+     },
+     "why": "sofa.q24.items[1]: date (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part10_q25",
+   "items": [
+    {
+     "n": "25",
+     "text": "Have you notified any governmental unit of any release of hazardous material?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q25",
+      "id": "q25_no"
+     },
+     "why": "sofa.q25.answer = no. Refuse if sofa.q25.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q25",
+      "id": "q25_yes"
+     },
+     "why": "sofa.q25.answer = yes. Draw one slot per sofa.q25.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name of site",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q25.items[1]. sofa.q25.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Governmental unit",
+     "why": "column heading.",
+     "optional": true
+    },
+    {
+     "text": "Governmental unit",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: governmental unit name, under the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: governmental unit street.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: governmental unit city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Environmental law, if you know it",
+     "answer": {
+      "kind": "free",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: may be blank.",
+     "optional": true
+    },
+    {
+     "text": "Date of notice",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q25_yes"
+     },
+     "why": "sofa.q25.items[1]: date (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part10_q26",
+   "items": [
+    {
+     "n": "26",
+     "text": "Have you been a party in any judicial or administrative proceeding under any environmental law? Include settlements and orders."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q26",
+      "id": "q26_no"
+     },
+     "why": "sofa.q26.answer = no. Refuse if sofa.q26.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details.",
+     "option": {
+      "group": "q26",
+      "id": "q26_yes"
+     },
+     "why": "sofa.q26.answer = yes. Draw one slot per sofa.q26.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Case title",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q26.items[1]: case title (text).",
+     "optional": true
+    },
+    {
+     "text": "Case number",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "sofa.q26.items[1]: case number (text).",
+     "optional": true
+    },
+    {
+     "text": "Nature of the case",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "sofa.q26.items[1]: nature of the case (text).",
+     "optional": true
+    },
+    {
+     "text": "Court or agency",
+     "optional": true
+    },
+    {
+     "text": "Court Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "sofa.q26.items[1]: court or agency name.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "sofa.q26.items[1]: court street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q26_yes"
+     },
+     "why": "sofa.q26.items[1]: court city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Status of the case",
+     "optional": true
+    },
+    {
+     "text": "Pending",
+     "option": {
+      "group": "q26_status_1",
+      "id": "q26_status_1_pending"
+     },
+     "optional": true
+    },
+    {
+     "text": "On appeal",
+     "option": {
+      "group": "q26_status_1",
+      "id": "q26_status_1_on_appeal"
+     },
+     "optional": true
+    },
+    {
+     "text": "Concluded",
+     "option": {
+      "group": "q26_status_1",
+      "id": "q26_status_1_concluded"
+     },
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part11_q27",
+   "items": [
+    {
+     "text": "Part 11: Give Details About Your Business or Connections to Any Business"
+    },
+    {
+     "n": "27",
+     "text": "Within 4 years before you filed for bankruptcy, did you own a business or have any of the following connections to any business?"
+    },
+    {
+     "text": "A sole proprietor or self-employed in a trade, profession, or other activity, either full-time or part-time",
+     "option": {
+      "group": "q27_connections",
+      "id": "q27_conn_1"
+     },
+     "why": "checked when this text is in sofa.q27.connections."
+    },
+    {
+     "text": "A member of a limited liability company (LLC) or limited liability partnership (LLP)",
+     "option": {
+      "group": "q27_connections",
+      "id": "q27_conn_2"
+     },
+     "why": "checked when this text is in sofa.q27.connections."
+    },
+    {
+     "text": "A partner in a partnership",
+     "option": {
+      "group": "q27_connections",
+      "id": "q27_conn_3"
+     },
+     "why": "checked when this text is in sofa.q27.connections."
+    },
+    {
+     "text": "An officer, director, or managing executive of a corporation",
+     "option": {
+      "group": "q27_connections",
+      "id": "q27_conn_4"
+     },
+     "why": "checked when this text is in sofa.q27.connections."
+    },
+    {
+     "text": "An owner of at least 5% of the voting or equity securities of a corporation",
+     "option": {
+      "group": "q27_connections",
+      "id": "q27_conn_5"
+     },
+     "why": "checked when this text is in sofa.q27.connections."
+    },
+    {
+     "text": "No. None of the above applies. Go to Part 12.",
+     "option": {
+      "group": "q27",
+      "id": "q27_no"
+     },
+     "why": "sofa.q27.answer = no. Refuse if sofa.q27.connections is not empty or sofa.q27.items[] is present."
+    },
+    {
+     "text": "Yes. Check all that apply above and fill in the details below for each business.",
+     "option": {
+      "group": "q27",
+      "id": "q27_yes"
+     },
+     "why": "sofa.q27.answer = yes. Draw one slot per sofa.q27.items[] entry (one per business); refuse if the list is missing or empty."
+    },
+    {
+     "text": "Business Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "entry slot 1 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q27.items[1]. sofa.q27.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the nature of the business",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: nature of the business.",
+     "optional": true
+    },
+    {
+     "text": "Name of accountant or bookkeeper",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: name, or a word such as None; the form says answer every question.",
+     "optional": true
+    },
+    {
+     "text": "Employer Identification number",
+     "optional": true
+    },
+    {
+     "text": "Do not include Social Security number or ITIN.",
+     "why": "No SSN: nothing here or anywhere on this form takes a Social Security number or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "EIN:",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: EIN only, drawn as one word after \"EIN:\". The official en dash (U+2013) inside the EIN blank is drawn as a plain hyphen per the build instruction. Never an SSN or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "Dates business existed",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: start date (text).",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[1]: end date (text).",
+     "optional": true
+    },
+    {
+     "text": "Business Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "entry slot 2 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q27.items[2]. sofa.q27.items[2]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the nature of the business",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: nature of the business.",
+     "optional": true
+    },
+    {
+     "text": "Name of accountant or bookkeeper",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: name, or a word such as None; the form says answer every question.",
+     "optional": true
+    },
+    {
+     "text": "Employer Identification number",
+     "optional": true
+    },
+    {
+     "text": "Do not include Social Security number or ITIN.",
+     "why": "No SSN: nothing here or anywhere on this form takes a Social Security number or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "EIN:",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: EIN only, drawn as one word after \"EIN:\". The official en dash (U+2013) inside the EIN blank is drawn as a plain hyphen per the build instruction. Never an SSN or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "Dates business existed",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: start date (text).",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[2]: end date (text).",
+     "optional": true
+    },
+    {
+     "text": "Business Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "entry slot 3 of 3. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q27.items[3]. sofa.q27.items[3]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Describe the nature of the business",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: nature of the business.",
+     "optional": true
+    },
+    {
+     "text": "Name of accountant or bookkeeper",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: name, or a word such as None; the form says answer every question.",
+     "optional": true
+    },
+    {
+     "text": "Employer Identification number",
+     "optional": true
+    },
+    {
+     "text": "Do not include Social Security number or ITIN.",
+     "why": "No SSN: nothing here or anywhere on this form takes a Social Security number or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "EIN:",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: EIN only, drawn as one word after \"EIN:\". The official en dash (U+2013) inside the EIN blank is drawn as a plain hyphen per the build instruction. Never an SSN or ITIN.",
+     "optional": true
+    },
+    {
+     "text": "Dates business existed",
+     "optional": true
+    },
+    {
+     "text": "From",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: start date (text).",
+     "optional": true
+    },
+    {
+     "text": "To",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q27_yes"
+     },
+     "why": "sofa.q27.items[3]: end date (text).",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part11_q28",
+   "items": [
+    {
+     "n": "28",
+     "text": "Within 2 years before you filed for bankruptcy, did you give a financial statement to anyone about your business? Include all financial institutions, creditors, or other parties."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "q28",
+      "id": "q28_no"
+     },
+     "why": "sofa.q28.answer = no. Refuse if sofa.q28.items[] is present."
+    },
+    {
+     "text": "Yes. Fill in the details below.",
+     "option": {
+      "group": "q28",
+      "id": "q28_yes"
+     },
+     "why": "sofa.q28.answer = yes. Draw one slot per sofa.q28.items[] entry; refuse if the list is missing or empty."
+    },
+    {
+     "text": "Name",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q28_yes"
+     },
+     "why": "entry slot 1 of 1. Drawn only when the controlling Yes is checked, one slot per list item, never an empty slot; when No, no slot is drawn. Fields are drawn label first, answer after it, on the label's rows (flattened stacking order: name and address captions, then the official column headings left to right, each followed by its answer). Column headings are repeated in each slot so every answer has its own official label; no new words. sofa.q28.items[1]. sofa.q28.items[1]: name, drawn after the caption.",
+     "optional": true
+    },
+    {
+     "text": "Number Street",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q28_yes"
+     },
+     "why": "sofa.q28.items[1]: street address.",
+     "optional": true
+    },
+    {
+     "text": "City State ZIP Code",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q28_yes"
+     },
+     "why": "sofa.q28.items[1]: city, state, ZIP.",
+     "optional": true
+    },
+    {
+     "text": "Date issued",
+     "answer": {
+      "kind": "text",
+      "if_checked": "q28_yes"
+     },
+     "id": "q28_date_1",
+     "why": "sofa.q28.items[1]: date issued (text).",
+     "optional": true
+    },
+    {
+     "text": "MM / DD / YYYY",
+     "parent": "q28_date_1",
+     "why": "caption under the date blank. Plain \"/\" as written.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part12_sign",
+   "items": [
+    {
+     "text": "Part 12: Sign Below"
+    },
+    {
+     "text": "I have read the answers on this Statement of Financial Affairs and any attachments, and I declare under penalty of perjury that the answers are true and correct. I understand that making a false statement, concealing property, or obtaining money or property by fraud in connection with a bankruptcy case can result in fines up to $250,000, or imprisonment for up to 20 years, or both. 18 U.S.C. §§ 152, 1341, 1519, and 3571.",
+     "why": "copied as written, including \"§§\" (U+00A7). \"$250,000,\" is official text, not an answer."
+    }
+   ]
+  },
+  {
+   "name": "signatures",
+   "why": "signature and date lines are official text with no answer key. Draw the underlines empty. Refuse any supplied signature or date value. The two private-use glyphs (U+F0FB) before the signature lines in 107.txt are sign-here marks, not words; they are not drawn as text. Because no item here takes an answer, any word written on these lines fails the test as X.",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "caption under the Debtor 1 signature underline; left blank."
+     },
+     {
+      "text": "Date",
+      "why": "Debtor 1 date underline; left blank. 107 prints no MM / DD / YYYY caption here."
+     }
+    ],
+    "right": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "caption under the Debtor 2 signature underline; left blank."
+     },
+     {
+      "text": "Date",
+      "why": "Debtor 2 date underline; left blank."
+     }
+    ]
+   }
+  },
+  {
+   "name": "part12_after_signatures",
+   "items": [
+    {
+     "text": "Did you attach additional pages to Your Statement of Financial Affairs for Individuals Filing for Bankruptcy (Official Form 107)?"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "attached_pages",
+      "id": "attached_no"
+     },
+     "why": "drawn checked; see group attached_pages."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "attached_pages",
+      "id": "attached_yes"
+     },
+     "why": "not checked; see group attached_pages."
+    },
+    {
+     "text": "Did you pay or agree to pay someone who is not an attorney to help you fill out bankruptcy forms?",
+     "why": "\"not\" is lower case in 107.txt (106Dec prints NOT)."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "preparer",
+      "id": "preparer_no"
+     },
+     "why": "preparer.paid_non_attorney = no. Refuse if preparer.non_attorney_name is present."
+    },
+    {
+     "text": "Yes. Name of person",
+     "option": {
+      "group": "preparer",
+      "id": "preparer_yes"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "preparer_yes"
+     },
+     "why": "preparer.paid_non_attorney = yes. Its answer is preparer.non_attorney_name, drawn on the underline after \"person\" on the same row. Refuse if the name is missing. When Yes is not checked, nothing may be written on that underline."
+    },
+    {
+     "text": ". Attach the Bankruptcy Petition Preparer’s Notice, Declaration, and Signature (Official Form 119).",
+     "why": "official text after the name blank, starting with the period that closes the blank. Draw the \".\" as its own word right after the underline, as 106Dec does. 107 reads \"Attach the\" (106Dec reads \"Attach\"). Official right single quote (U+2019). No answer: the Form 119 attachment is the human's to file."
+    }
+   ]
+  }
+ ]
+}

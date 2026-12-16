@@ -1,0 +1,1142 @@
+{
+ "form": "106H",
+ "source": "official_text/106H.txt (Official Form 106H, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106H",
+  "title": "Schedule H: Your Codebtors",
+  "page_format": "page {n} of {total}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1: No or Yes (h.has_codebtors). No: every codebtor entry stays blank."
+  },
+  "line2": {
+   "rule": "exactly_one",
+   "why": "line 2: No or Yes (cp.lived_in_cp_state_8y)"
+  },
+  "line2a": {
+   "rule": "exactly_one",
+   "if_checked": "line2_yes",
+   "why": "line 2 follow-up: No or Yes (cp.spouse_lived_with_you). Only when line 2 is Yes; must be blank when line 2 is No."
+  },
+  "e3_1": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "entry 3.1 Column 2 schedule boxes (Schedule D, E/F, G). Check all that apply; no answer key yet, so drawn unchecked. Blank when line 1 is No."
+  },
+  "e3_2": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "entry 3.2 Column 2 schedule boxes (Schedule D, E/F, G). Check all that apply; no answer key yet, so drawn unchecked. Blank when line 1 is No."
+  },
+  "e3_3": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "entry 3.3 Column 2 schedule boxes (Schedule D, E/F, G). Check all that apply; no answer key yet, so drawn unchecked. Blank when line 1 is No."
+  },
+  "add_1": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 1 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_2": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 2 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_3": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 3 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_4": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 4 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_5": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 5 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_6": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 6 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_7": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 7 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  },
+  "add_8": {
+   "rule": "any",
+   "if_checked": "line1_yes",
+   "why": "Additional Page entry 8 (3._) Column 2 schedule boxes. Same rule as page 1 entries."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "official 106H.txt shows the caption label as \"Debtor 1\" (106G shows \"Debtor\"). Copied as written."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)",
+      "why": "copied as written in 106H.txt (comma, lower-case if); 106G reads \"(Spouse If filing)\"."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106G: the district is the answer drawn after the colon. The scattered \"District of\" fragments in 106H.txt are fill-in furniture from the PDF field layout, not separate official labels."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106H"
+    },
+    {
+     "text": "Schedule H: Your Codebtors"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Codebtors are people or entities who are also liable for any debts you may have. Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, copy the Additional Page, fill it out, and number the entries in the boxes on the left. Attach the Additional Page to this page. On the top of any Additional Pages, write your name and case number (if known). Answer every question."
+    }
+   ]
+  },
+  {
+   "name": "line1",
+   "items": [
+    {
+     "n": "1",
+     "text": "Do you have any codebtors? (If you are filing a joint case, do not list either spouse as a codebtor.)"
+    },
+    {
+     "text": "No",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "line1_no"
+     },
+     "why": "h.has_codebtors = no"
+    },
+    {
+     "text": "Yes",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "line1_yes"
+     },
+     "why": "h.has_codebtors = yes"
+    }
+   ]
+  },
+  {
+   "name": "line2",
+   "items": [
+    {
+     "n": "2",
+     "text": "Within the last 8 years, have you lived in a community property state or territory? (Community property states and territories include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Puerto Rico, Texas, Washington, and Wisconsin.)"
+    },
+    {
+     "text": "No. Go to line 3.",
+     "parent": "2",
+     "option": {
+      "group": "line2",
+      "id": "line2_no"
+     },
+     "why": "cp.lived_in_cp_state_8y = no"
+    },
+    {
+     "text": "Yes. Did your spouse, former spouse, or legal equivalent live with you at the time?",
+     "parent": "2",
+     "option": {
+      "group": "line2",
+      "id": "line2_yes"
+     },
+     "why": "cp.lived_in_cp_state_8y = yes"
+    },
+    {
+     "text": "No",
+     "parent": "2",
+     "option": {
+      "group": "line2a",
+      "id": "line2a_no"
+     },
+     "why": "cp.spouse_lived_with_you = no (indented under line 2 Yes)"
+    },
+    {
+     "text": "Yes. In which community state or territory did you live?",
+     "parent": "2",
+     "option": {
+      "group": "line2a",
+      "id": "line2a_yes"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "line2a_yes"
+     },
+     "why": "cp.spouse_lived_with_you = yes. Its answer is cp.state_name, drawn on the blank after \"live?\" on the same row. When line 2a is not Yes, nothing may be written there."
+    },
+    {
+     "text": ". Fill in the name and current address of that person.",
+     "parent": "2",
+     "answer": {
+      "kind": "text",
+      "if_checked": "line2a_yes"
+     },
+     "why": "official text after the state blank, starting with the period that closes the blank (\"__________________. Fill in ...\"). Draw the \".\" as its own word right after the blank. Its answer is the NEXT underline: cp.spouse_name."
+    },
+    {
+     "text": "Name of your spouse, former spouse, or legal equivalent",
+     "parent": "2",
+     "answer": {
+      "kind": "text",
+      "if_checked": "line2a_yes"
+     },
+     "why": "caption under the spouse-name underline. Its answer is the NEXT underline: street from cp.spouse_address."
+    },
+    {
+     "text": "Number Street",
+     "parent": "2",
+     "answer": {
+      "kind": "text",
+      "if_checked": "line2a_yes"
+     },
+     "why": "caption under the street underline. Its answer is the NEXT underline: city, state, ZIP from cp.spouse_address."
+    },
+    {
+     "text": "City State ZIP Code",
+     "parent": "2",
+     "why": "caption under the last spouse-address underline; nothing is written below it."
+    }
+   ]
+  },
+  {
+   "name": "line3",
+   "items": [
+    {
+     "n": "3",
+     "text": "In Column 1, list all of your codebtors. Do not include your spouse as a codebtor if your spouse is filing with you. List the person shown in line 2 again as a codebtor only if that person is a guarantor or cosigner. Make sure you have listed the creditor on Schedule D (Official Form 106D), Schedule E/F (Official Form 106E/F), or Schedule G (Official Form 106G). Use Schedule D, Schedule E/F, or Schedule G to fill out Column 2."
+    },
+    {
+     "text": "Column 1: Your codebtor",
+     "why": "column heading, kept in this block on purpose: the same two headings and \"Check all schedules that apply:\" head the Additional Page. The test locates each block by its first item and skips tokens it has already used, so the entry block must start with a unique item (\"3.1\"). Same lesson as 106G."
+    },
+    {
+     "text": "Column 2: The creditor to whom you owe the debt",
+     "why": "drawn on the same row as the Column 1 heading, to the right."
+    },
+    {
+     "text": "Check all schedules that apply:",
+     "why": "drawn at the top of Column 2, above entry 3.1."
+    }
+   ]
+  },
+  {
+   "name": "line3_entries",
+   "repeat": {
+    "unit": "codebtor_entry",
+    "row_key": "row",
+    "source": "h.codebtors[]",
+    "emit": "page 1 always shows the three printed entry frames 3.1-3.3. Fill one per codebtor, in list order, only when h.has_codebtors is yes. Leave unused frames blank. Never draw a partial entry.",
+    "row_requires": [
+     "party_id (Name, Number Street, City State ZIP Code from the address book)"
+    ],
+    "address": "party_id is a party reference. Draw the name on the Name underline, the street on the Number Street underline, and city, state and ZIP on the City State ZIP Code underline, each filled from the address book.",
+    "column2": "Schedule D / E/F / G boxes are official text. No key collects them yet, so they are drawn unchecked with blank line numbers.",
+    "rows_shown": 3,
+    "overflow": "additional_entries"
+   },
+   "why": "line 3 entries on page 1. The official page shows exactly 3 entries (3.1-3.3), all printed on every filing. A 4th codebtor and later go to the Additional Page.",
+   "columns": {
+    "col1": [
+     {
+      "text": "3.1",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed entry number. Its answer is the codebtor's name (h.codebtors[0].party_id -> name), drawn on the Name underline below this number. Line 1 Yes means at least one codebtor, so 3.1 must have a name when Yes is checked."
+     },
+     {
+      "text": "Name",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address."
+     },
+     {
+      "text": "Number Street",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address."
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 1,
+      "why": "caption under the last address underline; nothing is written below it."
+     },
+     {
+      "text": "3.2",
+      "row": 2,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed entry number. Its answer is the name of codebtor 2 (h.codebtors[1].party_id -> name) when one exists. \"free\" because a Yes answer may have fewer than 3 codebtors; the draw function must refuse a drawn entry that has no party_id, and must not draw a partial entry."
+     },
+     {
+      "text": "Name",
+      "row": 2,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address."
+     },
+     {
+      "text": "Number Street",
+      "row": 2,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address."
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 2,
+      "why": "caption under the last address underline; nothing is written below it."
+     },
+     {
+      "text": "3.3",
+      "row": 3,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed entry number. Its answer is the name of codebtor 3 (h.codebtors[2].party_id -> name) when one exists. \"free\" because a Yes answer may have fewer than 3 codebtors; the draw function must refuse a drawn entry that has no party_id, and must not draw a partial entry."
+     },
+     {
+      "text": "Name",
+      "row": 3,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address."
+     },
+     {
+      "text": "Number Street",
+      "row": 3,
+      "answer": {
+       "kind": "free",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address."
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 3,
+      "why": "caption under the last address underline; nothing is written below it."
+     }
+    ],
+    "col2": [
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "e3_1",
+       "id": "e3_1_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "e3_1",
+       "id": "e3_1_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "e3_1",
+       "id": "e3_1_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "e3_2",
+       "id": "e3_2_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "e3_2",
+       "id": "e3_2_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "e3_2",
+       "id": "e3_2_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "e3_3",
+       "id": "e3_3_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "e3_3",
+       "id": "e3_3_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "e3_3",
+       "id": "e3_3_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank."
+     }
+    ]
+   }
+  },
+  {
+   "name": "additional_page",
+   "items": [
+    {
+     "text": "Additional Page to List More Codebtors",
+     "optional": true,
+     "why": "first text on page 2 after the continuation header; the official form breaks after entry 3.3 (page 1 of ___). Drawn only when there are more than 3 codebtors."
+    },
+    {
+     "text": "Column 1: Your codebtor",
+     "optional": true
+    },
+    {
+     "text": "Column 2: The creditor to whom you owe the debt",
+     "optional": true
+    },
+    {
+     "text": "Check all schedules that apply:",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "additional_entries",
+   "repeat": {
+    "unit": "codebtor_entry",
+    "row_key": "row",
+    "source": "h.codebtors[] from the 4th item on",
+    "emit": "one entry per codebtor after the 3rd, in list order; do not draw an entry that has no codebtor",
+    "row_requires": [
+     "party_id (Name, Number Street, City State ZIP Code from the address book)"
+    ],
+    "entry_number": "official label is \"3._\": draw \"3.\" then the entry number as a separate word (3. 4, 3. 5, ...)",
+    "rows_shown": 8,
+    "overflow": "another copy of the Additional Page"
+   },
+   "why": "continuation of the line 3 entries; every item is optional because the page exists only when a 4th codebtor exists. The official Additional Page shows exactly 8 entries, so this file covers 3 + 8 = 11 codebtors. A 12th needs a further copy of the Additional Page; this file does not list a second copy, so the test as written cannot check one.",
+   "columns": {
+    "col1": [
+     {
+      "text": "3.",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 1,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 2,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 3,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 4,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 5,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 6,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 7,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "3.",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "printed \"3.\" of the official \"3._\" label. Draw \"3.\" as its own word, then the entry number as a separate word in the blank (for example: 3. 4 for the 4th codebtor), then the party name on the Name underline. The entry number is the codebtor's position in h.codebtors[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "line1_yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 8,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     }
+    ],
+    "col2": [
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_1",
+       "id": "add_1_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_1",
+       "id": "add_1_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_1",
+       "id": "add_1_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_2",
+       "id": "add_2_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_2",
+       "id": "add_2_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_2",
+       "id": "add_2_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_3",
+       "id": "add_3_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_3",
+       "id": "add_3_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_3",
+       "id": "add_3_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_4",
+       "id": "add_4_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_4",
+       "id": "add_4_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_4",
+       "id": "add_4_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_5",
+       "id": "add_5_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_5",
+       "id": "add_5_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_5",
+       "id": "add_5_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_6",
+       "id": "add_6_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_6",
+       "id": "add_6_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_6",
+       "id": "add_6_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_7",
+       "id": "add_7_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_7",
+       "id": "add_7_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_7",
+       "id": "add_7_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule D, line",
+      "option": {
+       "group": "add_8",
+       "id": "add_8_d"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule E/F, line",
+      "option": {
+       "group": "add_8",
+       "id": "add_8_ef"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     },
+     {
+      "text": "Schedule G, line",
+      "option": {
+       "group": "add_8",
+       "id": "add_8_g"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "Column 2 checkbox, official text. No answer key collects which schedules apply, so the draw function leaves this box unchecked (closed decision: do not invent keys). The line-number blank after \"line\" is a free write-in; the draw function writes nothing there. Group rule \"any\" accepts zero boxes; when line 1 is No the box must be blank.",
+      "optional": true
+     }
+    ]
+   }
+  }
+ ]
+}

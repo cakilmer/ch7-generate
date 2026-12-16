@@ -1,0 +1,192 @@
+{
+ "form": "106Dec",
+ "source": "official_text/106Dec.txt (Official Form 106Dec, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106Dec",
+  "title": "Declaration About an Individual Debtor’s Schedules",
+  "page_format": "page {n}",
+  "why": "official 106Dec.txt footer is \"Official Form 106Dec  Declaration About an Individual Debtor’s Schedules\" with no page number. The test footer pattern requires \"page N\", so the shortest form it accepts (\"page 1\") is used. Flagged for review: this is the one word on the page not in the official text. Title uses the official right single quote (U+2019) as written."
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original chapter 7 filing"
+  },
+  "preparer": {
+   "rule": "exactly_one",
+   "why": "paid non-attorney question: No or Yes (preparer.paid_non_attorney). Refuse if the value is neither \"no\" nor \"yes\"."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.first, debtor.name.middle, debtor.name.last, then debtor.name.suffix if present. first and last are required; middle and suffix may be blank."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "blank on a solo filing"
+     },
+     {
+      "text": "(Spouse, if filing)",
+      "why": "copied as written in 106Dec.txt (comma, lower-case if); same as 106H."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106H: the district is the answer drawn after the colon, from the same shared caption source 106H uses. No new 106Dec answer key. The scattered \"District of\" fragments in 106Dec.txt are fill-in furniture from the PDF field layout, not separate official labels."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106Dec"
+    },
+    {
+     "text": "Declaration About an Individual Debtor’s Schedules",
+     "why": "official right single quote (U+2019) copied as written."
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "If two married people are filing together, both are equally responsible for supplying correct information."
+    },
+    {
+     "text": "You must file this form whenever you file bankruptcy schedules or amended schedules. Making a false statement, concealing property, or obtaining money or property by fraud in connection with a bankruptcy case can result in fines up to $250,000, or imprisonment for up to 20 years, or both. 18 U.S.C. §§ 152, 1341, 1519, and 3571.",
+     "why": "copied as written, including \"§§\" (U+00A7). \"$250,000,\" is official text, not an answer."
+    }
+   ]
+  },
+  {
+   "name": "sign_below",
+   "items": [
+    {
+     "text": "Sign Below",
+     "why": "section heading as written."
+    },
+    {
+     "text": "Did you pay or agree to pay someone who is NOT an attorney to help you fill out bankruptcy forms?",
+     "why": "unnumbered on the official form; no number is added."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "preparer",
+      "id": "preparer_no"
+     },
+     "why": "preparer.paid_non_attorney = no. Refuse if preparer.non_attorney_name is present."
+    },
+    {
+     "text": "Yes. Name of person",
+     "option": {
+      "group": "preparer",
+      "id": "preparer_yes"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "preparer_yes"
+     },
+     "why": "preparer.paid_non_attorney = yes. Its answer is preparer.non_attorney_name, drawn on the underline after \"person\" on the same row. Refuse if the name is missing. When Yes is not checked, nothing may be written on that underline: the underline is drawn empty and no name is drawn."
+    },
+    {
+     "text": ". Attach Bankruptcy Petition Preparer’s Notice, Declaration, and Signature (Official Form 119).",
+     "why": "official text after the name blank, starting with the period that closes the blank (\"____. Attach ...\"). Draw the \".\" as its own word right after the underline, the same way 106H line 2 does. Official right single quote (U+2019) copied as written. No answer: the Form 119 attachment is the human's to file, not drawn here."
+    },
+    {
+     "text": "Under penalty of perjury, I declare that I have read the summary and schedules filed with this declaration and that they are true and correct."
+    }
+   ]
+  },
+  {
+   "name": "signatures",
+   "why": "signature and date lines are official text with no answer key. Draw the underlines empty. Refuse any supplied signature or date value. Because no item here takes an answer, any word written on these lines fails the test as X.",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "caption under the Debtor 1 signature underline; left blank."
+     },
+     {
+      "text": "Date",
+      "why": "Debtor 1 date underline; left blank."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the Debtor 1 date underline. Plain \"/\" as written."
+     }
+    ],
+    "right": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "caption under the Debtor 2 signature underline; left blank."
+     },
+     {
+      "text": "Date",
+      "why": "Debtor 2 date underline; left blank."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the Debtor 2 date underline. Plain \"/\" as written."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,3661 @@
+{
+ "form": "106AB",
+ "source": "official_text/106AB.txt (Official Form 106A/B, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106A/B",
+  "title": "Schedule A/B: Property",
+  "page_format": "page {n}",
+  "why": "official footer is \"Official Form 106A/B  Schedule A/B: Property  page N\" (106AB.txt prints page 1-10). Page count follows the redraw. Pages 2+ also carry the official \"Debtor 1 ... Case number (if known)\" header, which the test treats as furniture and so is not listed here."
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original chapter 7 filing"
+  },
+  "real_property": {
+   "rule": "exactly_one",
+   "why": "ab.real_property.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.real_property.items is present when no, or if ab.real_property.items is missing or empty when yes."
+  },
+  "re_1_1_type": {
+   "rule": "any",
+   "why": "What is the property? Check all that apply. From the property type of entry 1 of ab.real_property.items[]."
+  },
+  "re_1_1_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "re_1_1_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "re_1_2_type": {
+   "rule": "any",
+   "why": "What is the property? Check all that apply. From the property type of entry 2 of ab.real_property.items[]."
+  },
+  "re_1_2_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "re_1_2_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "re_1_3_type": {
+   "rule": "any",
+   "why": "What is the property? Check all that apply. From the property type of entry 3 of ab.real_property.items[]."
+  },
+  "re_1_3_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "re_1_3_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "vehicles": {
+   "rule": "exactly_one",
+   "why": "ab.vehicles.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.vehicles.items is present when no, or if ab.vehicles.items is missing or empty when yes."
+  },
+  "veh_3_1_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_3_1_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "veh_3_2_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_3_2_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "veh_3_3_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_3_3_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "veh_3_4_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_3_4_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "other_vehicles": {
+   "rule": "exactly_one",
+   "why": "ab.other_vehicles.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.other_vehicles.items is present when no, or if ab.other_vehicles.items is missing or empty when yes."
+  },
+  "veh_4_1_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_4_1_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "veh_4_2_owner": {
+   "rule": "any",
+   "why": "No answer key covers who has an interest (README lists none). Drawn unchecked; group rule is \"any\". Flagged for review: the human decides whether to lock a key (for a solo filing this would be Debtor 1 only)."
+  },
+  "veh_4_2_community": {
+   "rule": "any",
+   "why": "community property box; no answer key, drawn unchecked. Virginia is not a community property state."
+  },
+  "household_goods": {
+   "rule": "exactly_one",
+   "why": "ab.household_goods.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.household_goods.items is present when no, or if ab.household_goods.items is missing or empty when yes."
+  },
+  "electronics": {
+   "rule": "exactly_one",
+   "why": "ab.electronics.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.electronics.items is present when no, or if ab.electronics.items is missing or empty when yes."
+  },
+  "collectibles": {
+   "rule": "exactly_one",
+   "why": "ab.collectibles.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.collectibles.items is present when no, or if ab.collectibles.items is missing or empty when yes."
+  },
+  "sports_hobby_equipment": {
+   "rule": "exactly_one",
+   "why": "ab.sports_hobby_equipment.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.sports_hobby_equipment.items is present when no, or if ab.sports_hobby_equipment.items is missing or empty when yes."
+  },
+  "firearms": {
+   "rule": "exactly_one",
+   "why": "ab.firearms.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.firearms.items is present when no, or if ab.firearms.items is missing or empty when yes."
+  },
+  "clothes": {
+   "rule": "exactly_one",
+   "why": "ab.clothes.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.clothes.items is present when no, or if ab.clothes.items is missing or empty when yes."
+  },
+  "jewelry": {
+   "rule": "exactly_one",
+   "why": "ab.jewelry.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.jewelry.items is present when no, or if ab.jewelry.items is missing or empty when yes."
+  },
+  "non_farm_animals": {
+   "rule": "exactly_one",
+   "why": "ab.non_farm_animals.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.non_farm_animals.items is present when no, or if ab.non_farm_animals.items is missing or empty when yes."
+  },
+  "other_personal_household": {
+   "rule": "exactly_one",
+   "why": "ab.other_personal_household.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.other_personal_household.items is present when no, or if ab.other_personal_household.items is missing or empty when yes."
+  },
+  "cash": {
+   "rule": "exactly_one",
+   "why": "ab.cash.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.cash.amount is present when no, or missing when yes. Cash uses amount, not items."
+  },
+  "deposits": {
+   "rule": "exactly_one",
+   "why": "ab.deposits.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.deposits.items is present when no, or if ab.deposits.items is missing or empty when yes."
+  },
+  "bonds_funds_stocks": {
+   "rule": "exactly_one",
+   "why": "ab.bonds_funds_stocks.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.bonds_funds_stocks.items is present when no, or if ab.bonds_funds_stocks.items is missing or empty when yes."
+  },
+  "business_interests": {
+   "rule": "exactly_one",
+   "why": "ab.business_interests.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.business_interests.items is present when no, or if ab.business_interests.items is missing or empty when yes."
+  },
+  "instruments": {
+   "rule": "exactly_one",
+   "why": "ab.instruments.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.instruments.items is present when no, or if ab.instruments.items is missing or empty when yes."
+  },
+  "retirement": {
+   "rule": "exactly_one",
+   "why": "ab.retirement.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.retirement.items is present when no, or if ab.retirement.items is missing or empty when yes."
+  },
+  "security_deposits": {
+   "rule": "exactly_one",
+   "why": "ab.security_deposits.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.security_deposits.items is present when no, or if ab.security_deposits.items is missing or empty when yes."
+  },
+  "annuities": {
+   "rule": "exactly_one",
+   "why": "ab.annuities.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.annuities.items is present when no, or if ab.annuities.items is missing or empty when yes."
+  },
+  "education_accounts": {
+   "rule": "exactly_one",
+   "why": "ab.education_accounts.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.education_accounts.items is present when no, or if ab.education_accounts.items is missing or empty when yes."
+  },
+  "trusts_future_interests": {
+   "rule": "exactly_one",
+   "why": "ab.trusts_future_interests.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.trusts_future_interests.items is present when no, or if ab.trusts_future_interests.items is missing or empty when yes."
+  },
+  "intellectual_property": {
+   "rule": "exactly_one",
+   "why": "ab.intellectual_property.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.intellectual_property.items is present when no, or if ab.intellectual_property.items is missing or empty when yes."
+  },
+  "licenses_intangibles": {
+   "rule": "exactly_one",
+   "why": "ab.licenses_intangibles.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.licenses_intangibles.items is present when no, or if ab.licenses_intangibles.items is missing or empty when yes."
+  },
+  "tax_refunds": {
+   "rule": "exactly_one",
+   "why": "ab.tax_refunds.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.tax_refunds.items is present when no, or if ab.tax_refunds.items is missing or empty when yes."
+  },
+  "family_support": {
+   "rule": "exactly_one",
+   "why": "ab.family_support.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.family_support.items is present when no, or if ab.family_support.items is missing or empty when yes."
+  },
+  "other_amounts_owed": {
+   "rule": "exactly_one",
+   "why": "ab.other_amounts_owed.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.other_amounts_owed.items is present when no, or if ab.other_amounts_owed.items is missing or empty when yes."
+  },
+  "insurance": {
+   "rule": "exactly_one",
+   "why": "ab.insurance.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.insurance.items is present when no, or if ab.insurance.items is missing or empty when yes."
+  },
+  "due_from_decedent": {
+   "rule": "exactly_one",
+   "why": "ab.due_from_decedent.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.due_from_decedent.items is present when no, or if ab.due_from_decedent.items is missing or empty when yes."
+  },
+  "claims_against_others": {
+   "rule": "exactly_one",
+   "why": "ab.claims_against_others.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.claims_against_others.items is present when no, or if ab.claims_against_others.items is missing or empty when yes."
+  },
+  "contingent_claims": {
+   "rule": "exactly_one",
+   "why": "ab.contingent_claims.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.contingent_claims.items is present when no, or if ab.contingent_claims.items is missing or empty when yes."
+  },
+  "other_financial_assets": {
+   "rule": "exactly_one",
+   "why": "ab.other_financial_assets.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.other_financial_assets.items is present when no, or if ab.other_financial_assets.items is missing or empty when yes."
+  },
+  "business_property": {
+   "rule": "exactly_one",
+   "why": "ab.business_property.answer (line 37): No or Yes. Refuse if the value is neither \"no\" nor \"yes\". No: every sub-line 38-44 is drawn with both boxes empty and no entries (\"Go to Part 6\"); the per-line keys ab.business_property.line38.answer/.items, ab.business_property.line39.answer/.items, ab.business_property.line40.answer/.items, ab.business_property.line41.answer/.items, ab.business_property.line42.answer/.items, ab.business_property.line43.answer/.items, ab.business_property.line44.answer/.items are ignored. Yes: each sub-line 38-44 is answered from its own per-line key (line 38 from ab.business_property.line38.answer/.items, and so on)."
+  },
+  "business_property_38": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line38.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line38.items is present when no, or if ab.business_property.line38.items is missing or empty when yes."
+  },
+  "business_property_39": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line39.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line39.items is present when no, or if ab.business_property.line39.items is missing or empty when yes."
+  },
+  "business_property_40": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line40.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line40.items is present when no, or if ab.business_property.line40.items is missing or empty when yes."
+  },
+  "business_property_41": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line41.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line41.items is present when no, or if ab.business_property.line41.items is missing or empty when yes."
+  },
+  "business_property_42": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line42.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line42.items is present when no, or if ab.business_property.line42.items is missing or empty when yes."
+  },
+  "business_property_43": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line43.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line43.items is present when no, or if ab.business_property.line43.items is missing or empty when yes. Yes leads to the inner personally identifiable information question (group business_property_43_pii), which has no answer key; see that group."
+  },
+  "business_property_43_pii": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_43_yes",
+   "why": "line 43 inner question (personally identifiable information, 11 U.S.C. § 101(41A)). No answer key in the closed list; not invented. Blank unless line 43 Yes is checked. Flagged gap: code must refuse ab.business_property.line43.answer = yes until a key for this question is locked, because the line 43 entries are drawn only after the inner \"Yes. Describe.\"."
+  },
+  "business_property_44": {
+   "rule": "exactly_one",
+   "if_checked": "business_property_yes",
+   "why": "ab.business_property.line44.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.business_property.line44.items is present when no, or if ab.business_property.line44.items is missing or empty when yes."
+  },
+  "farm_property": {
+   "rule": "exactly_one",
+   "why": "ab.farm_property.answer (line 46): No or Yes. Refuse if the value is neither \"no\" nor \"yes\". No: every sub-line 47-51 is drawn with both boxes empty and no entries (\"Go to Part 7\"); the per-line keys ab.farm_property.line47.answer/.items, ab.farm_property.line48.answer/.items, ab.farm_property.line49.answer/.items, ab.farm_property.line50.answer/.items, ab.farm_property.line51.answer/.items are ignored. Yes: each sub-line 47-51 is answered from its own per-line key (line 47 from ab.farm_property.line47.answer/.items, and so on)."
+  },
+  "farm_property_47": {
+   "rule": "exactly_one",
+   "if_checked": "farm_property_yes",
+   "why": "ab.farm_property.line47.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.farm_property.line47.items is present when no, or if ab.farm_property.line47.items is missing or empty when yes."
+  },
+  "farm_property_48": {
+   "rule": "exactly_one",
+   "if_checked": "farm_property_yes",
+   "why": "ab.farm_property.line48.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.farm_property.line48.items is present when no, or if ab.farm_property.line48.items is missing or empty when yes."
+  },
+  "farm_property_49": {
+   "rule": "exactly_one",
+   "if_checked": "farm_property_yes",
+   "why": "ab.farm_property.line49.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.farm_property.line49.items is present when no, or if ab.farm_property.line49.items is missing or empty when yes."
+  },
+  "farm_property_50": {
+   "rule": "exactly_one",
+   "if_checked": "farm_property_yes",
+   "why": "ab.farm_property.line50.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.farm_property.line50.items is present when no, or if ab.farm_property.line50.items is missing or empty when yes."
+  },
+  "farm_property_51": {
+   "rule": "exactly_one",
+   "if_checked": "farm_property_yes",
+   "why": "ab.farm_property.line51.answer: No or Yes. Blank (both boxes empty, key ignored) unless the Part's Yes is checked. When the Part is Yes: refuse if the value is neither \"no\" nor \"yes\", if ab.farm_property.line51.items is present when no, or if ab.farm_property.line51.items is missing or empty when yes."
+  },
+  "other_property": {
+   "rule": "exactly_one",
+   "why": "ab.other_property.answer: No or Yes. Refuse if the value is neither \"no\" nor \"yes\", if ab.other_property.items is present when no, or if ab.other_property.items is missing or empty when yes."
+  }
+ },
+ "formulas": [
+  "15 = 6? + 7? + 8? + 9? + 10? + 11? + 12? + 13? + 14?",
+  "52 = 47? + 48? + 49? + 50? + 51?",
+  "55 = 2",
+  "56 = 5",
+  "57 = 15",
+  "58 = 36",
+  "59 = 45",
+  "60 = 52",
+  "61 = 54",
+  "62 = 56 + 57 + 58 + 59 + 60 + 61",
+  "63 = 55 + 62"
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case and this filing:",
+      "why": "copied as written in 106AB.txt (\"case and this filing\"; differs from 106Dec)."
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.first, debtor.name.middle, debtor.name.last, then debtor.name.suffix if present. first and last are required; middle and suffix may be blank."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "blank on a solo filing"
+     },
+     {
+      "text": "(Spouse, if filing)",
+      "why": "copied as written in 106AB.txt (comma, lower-case if); same as 106Dec."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106H/106Dec: the district is the answer drawn after the colon, from the same shared caption source. No new 106AB answer key. The scattered \"District\" / \"District ofof\" fragments in 106AB.txt are PDF field furniture, not official labels."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown. 106AB.txt page 1 prints no \"(If known)\" after Case number, so none is drawn."
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106A/B"
+    },
+    {
+     "text": "Schedule A/B: Property"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "In each category, separately list and describe items. List an asset only once. If an asset fits in more than one category, list the asset in the category where you think it fits best. Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, attach a separate sheet to this form. On the top of any additional pages, write your name and case number (if known). Answer every question."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: Describe Each Residence, Building, Land, or Other Real Estate You Own or Have an Interest In"
+    },
+    {
+     "n": "1",
+     "text": "Do you own or have any legal or equitable interest in any residence, building, land, or similar property?"
+    },
+    {
+     "text": "No. Go to Part 2.",
+     "option": {
+      "group": "real_property",
+      "id": "real_property_no"
+     },
+     "why": "ab.real_property.answer = no. No 1.x rows are drawn. Refuse if ab.real_property.items is present."
+    },
+    {
+     "text": "Yes. Where is the property?",
+     "option": {
+      "group": "real_property",
+      "id": "real_property_yes"
+     },
+     "why": "ab.real_property.answer = yes. Rows 1.1-1.3 follow, one per entry of ab.real_property.items[], in order. Refuse if ab.real_property.items is missing or empty, or if any entry has no current value."
+    }
+   ]
+  },
+  {
+   "name": "real_property_row_1.1",
+   "why": "printed row 1.1 of 3. Drawn only when ab.real_property.answer = yes and entry 1 exists. Entries past 3 go on a continuation sheet attached separately (not on these pages).",
+   "columns": {
+    "left": [
+     {
+      "n": "1.1",
+      "text": "Street address, if available, or other description",
+      "answer": {
+       "kind": "text",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "entry 1 of ab.real_property.items[]: the address. Drawn only when that entry exists. Draw \"1.1. Street address, if available, or other description\" first and the address on the row(s) under it (the official blank sits above the caption; the caption is drawn first so the label starts with its number)."
+     },
+     {
+      "text": "City State ZIP Code",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "part of the address; may be blank if the address answer already holds it."
+     },
+     {
+      "text": "County",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no separate answer key."
+     },
+     {
+      "text": "If you own or have more than one, list here:",
+      "optional": true,
+      "why": "drawn only when ab.real_property.items[] has 2 or more entries. Kept at the end of row 1.1 (not as its own block) because the same words open line 4.2; a block of its own would let the test match it there."
+     }
+    ],
+    "middle": [
+     {
+      "text": "What is the property? Check all that apply.",
+      "optional": true
+     },
+     {
+      "text": "Single-family home",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_single_family"
+      },
+      "optional": true
+     },
+     {
+      "text": "Duplex or multi-unit building",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_duplex"
+      },
+      "optional": true
+     },
+     {
+      "text": "Condominium or cooperative",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_condo"
+      },
+      "optional": true
+     },
+     {
+      "text": "Manufactured or mobile home",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_manufactured"
+      },
+      "optional": true
+     },
+     {
+      "text": "Land",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_land"
+      },
+      "optional": true
+     },
+     {
+      "text": "Investment property",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_investment"
+      },
+      "optional": true
+     },
+     {
+      "text": "Timeshare",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_timeshare"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other",
+      "option": {
+       "group": "re_1_1_type",
+       "id": "re_1_1_other"
+      },
+      "answer": {
+       "kind": "free",
+       "if_checked": "re_1_1_other"
+      },
+      "optional": true,
+      "why": "property type Other; the write-in on its underline is the type text, drawn only when Other is checked."
+     },
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "re_1_1_owner",
+       "id": "re_1_1_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "re_1_1_owner",
+       "id": "re_1_1_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "re_1_1_owner",
+       "id": "re_1_1_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "re_1_1_owner",
+       "id": "re_1_1_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other information you wish to add about this item, such as local property identification number:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "README gives one current value per entry, which is the portion you own. Entire-property value has no key of its own: drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 1 of ab.real_property.items[]. Refuse if missing. Stack the two value captions (entire, then portion), each with its $ under it."
+     },
+     {
+      "text": "Describe the nature of your ownership interest (such as fee simple, tenancy by the entireties, or a life estate), if known.",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "re_1_1_community",
+       "id": "re_1_1_community"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "real_property_row_1.2",
+   "why": "printed row 1.2 of 3. Drawn only when ab.real_property.answer = yes and entry 2 exists. Entries past 3 go on a continuation sheet attached separately (not on these pages).",
+   "columns": {
+    "left": [
+     {
+      "n": "1.2",
+      "text": "Street address, if available, or other description",
+      "answer": {
+       "kind": "text",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "entry 2 of ab.real_property.items[]: the address. Drawn only when that entry exists. Draw \"1.2. Street address, if available, or other description\" first and the address on the row(s) under it (the official blank sits above the caption; the caption is drawn first so the label starts with its number)."
+     },
+     {
+      "text": "City State ZIP Code",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "part of the address; may be blank if the address answer already holds it."
+     },
+     {
+      "text": "County",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no separate answer key."
+     }
+    ],
+    "middle": [
+     {
+      "text": "What is the property? Check all that apply.",
+      "optional": true
+     },
+     {
+      "text": "Single-family home",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_single_family"
+      },
+      "optional": true
+     },
+     {
+      "text": "Duplex or multi-unit building",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_duplex"
+      },
+      "optional": true
+     },
+     {
+      "text": "Condominium or cooperative",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_condo"
+      },
+      "optional": true
+     },
+     {
+      "text": "Manufactured or mobile home",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_manufactured"
+      },
+      "optional": true
+     },
+     {
+      "text": "Land",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_land"
+      },
+      "optional": true
+     },
+     {
+      "text": "Investment property",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_investment"
+      },
+      "optional": true
+     },
+     {
+      "text": "Timeshare",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_timeshare"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other",
+      "option": {
+       "group": "re_1_2_type",
+       "id": "re_1_2_other"
+      },
+      "answer": {
+       "kind": "free",
+       "if_checked": "re_1_2_other"
+      },
+      "optional": true,
+      "why": "property type Other; the write-in on its underline is the type text, drawn only when Other is checked."
+     },
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "re_1_2_owner",
+       "id": "re_1_2_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "re_1_2_owner",
+       "id": "re_1_2_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "re_1_2_owner",
+       "id": "re_1_2_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "re_1_2_owner",
+       "id": "re_1_2_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other information you wish to add about this item, such as local property identification number:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "README gives one current value per entry, which is the portion you own. Entire-property value has no key of its own: drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 2 of ab.real_property.items[]. Refuse if missing. Stack the two value captions (entire, then portion), each with its $ under it."
+     },
+     {
+      "text": "Describe the nature of your ownership interest (such as fee simple, tenancy by the entireties, or a life estate), if known.",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "re_1_2_community",
+       "id": "re_1_2_community"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "real_property_row_1.3",
+   "why": "printed row 1.3 of 3. Drawn only when ab.real_property.answer = yes and entry 3 exists. Entries past 3 go on a continuation sheet attached separately (not on these pages).",
+   "columns": {
+    "left": [
+     {
+      "n": "1.3",
+      "text": "Street address, if available, or other description",
+      "answer": {
+       "kind": "text",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "entry 3 of ab.real_property.items[]: the address. Drawn only when that entry exists. Draw \"1.3. Street address, if available, or other description\" first and the address on the row(s) under it (the official blank sits above the caption; the caption is drawn first so the label starts with its number)."
+     },
+     {
+      "text": "City State ZIP Code",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "part of the address; may be blank if the address answer already holds it."
+     },
+     {
+      "text": "County",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no separate answer key."
+     }
+    ],
+    "middle": [
+     {
+      "text": "What is the property? Check all that apply.",
+      "optional": true
+     },
+     {
+      "text": "Single-family home",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_single_family"
+      },
+      "optional": true
+     },
+     {
+      "text": "Duplex or multi-unit building",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_duplex"
+      },
+      "optional": true
+     },
+     {
+      "text": "Condominium or cooperative",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_condo"
+      },
+      "optional": true
+     },
+     {
+      "text": "Manufactured or mobile home",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_manufactured"
+      },
+      "optional": true
+     },
+     {
+      "text": "Land",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_land"
+      },
+      "optional": true
+     },
+     {
+      "text": "Investment property",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_investment"
+      },
+      "optional": true
+     },
+     {
+      "text": "Timeshare",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_timeshare"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other",
+      "option": {
+       "group": "re_1_3_type",
+       "id": "re_1_3_other"
+      },
+      "answer": {
+       "kind": "free",
+       "if_checked": "re_1_3_other"
+      },
+      "optional": true,
+      "why": "property type Other; the write-in on its underline is the type text, drawn only when Other is checked."
+     },
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "re_1_3_owner",
+       "id": "re_1_3_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "re_1_3_owner",
+       "id": "re_1_3_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "re_1_3_owner",
+       "id": "re_1_3_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "re_1_3_owner",
+       "id": "re_1_3_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Other information you wish to add about this item, such as local property identification number:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "README gives one current value per entry, which is the portion you own. Entire-property value has no key of its own: drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 3 of ab.real_property.items[]. Refuse if missing. Stack the two value captions (entire, then portion), each with its $ under it."
+     },
+     {
+      "text": "Describe the nature of your ownership interest (such as fee simple, tenancy by the entireties, or a life estate), if known.",
+      "answer": {
+       "kind": "free",
+       "if_checked": "real_property_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "re_1_3_community",
+       "id": "re_1_3_community"
+      },
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "line2",
+   "items": [
+    {
+     "n": "2",
+     "text": "Add the dollar value of the portion you own for all of your entries from Part 1, including any entries for pages you have attached for Part 1. Write that number here.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed by code: sum of the portion-you-own value of every ab.real_property.items[] entry, continuation entries included. $0.00 when the answer is no. Not a test formula: rows 1.1-1.3 carry dotted numbers the formula parser cannot name, and continuation entries are not on these pages. Leader dots are not drawn."
+    }
+   ]
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Describe Your Vehicles"
+    },
+    {
+     "text": "Do you own, lease, or have legal or equitable interest in any vehicles, whether they are registered or not? Include any vehicles you own that someone else drives. If you lease a vehicle, also report it on Schedule G: Executory Contracts and Unexpired Leases.",
+     "why": "unnumbered on the official form; no number is added."
+    },
+    {
+     "n": "3",
+     "text": "Cars, vans, trucks, tractors, sport utility vehicles, motorcycles"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "vehicles",
+      "id": "vehicles_no"
+     },
+     "why": "ab.vehicles.answer = no. Refuse if ab.vehicles.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "vehicles",
+      "id": "vehicles_yes"
+     },
+     "why": "ab.vehicles.answer = yes. Rows 3.1-3.4 follow. Refuse if ab.vehicles.items is missing or empty, or if any entry has no current value."
+    }
+   ]
+  },
+  {
+   "name": "vehicles_row_3.1",
+   "why": "printed row 3.1 of 4. Drawn only when ab.vehicles.answer = yes and entry 1 exists. Entries past 4 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "3.1",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1 of ab.vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1: year."
+     },
+     {
+      "text": "Approximate mileage:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "If you own or have more than one, describe here:",
+      "optional": true,
+      "why": "drawn only when ab.vehicles.items[] has 2 or more entries. Kept at the end of row 3.1 for the same reason as the Part 1 heading."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_3_1_owner",
+       "id": "veh_3_1_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_3_1_owner",
+       "id": "veh_3_1_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_3_1_owner",
+       "id": "veh_3_1_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_3_1_owner",
+       "id": "veh_3_1_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_3_1_community",
+       "id": "veh_3_1_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 1 of ab.vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "vehicles_row_3.2",
+   "why": "printed row 3.2 of 4. Drawn only when ab.vehicles.answer = yes and entry 2 exists. Entries past 4 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "3.2",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2 of ab.vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2: year."
+     },
+     {
+      "text": "Approximate mileage:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_3_2_owner",
+       "id": "veh_3_2_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_3_2_owner",
+       "id": "veh_3_2_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_3_2_owner",
+       "id": "veh_3_2_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_3_2_owner",
+       "id": "veh_3_2_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_3_2_community",
+       "id": "veh_3_2_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 2 of ab.vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "vehicles_row_3.3",
+   "why": "printed row 3.3 of 4. Drawn only when ab.vehicles.answer = yes and entry 3 exists. Entries past 4 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "3.3",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 3 of ab.vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 3: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 3: year."
+     },
+     {
+      "text": "Approximate mileage:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_3_3_owner",
+       "id": "veh_3_3_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_3_3_owner",
+       "id": "veh_3_3_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_3_3_owner",
+       "id": "veh_3_3_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_3_3_owner",
+       "id": "veh_3_3_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_3_3_community",
+       "id": "veh_3_3_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 3 of ab.vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "vehicles_row_3.4",
+   "why": "printed row 3.4 of 4. Drawn only when ab.vehicles.answer = yes and entry 4 exists. Entries past 4 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "3.4",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 4 of ab.vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 4: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 4: year."
+     },
+     {
+      "text": "Approximate mileage:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_3_4_owner",
+       "id": "veh_3_4_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_3_4_owner",
+       "id": "veh_3_4_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_3_4_owner",
+       "id": "veh_3_4_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_3_4_owner",
+       "id": "veh_3_4_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_3_4_community",
+       "id": "veh_3_4_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 4 of ab.vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line4",
+   "items": [
+    {
+     "n": "4",
+     "text": "Watercraft, aircraft, motor homes, ATVs and other recreational vehicles, other vehicles, and accessories"
+    },
+    {
+     "text": "Examples: Boats, trailers, motors, personal watercraft, fishing vessels, snowmobiles, motorcycle accessories"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "other_vehicles",
+      "id": "other_vehicles_no"
+     },
+     "why": "ab.other_vehicles.answer = no. Refuse if ab.other_vehicles.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "other_vehicles",
+      "id": "other_vehicles_yes"
+     },
+     "why": "ab.other_vehicles.answer = yes. Rows 4.1-4.2 follow. Refuse if ab.other_vehicles.items is missing or empty, or if any entry has no current value."
+    }
+   ]
+  },
+  {
+   "name": "other_vehicles_row_4.1",
+   "why": "printed row 4.1 of 2. Drawn only when ab.other_vehicles.answer = yes and entry 1 exists. Entries past 2 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "4.1",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1 of ab.other_vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 1: year."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     },
+     {
+      "text": "If you own or have more than one, list here:",
+      "optional": true,
+      "why": "drawn only when ab.other_vehicles.items[] has 2 or more entries. Kept at the end of row 4.1 for the same reason as the Part 1 heading."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_4_1_owner",
+       "id": "veh_4_1_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_4_1_owner",
+       "id": "veh_4_1_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_4_1_owner",
+       "id": "veh_4_1_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_4_1_owner",
+       "id": "veh_4_1_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_4_1_community",
+       "id": "veh_4_1_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 1 of ab.other_vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "other_vehicles_row_4.2",
+   "why": "printed row 4.2 of 2. Drawn only when ab.other_vehicles.answer = yes and entry 2 exists. Entries past 2 go on a continuation sheet attached separately.",
+   "columns": {
+    "left": [
+     {
+      "n": "4.2",
+      "text": "Make:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2 of ab.other_vehicles.items[]: make."
+     },
+     {
+      "text": "Model:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2: model."
+     },
+     {
+      "text": "Year:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "entry 2: year."
+     },
+     {
+      "text": "Other information:",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "optional write-in; no answer key, drawn empty."
+     }
+    ],
+    "middle": [
+     {
+      "text": "Who has an interest in the property? Check one.",
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "veh_4_2_owner",
+       "id": "veh_4_2_d1"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "veh_4_2_owner",
+       "id": "veh_4_2_d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "veh_4_2_owner",
+       "id": "veh_4_2_d1d2"
+      },
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "veh_4_2_owner",
+       "id": "veh_4_2_other_party"
+      },
+      "optional": true
+     },
+     {
+      "text": "Check if this is community property (see instructions)",
+      "option": {
+       "group": "veh_4_2_community",
+       "id": "veh_4_2_community"
+      },
+      "optional": true
+     }
+    ],
+    "right": [
+     {
+      "text": "Do not deduct secured claims or exemptions. Put the amount of any secured claims on Schedule D: Creditors Who Have Claims Secured by Property.",
+      "optional": true
+     },
+     {
+      "text": "Current value of the entire property?",
+      "answer": {
+       "kind": "free",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "no key of its own (see row 1.1); drawn empty. Flagged for review."
+     },
+     {
+      "text": "Current value of the portion you own?",
+      "answer": {
+       "kind": "money",
+       "if_checked": "other_vehicles_yes"
+      },
+      "optional": true,
+      "why": "current value of entry 2 of ab.other_vehicles.items[]. Refuse if missing."
+     }
+    ]
+   }
+  },
+  {
+   "name": "line5",
+   "items": [
+    {
+     "n": "5",
+     "text": "Add the dollar value of the portion you own for all of your entries from Part 2, including any entries for pages you have attached for Part 2. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed by code: sum of portion-you-own over ab.vehicles.items[] and ab.other_vehicles.items[], continuation entries included. $0.00 when both answers are no. No period after \"here\" in 106AB.txt; none added. Not a test formula (dotted row numbers)."
+    }
+   ]
+  },
+  {
+   "name": "part3",
+   "items": [
+    {
+     "text": "Part 3: Describe Your Personal and Household Items"
+    },
+    {
+     "text": "Do you own or have any legal or equitable interest in any of the following items?"
+    },
+    {
+     "text": "Current value of the portion you own?"
+    },
+    {
+     "text": "Do not deduct secured claims or exemptions."
+    },
+    {
+     "n": "6",
+     "text": "Household goods and furnishings",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "household_goods_yes"
+     },
+     "why": "ab.household_goods. One printed amount: the sum of the current values of every entry in ab.household_goods.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 6 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Major appliances, furniture, linens, china, kitchenware",
+     "parent": "6"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "household_goods",
+      "id": "household_goods_no"
+     },
+     "parent": "6",
+     "why": "ab.household_goods.answer = no. Refuse if ab.household_goods.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "household_goods",
+      "id": "household_goods_yes"
+     },
+     "parent": "6",
+     "why": "ab.household_goods.answer = yes. Refuse if ab.household_goods.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "7",
+     "text": "Electronics",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "electronics_yes"
+     },
+     "why": "ab.electronics. One printed amount: the sum of the current values of every entry in ab.electronics.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 7 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Televisions and radios; audio, video, stereo, and digital equipment; computers, printers, scanners; music collections; electronic devices including cell phones, cameras, media players, games",
+     "parent": "7"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "electronics",
+      "id": "electronics_no"
+     },
+     "parent": "7",
+     "why": "ab.electronics.answer = no. Refuse if ab.electronics.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "electronics",
+      "id": "electronics_yes"
+     },
+     "parent": "7",
+     "why": "ab.electronics.answer = yes. Refuse if ab.electronics.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "8",
+     "text": "Collectibles of value",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "collectibles_yes"
+     },
+     "why": "ab.collectibles. One printed amount: the sum of the current values of every entry in ab.collectibles.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 8 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Antiques and figurines; paintings, prints, or other artwork; books, pictures, or other art objects; stamp, coin, or baseball card collections; other collections, memorabilia, collectibles",
+     "parent": "8"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "collectibles",
+      "id": "collectibles_no"
+     },
+     "parent": "8",
+     "why": "ab.collectibles.answer = no. Refuse if ab.collectibles.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "collectibles",
+      "id": "collectibles_yes"
+     },
+     "parent": "8",
+     "why": "ab.collectibles.answer = yes. Refuse if ab.collectibles.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "9",
+     "text": "Equipment for sports and hobbies",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "sports_hobby_equipment_yes"
+     },
+     "why": "ab.sports_hobby_equipment. One printed amount: the sum of the current values of every entry in ab.sports_hobby_equipment.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 9 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Sports, photographic, exercise, and other hobby equipment; bicycles, pool tables, golf clubs, skis; canoes and kayaks; carpentry tools; musical instruments",
+     "parent": "9"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "sports_hobby_equipment",
+      "id": "sports_hobby_equipment_no"
+     },
+     "parent": "9",
+     "why": "ab.sports_hobby_equipment.answer = no. Refuse if ab.sports_hobby_equipment.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "sports_hobby_equipment",
+      "id": "sports_hobby_equipment_yes"
+     },
+     "parent": "9",
+     "why": "ab.sports_hobby_equipment.answer = yes. Refuse if ab.sports_hobby_equipment.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "10",
+     "text": "Firearms",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "firearms_yes"
+     },
+     "why": "ab.firearms. One printed amount: the sum of the current values of every entry in ab.firearms.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 10 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Pistols, rifles, shotguns, ammunition, and related equipment",
+     "parent": "10"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "firearms",
+      "id": "firearms_no"
+     },
+     "parent": "10",
+     "why": "ab.firearms.answer = no. Refuse if ab.firearms.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "firearms",
+      "id": "firearms_yes"
+     },
+     "parent": "10",
+     "why": "ab.firearms.answer = yes. Refuse if ab.firearms.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "11",
+     "text": "Clothes",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "clothes_yes"
+     },
+     "why": "ab.clothes. One printed amount: the sum of the current values of every entry in ab.clothes.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 11 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Everyday clothes, furs, leather coats, designer wear, shoes, accessories",
+     "parent": "11"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "clothes",
+      "id": "clothes_no"
+     },
+     "parent": "11",
+     "why": "ab.clothes.answer = no. Refuse if ab.clothes.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "clothes",
+      "id": "clothes_yes"
+     },
+     "parent": "11",
+     "why": "ab.clothes.answer = yes. Refuse if ab.clothes.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "12",
+     "text": "Jewelry",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "jewelry_yes"
+     },
+     "why": "ab.jewelry. One printed amount: the sum of the current values of every entry in ab.jewelry.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 12 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Everyday jewelry, costume jewelry, engagement rings, wedding rings, heirloom jewelry, watches, gems, gold, silver",
+     "parent": "12"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "jewelry",
+      "id": "jewelry_no"
+     },
+     "parent": "12",
+     "why": "ab.jewelry.answer = no. Refuse if ab.jewelry.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "jewelry",
+      "id": "jewelry_yes"
+     },
+     "parent": "12",
+     "why": "ab.jewelry.answer = yes. Refuse if ab.jewelry.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "13",
+     "text": "Non-farm animals",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "non_farm_animals_yes"
+     },
+     "why": "ab.non_farm_animals. One printed amount: the sum of the current values of every entry in ab.non_farm_animals.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe.\" (they belong to line 13 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Dogs, cats, birds, horses",
+     "parent": "13"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "non_farm_animals",
+      "id": "non_farm_animals_no"
+     },
+     "parent": "13",
+     "why": "ab.non_farm_animals.answer = no. Refuse if ab.non_farm_animals.items is present."
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "non_farm_animals",
+      "id": "non_farm_animals_yes"
+     },
+     "parent": "13",
+     "why": "ab.non_farm_animals.answer = yes. Refuse if ab.non_farm_animals.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "14",
+     "text": "Any other personal and household items you did not already list, including any health aids you did not list",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "other_personal_household_yes"
+     },
+     "why": "ab.other_personal_household. One printed amount: the sum of the current values of every entry in ab.other_personal_household.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information.\" (they belong to line 14 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "other_personal_household",
+      "id": "other_personal_household_no"
+     },
+     "parent": "14",
+     "why": "ab.other_personal_household.answer = no. Refuse if ab.other_personal_household.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "other_personal_household",
+      "id": "other_personal_household_yes"
+     },
+     "parent": "14",
+     "why": "ab.other_personal_household.answer = yes. Refuse if ab.other_personal_household.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "15",
+     "text": "Add the dollar value of all of your entries from Part 3, including any entries for pages you have attached for Part 3. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "sum of lines 6-14 (each already holds its full category sum, continuation entries included). $0.00 when all are no. Checked by formula."
+    }
+   ]
+  },
+  {
+   "name": "part4",
+   "items": [
+    {
+     "text": "Part 4: Describe Your Financial Assets"
+    },
+    {
+     "text": "Do you own or have any legal or equitable interest in any of the following?"
+    },
+    {
+     "text": "Current value of the portion you own?"
+    },
+    {
+     "text": "Do not deduct secured claims or exemptions."
+    },
+    {
+     "n": "16",
+     "text": "Cash"
+    },
+    {
+     "text": "Examples: Money you have in your wallet, in your home, in a safe deposit box, and on hand when you file your petition"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "cash",
+      "id": "cash_no"
+     },
+     "why": "ab.cash.answer = no. Refuse if ab.cash.amount is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "cash",
+      "id": "cash_yes"
+     },
+     "why": "ab.cash.answer = yes. Refuse if ab.cash.amount is missing. Leader dots are not drawn."
+    },
+    {
+     "text": "Cash:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "cash_yes"
+     },
+     "why": "ab.cash.amount (money). Nothing may be written here when No is checked."
+    },
+    {
+     "n": "17",
+     "text": "Deposits of money"
+    },
+    {
+     "text": "Examples: Checking, savings, or other financial accounts; certificates of deposit; shares in credit unions, brokerage houses, and other similar institutions. If you have multiple accounts with the same institution, list each."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "deposits",
+      "id": "deposits_no"
+     },
+     "why": "ab.deposits.answer = no. Refuse if ab.deposits.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "deposits",
+      "id": "deposits_yes"
+     },
+     "why": "ab.deposits.answer = yes. Refuse if ab.deposits.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Institution name:",
+     "why": "column caption over rows 17.1-17.9; no answer of its own."
+    },
+    {
+     "n": "17.1",
+     "text": "Checking account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Checking account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.2",
+     "text": "Checking account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Checking account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.3",
+     "text": "Savings account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Savings account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.4",
+     "text": "Savings account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Savings account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.5",
+     "text": "Certificates of deposit:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Certificates of deposit:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "n": "17.6",
+     "text": "Other financial account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Other financial account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.7",
+     "text": "Other financial account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Other financial account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.8",
+     "text": "Other financial account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Other financial account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "17.9",
+     "text": "Other financial account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Other financial account:\". Drawn only for an entry of ab.deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "18",
+     "text": "Bonds, mutual funds, or publicly traded stocks"
+    },
+    {
+     "text": "Examples: Bond funds, investment accounts with brokerage firms, money market accounts"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "bonds_funds_stocks",
+      "id": "bonds_funds_stocks_no"
+     },
+     "why": "ab.bonds_funds_stocks.answer = no. Refuse if ab.bonds_funds_stocks.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "bonds_funds_stocks",
+      "id": "bonds_funds_stocks_yes"
+     },
+     "why": "ab.bonds_funds_stocks.answer = yes. Refuse if ab.bonds_funds_stocks.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Institution or issuer name:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "bonds_funds_stocks_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.bonds_funds_stocks.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked."
+    },
+    {
+     "n": "19",
+     "text": "Non-publicly traded stock and interests in incorporated and unincorporated businesses, including an interest in an LLC, partnership, and joint venture"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_interests",
+      "id": "business_interests_no"
+     },
+     "why": "ab.business_interests.answer = no. Refuse if ab.business_interests.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them.",
+     "option": {
+      "group": "business_interests",
+      "id": "business_interests_yes"
+     },
+     "why": "ab.business_interests.answer = yes. Refuse if ab.business_interests.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. The two column captions are drawn after this Yes text (the official form prints them on the No row, to the right)."
+    },
+    {
+     "text": "Name of entity:",
+     "why": "column caption; the entity names are drawn in the rows under the captions and belong to \"% of ownership:\", the last caption."
+    },
+    {
+     "text": "% of ownership:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_interests_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.business_interests.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked. Each row: entity name, percent of ownership (\"%\" drawn after the number), current value. The \"0%\" in 106AB.txt is a PDF field default, not official text; it is not drawn."
+    },
+    {
+     "n": "20",
+     "text": "Government and corporate bonds and other negotiable and non-negotiable instruments"
+    },
+    {
+     "text": "Negotiable instruments include personal checks, cashiers’ checks, promissory notes, and money orders."
+    },
+    {
+     "text": "Non-negotiable instruments are those you cannot transfer to someone by signing or delivering them."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "instruments",
+      "id": "instruments_no"
+     },
+     "why": "ab.instruments.answer = no. Refuse if ab.instruments.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them.",
+     "option": {
+      "group": "instruments",
+      "id": "instruments_yes"
+     },
+     "why": "ab.instruments.answer = yes. Refuse if ab.instruments.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Issuer name:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "instruments_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.instruments.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked."
+    },
+    {
+     "n": "21",
+     "text": "Retirement or pension accounts"
+    },
+    {
+     "text": "Examples: Interests in IRA, ERISA, Keogh, 401(k), 403(b), thrift savings accounts, or other pension or profit-sharing plans"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "retirement",
+      "id": "retirement_no"
+     },
+     "why": "ab.retirement.answer = no. Refuse if ab.retirement.items is present."
+    },
+    {
+     "text": "Yes. List each account separately.",
+     "option": {
+      "group": "retirement",
+      "id": "retirement_yes"
+     },
+     "why": "ab.retirement.answer = yes. Refuse if ab.retirement.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Type of account:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "Institution name:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "401(k) or similar plan:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"401(k) or similar plan:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Pension plan:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Pension plan:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "IRA:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"IRA:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Retirement account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Retirement account:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Keogh:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Keogh:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Additional account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Additional account:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "text": "Additional account:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "retirement_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Additional account:\". Drawn only for an entry of ab.retirement.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code. Two rows share this label; fill the first before the second."
+    },
+    {
+     "n": "22",
+     "text": "Security deposits and prepayments"
+    },
+    {
+     "text": "Your share of all unused deposits you have made so that you may continue service or use from a company"
+    },
+    {
+     "text": "Examples: Agreements with landlords, prepaid rent, public utilities (electric, gas, water), telecommunications companies, or others"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "security_deposits",
+      "id": "security_deposits_no"
+     },
+     "why": "ab.security_deposits.answer = no. Refuse if ab.security_deposits.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "security_deposits",
+      "id": "security_deposits_yes"
+     },
+     "why": "ab.security_deposits.answer = yes. Refuse if ab.security_deposits.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Institution name or individual:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "Electric:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Electric:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Gas:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Gas:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Heating oil:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Heating oil:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Security deposit on rental unit:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Security deposit on rental unit:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Prepaid rent:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Prepaid rent:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Telephone:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Telephone:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Water:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Water:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Rented furniture:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Rented furniture:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Other:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "security_deposits_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Other:\". Drawn only for an entry of ab.security_deposits.items[] of this type, with its institution/name and current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "n": "23",
+     "text": "Annuities (A contract for a periodic payment of money to you, either for life or for a number of years)"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "annuities",
+      "id": "annuities_no"
+     },
+     "why": "ab.annuities.answer = no. Refuse if ab.annuities.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "annuities",
+      "id": "annuities_yes"
+     },
+     "why": "ab.annuities.answer = yes. Refuse if ab.annuities.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Issuer name and description:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "annuities_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.annuities.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked."
+    },
+    {
+     "n": "24",
+     "text": "Interests in an education IRA, in an account in a qualified ABLE program, or under a qualified state tuition program."
+    },
+    {
+     "text": "26 U.S.C. §§ 530(b)(1), 529A(b), and 529(b)(1)."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "education_accounts",
+      "id": "education_accounts_no"
+     },
+     "why": "ab.education_accounts.answer = no. Refuse if ab.education_accounts.items is present."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "education_accounts",
+      "id": "education_accounts_yes"
+     },
+     "why": "ab.education_accounts.answer = yes. Refuse if ab.education_accounts.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Institution name and description. Separately file the records of any interests.11 U.S.C. § 521(c):",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "education_accounts_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.education_accounts.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked. Copied as written, including \"interests.11\" with no space and \"§\" (U+00A7)."
+    },
+    {
+     "n": "25",
+     "text": "Trusts, equitable or future interests in property (other than anything listed in line 1), and rights or powers exercisable for your benefit",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "trusts_future_interests_yes"
+     },
+     "why": "ab.trusts_future_interests. One printed amount: the sum of the current values of every entry in ab.trusts_future_interests.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information about them.\" (they belong to line 25 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "trusts_future_interests",
+      "id": "trusts_future_interests_no"
+     },
+     "parent": "25",
+     "why": "ab.trusts_future_interests.answer = no. Refuse if ab.trusts_future_interests.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them.",
+     "option": {
+      "group": "trusts_future_interests",
+      "id": "trusts_future_interests_yes"
+     },
+     "parent": "25",
+     "why": "ab.trusts_future_interests.answer = yes. Refuse if ab.trusts_future_interests.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "26",
+     "text": "Patents, copyrights, trademarks, trade secrets, and other intellectual property",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "intellectual_property_yes"
+     },
+     "why": "ab.intellectual_property. One printed amount: the sum of the current values of every entry in ab.intellectual_property.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information about them.\" (they belong to line 26 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Internet domain names, websites, proceeds from royalties and licensing agreements",
+     "parent": "26"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "intellectual_property",
+      "id": "intellectual_property_no"
+     },
+     "parent": "26",
+     "why": "ab.intellectual_property.answer = no. Refuse if ab.intellectual_property.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them.",
+     "option": {
+      "group": "intellectual_property",
+      "id": "intellectual_property_yes"
+     },
+     "parent": "26",
+     "why": "ab.intellectual_property.answer = yes. Refuse if ab.intellectual_property.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "27",
+     "text": "Licenses, franchises, and other general intangibles",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "licenses_intangibles_yes"
+     },
+     "why": "ab.licenses_intangibles. One printed amount: the sum of the current values of every entry in ab.licenses_intangibles.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information about them.\" (they belong to line 27 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Building permits, exclusive licenses, cooperative association holdings, liquor licenses, professional licenses",
+     "parent": "27"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "licenses_intangibles",
+      "id": "licenses_intangibles_no"
+     },
+     "parent": "27",
+     "why": "ab.licenses_intangibles.answer = no. Refuse if ab.licenses_intangibles.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them.",
+     "option": {
+      "group": "licenses_intangibles",
+      "id": "licenses_intangibles_yes"
+     },
+     "parent": "27",
+     "why": "ab.licenses_intangibles.answer = yes. Refuse if ab.licenses_intangibles.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "text": "Money or property owed to you?",
+     "why": "unnumbered sub-heading as written."
+    },
+    {
+     "text": "Current value of the portion you own?"
+    },
+    {
+     "text": "Do not deduct secured claims or exemptions."
+    },
+    {
+     "n": "28",
+     "text": "Tax refunds owed to you"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "tax_refunds",
+      "id": "tax_refunds_no"
+     },
+     "why": "ab.tax_refunds.answer = no. Refuse if ab.tax_refunds.items is present."
+    },
+    {
+     "text": "Yes. Give specific information about them, including whether you already filed the returns and the tax years.",
+     "option": {
+      "group": "tax_refunds",
+      "id": "tax_refunds_yes"
+     },
+     "why": "ab.tax_refunds.answer = yes. Refuse if ab.tax_refunds.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. Its answer is the description of the entries (whether returns were filed, tax years), drawn on the rows after this text, before the Federal row.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "tax_refunds_yes"
+     }
+    },
+    {
+     "text": "Federal:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "tax_refunds_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Federal:\". Drawn only for an entry of ab.tax_refunds.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "State:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "tax_refunds_yes"
+     },
+     "optional": true,
+     "why": "printed row \"State:\". Drawn only for an entry of ab.tax_refunds.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Local:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "tax_refunds_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Local:\". Drawn only for an entry of ab.tax_refunds.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "n": "29",
+     "text": "Family support"
+    },
+    {
+     "text": "Examples: Past due or lump sum alimony, spousal support, child support, maintenance, divorce settlement, property settlement"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "family_support",
+      "id": "family_support_no"
+     },
+     "why": "ab.family_support.answer = no. Refuse if ab.family_support.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "family_support",
+      "id": "family_support_yes"
+     },
+     "why": "ab.family_support.answer = yes. Refuse if ab.family_support.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. Its answer is the description of the entries, drawn on the rows after this text, before the Alimony row.",
+     "answer": {
+      "kind": "text",
+      "if_checked": "family_support_yes"
+     }
+    },
+    {
+     "text": "Alimony:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "family_support_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Alimony:\". Drawn only for an entry of ab.family_support.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Maintenance:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "family_support_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Maintenance:\". Drawn only for an entry of ab.family_support.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Support:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "family_support_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Support:\". Drawn only for an entry of ab.family_support.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Divorce settlement:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "family_support_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Divorce settlement:\". Drawn only for an entry of ab.family_support.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "text": "Property settlement:",
+     "answer": {
+      "kind": "money",
+      "if_checked": "family_support_yes"
+     },
+     "optional": true,
+     "why": "printed row \"Property settlement:\". Drawn only for an entry of ab.family_support.items[] of this type, with its current value. Refuse a drawn row with no amount. Flagged: README names no item field for the account type, so the field that maps an entry to this row must be locked before code."
+    },
+    {
+     "n": "30",
+     "text": "Other amounts someone owes you",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "other_amounts_owed_yes"
+     },
+     "why": "ab.other_amounts_owed. One printed amount: the sum of the current values of every entry in ab.other_amounts_owed.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information.\" (they belong to line 30 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Unpaid wages, disability insurance payments, disability benefits, sick pay, vacation pay, workers’ compensation, Social Security benefits; unpaid loans you made to someone else",
+     "parent": "30"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "other_amounts_owed",
+      "id": "other_amounts_owed_no"
+     },
+     "parent": "30",
+     "why": "ab.other_amounts_owed.answer = no. Refuse if ab.other_amounts_owed.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "other_amounts_owed",
+      "id": "other_amounts_owed_yes"
+     },
+     "parent": "30",
+     "why": "ab.other_amounts_owed.answer = yes. Refuse if ab.other_amounts_owed.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "31",
+     "text": "Interests in insurance policies"
+    },
+    {
+     "text": "Examples: Health, disability, or life insurance; health savings account (HSA); credit, homeowner’s, or renter’s insurance"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "insurance",
+      "id": "insurance_no"
+     },
+     "why": "ab.insurance.answer = no. Refuse if ab.insurance.items is present."
+    },
+    {
+     "text": "Yes. Name the insurance company of each policy and list its value.",
+     "option": {
+      "group": "insurance",
+      "id": "insurance_yes"
+     },
+     "why": "ab.insurance.answer = yes. Refuse if ab.insurance.items is missing or empty, or if any entry has no current value. Leader dots are not drawn. "
+    },
+    {
+     "text": "Company name:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "Beneficiary:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "Surrender or refund value:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "insurance_yes"
+     },
+     "why": "column caption for 3 printed unlabeled rows. Each entry of ab.insurance.items[] takes one row under this caption: its name/description, then its current value ($). Rows are drawn only for entries that exist; entries past 3 go on a continuation sheet attached separately. Nothing may be written here when No is checked. Each row: company name, beneficiary, surrender or refund value."
+    },
+    {
+     "n": "32",
+     "text": "Any interest in property that is due you from someone who has died",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "due_from_decedent_yes"
+     },
+     "why": "ab.due_from_decedent. One printed amount: the sum of the current values of every entry in ab.due_from_decedent.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information.\" (they belong to line 32 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "If you are the beneficiary of a living trust, expect proceeds from a life insurance policy, or are currently entitled to receive property because someone has died.",
+     "parent": "32"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "due_from_decedent",
+      "id": "due_from_decedent_no"
+     },
+     "parent": "32",
+     "why": "ab.due_from_decedent.answer = no. Refuse if ab.due_from_decedent.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "due_from_decedent",
+      "id": "due_from_decedent_yes"
+     },
+     "parent": "32",
+     "why": "ab.due_from_decedent.answer = yes. Refuse if ab.due_from_decedent.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "33",
+     "text": "Claims against third parties, whether or not you have filed a lawsuit or made a demand for payment",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "claims_against_others_yes"
+     },
+     "why": "ab.claims_against_others. One printed amount: the sum of the current values of every entry in ab.claims_against_others.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe each claim.\" (they belong to line 33 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "Examples: Accidents, employment disputes, insurance claims, or rights to sue",
+     "parent": "33"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "claims_against_others",
+      "id": "claims_against_others_no"
+     },
+     "parent": "33",
+     "why": "ab.claims_against_others.answer = no. Refuse if ab.claims_against_others.items is present."
+    },
+    {
+     "text": "Yes. Describe each claim.",
+     "option": {
+      "group": "claims_against_others",
+      "id": "claims_against_others_yes"
+     },
+     "parent": "33",
+     "why": "ab.claims_against_others.answer = yes. Refuse if ab.claims_against_others.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "34",
+     "text": "Other contingent and unliquidated claims of every nature, including counterclaims of the debtor and rights to set off claims",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "contingent_claims_yes"
+     },
+     "why": "ab.contingent_claims. One printed amount: the sum of the current values of every entry in ab.contingent_claims.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Describe each claim.\" (they belong to line 34 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "contingent_claims",
+      "id": "contingent_claims_no"
+     },
+     "parent": "34",
+     "why": "ab.contingent_claims.answer = no. Refuse if ab.contingent_claims.items is present."
+    },
+    {
+     "text": "Yes. Describe each claim.",
+     "option": {
+      "group": "contingent_claims",
+      "id": "contingent_claims_yes"
+     },
+     "parent": "34",
+     "why": "ab.contingent_claims.answer = yes. Refuse if ab.contingent_claims.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "35",
+     "text": "Any financial assets you did not already list",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "other_financial_assets_yes"
+     },
+     "why": "ab.other_financial_assets. One printed amount: the sum of the current values of every entry in ab.other_financial_assets.items[]; the description names each entry. Draw both on the row(s) after \"Yes. Give specific information.\" (they belong to line 35 through parent). Nothing may be written there when No is checked. If the description does not fit, the rest goes on a continuation sheet attached separately; the amount stays the full sum."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "other_financial_assets",
+      "id": "other_financial_assets_no"
+     },
+     "parent": "35",
+     "why": "ab.other_financial_assets.answer = no. Refuse if ab.other_financial_assets.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "other_financial_assets",
+      "id": "other_financial_assets_yes"
+     },
+     "parent": "35",
+     "why": "ab.other_financial_assets.answer = yes. Refuse if ab.other_financial_assets.items is missing or empty, or if any entry has no current value. Leader dots are not drawn."
+    },
+    {
+     "n": "36",
+     "text": "Add the dollar value of all of your entries from Part 4, including any entries for pages you have attached for Part 4. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed by code: cash + every Part 4 entry (lines 16-35), continuation entries included. $0.00 when all are no. Not a test formula: lines 17-24, 28, 29 and 31 are row tables without plain line numbers."
+    }
+   ]
+  },
+  {
+   "name": "part5",
+   "items": [
+    {
+     "text": "Part 5: Describe Any Business-Related Property You Own or Have an Interest In. List any real estate in Part 1."
+    },
+    {
+     "n": "37",
+     "text": "Do you own or have any legal or equitable interest in any business-related property?"
+    },
+    {
+     "text": "No. Go to Part 6.",
+     "option": {
+      "group": "business_property",
+      "id": "business_property_no"
+     },
+     "why": "ab.business_property.answer = no. Lines 38-44 are drawn with both boxes empty and no entries; the per-line keys for lines 38-44 are ignored."
+    },
+    {
+     "text": "Yes. Go to line 38.",
+     "option": {
+      "group": "business_property",
+      "id": "business_property_yes"
+     },
+     "why": "ab.business_property.answer = yes. Each line 38-44 is then drawn from its own per-line key (line 38 from ab.business_property.line38.answer/.items, and so on)."
+    },
+    {
+     "text": "Current value of the portion you own?"
+    },
+    {
+     "text": "Do not deduct secured claims or exemptions."
+    },
+    {
+     "n": "38",
+     "text": "Accounts receivable or commissions you already earned",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_38_yes"
+     },
+     "why": "from ab.business_property.line38.items. Description and amount drawn on the row(s) after \"Yes. Describe\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_38",
+      "id": "business_property_38_no"
+     },
+     "parent": "38",
+     "why": "ab.business_property.line38.answer = no."
+    },
+    {
+     "text": "Yes. Describe",
+     "option": {
+      "group": "business_property_38",
+      "id": "business_property_38_yes"
+     },
+     "parent": "38",
+     "why": "ab.business_property.line38.answer = yes. Entries from ab.business_property.line38.items. leader dots are not drawn."
+    },
+    {
+     "n": "39",
+     "text": "Office equipment, furnishings, and supplies",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_39_yes"
+     },
+     "why": "from ab.business_property.line39.items. Description and amount drawn on the row(s) after \"Yes. Describe\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "Examples: Business-related computers, software, modems, printers, copiers, fax machines, rugs, telephones, desks, chairs, electronic devices",
+     "parent": "39"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_39",
+      "id": "business_property_39_no"
+     },
+     "parent": "39",
+     "why": "ab.business_property.line39.answer = no."
+    },
+    {
+     "text": "Yes. Describe",
+     "option": {
+      "group": "business_property_39",
+      "id": "business_property_39_yes"
+     },
+     "parent": "39",
+     "why": "ab.business_property.line39.answer = yes. Entries from ab.business_property.line39.items. leader dots are not drawn."
+    },
+    {
+     "n": "40",
+     "text": "Machinery, fixtures, equipment, supplies you use in business, and tools of your trade",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_40_yes"
+     },
+     "why": "from ab.business_property.line40.items. Description and amount drawn on the row(s) after \"Yes. Describe\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_40",
+      "id": "business_property_40_no"
+     },
+     "parent": "40",
+     "why": "ab.business_property.line40.answer = no."
+    },
+    {
+     "text": "Yes. Describe",
+     "option": {
+      "group": "business_property_40",
+      "id": "business_property_40_yes"
+     },
+     "parent": "40",
+     "why": "ab.business_property.line40.answer = yes. Entries from ab.business_property.line40.items. leader dots are not drawn."
+    },
+    {
+     "n": "41",
+     "text": "Inventory",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_41_yes"
+     },
+     "why": "from ab.business_property.line41.items. Description and amount drawn on the row(s) after \"Yes. Describe\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_41",
+      "id": "business_property_41_no"
+     },
+     "parent": "41",
+     "why": "ab.business_property.line41.answer = no."
+    },
+    {
+     "text": "Yes. Describe",
+     "option": {
+      "group": "business_property_41",
+      "id": "business_property_41_yes"
+     },
+     "parent": "41",
+     "why": "ab.business_property.line41.answer = yes. Entries from ab.business_property.line41.items. leader dots are not drawn."
+    },
+    {
+     "n": "42",
+     "text": "Interests in partnerships or joint ventures"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_42",
+      "id": "business_property_42_no"
+     },
+     "why": "ab.business_property.line42.answer = no."
+    },
+    {
+     "text": "Yes. Describe",
+     "option": {
+      "group": "business_property_42",
+      "id": "business_property_42_yes"
+     },
+     "why": "ab.business_property.line42.answer = yes. Entries from ab.business_property.line42.items. leader dots are not drawn."
+    },
+    {
+     "text": "Name of entity:",
+     "why": "column caption; no answer of its own."
+    },
+    {
+     "text": "% of ownership:",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_42_yes"
+     },
+     "why": "from ab.business_property.line42.items. 3 printed unlabeled rows under the caption(s); one entry per row with its current value; extras on a continuation sheet attached separately."
+    },
+    {
+     "n": "43",
+     "text": "Customer lists, mailing lists, or other compilations",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_43_pii_yes"
+     },
+     "why": "from ab.business_property.line43.items; description and amount drawn after the inner \"Yes. Describe.\" (through parent). Refused for now: see group business_property_43_pii."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_43",
+      "id": "business_property_43_no"
+     },
+     "parent": "43",
+     "why": "ab.business_property.line43.answer = no."
+    },
+    {
+     "text": "Yes. Do your lists include personally identifiable information (as defined in 11 U.S.C. § 101(41A))?",
+     "option": {
+      "group": "business_property_43",
+      "id": "business_property_43_yes"
+     },
+     "parent": "43",
+     "why": "ab.business_property.line43.answer = yes. \"§\" (U+00A7) as written."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_43_pii",
+      "id": "business_property_43_pii_no"
+     },
+     "parent": "43"
+    },
+    {
+     "text": "Yes. Describe.",
+     "option": {
+      "group": "business_property_43_pii",
+      "id": "business_property_43_pii_yes"
+     },
+     "parent": "43",
+     "why": "leader dots are not drawn."
+    },
+    {
+     "n": "44",
+     "text": "Any business-related property you did not already list"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "business_property_44",
+      "id": "business_property_44_no"
+     },
+     "why": "ab.business_property.line44.answer = no."
+    },
+    {
+     "text": "Yes. Give specific information",
+     "option": {
+      "group": "business_property_44",
+      "id": "business_property_44_yes"
+     },
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "business_property_44_yes"
+     },
+     "why": "ab.business_property.line44.answer = yes. Entries from ab.business_property.line44.items. no period after \"information\" in 106AB.txt; none added. Leader dots are not drawn. 6 printed unlabeled rows follow this text (no caption); one entry per row with its current value; extras on a continuation sheet attached separately."
+    },
+    {
+     "n": "45",
+     "text": "Add the dollar value of all of your entries from Part 5, including any entries for pages you have attached for Part 5. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed by code over every entry in the .items lists of ab.business_property.line38.items, ab.business_property.line39.items, ab.business_property.line40.items, ab.business_property.line41.items, ab.business_property.line42.items, ab.business_property.line43.items, ab.business_property.line44.items, continuation entries included. $0.00 when line 37 is No. Not a test formula: lines 42 and 44 are row tables."
+    }
+   ]
+  },
+  {
+   "name": "part6",
+   "items": [
+    {
+     "text": "Part 6: Describe Any Farm- and Commercial Fishing-Related Property You Own or Have an Interest In. If you own or have an interest in farmland, list it in Part 1."
+    },
+    {
+     "n": "46",
+     "text": "Do you own or have any legal or equitable interest in any farm- or commercial fishing-related property?"
+    },
+    {
+     "text": "No. Go to Part 7.",
+     "option": {
+      "group": "farm_property",
+      "id": "farm_property_no"
+     },
+     "why": "ab.farm_property.answer = no. Lines 47-51 are drawn with both boxes empty and no entries; the per-line keys for lines 47-51 are ignored."
+    },
+    {
+     "text": "Yes. Go to line 47.",
+     "option": {
+      "group": "farm_property",
+      "id": "farm_property_yes"
+     },
+     "why": "ab.farm_property.answer = yes. Each line 47-51 is then drawn from its own per-line key (line 47 from ab.farm_property.line47.answer/.items, and so on)."
+    },
+    {
+     "text": "Current value of the portion you own?"
+    },
+    {
+     "text": "Do not deduct secured claims or exemptions."
+    },
+    {
+     "n": "47",
+     "text": "Farm animals",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "farm_property_47_yes"
+     },
+     "why": "from ab.farm_property.line47.items. Description and amount drawn on the row(s) after \"Yes\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "Examples: Livestock, poultry, farm-raised fish",
+     "parent": "47"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "farm_property_47",
+      "id": "farm_property_47_no"
+     },
+     "parent": "47",
+     "why": "ab.farm_property.line47.answer = no."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "farm_property_47",
+      "id": "farm_property_47_yes"
+     },
+     "parent": "47",
+     "why": "ab.farm_property.line47.answer = yes. Entries from ab.farm_property.line47.items. leader dots are not drawn."
+    },
+    {
+     "n": "48",
+     "text": "Crops-either growing or harvested",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "farm_property_48_yes"
+     },
+     "why": "from ab.farm_property.line48.items. Description and amount drawn on the row(s) after \"Yes. Give specific information.\" (through parent). Nothing may be written there unless this line's Yes is checked. 106AB.txt prints an em dash (U+2014) between \"Crops\" and \"either\"; drawn with a plain hyphen per the build instruction. Flagged for review."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "farm_property_48",
+      "id": "farm_property_48_no"
+     },
+     "parent": "48",
+     "why": "ab.farm_property.line48.answer = no."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "farm_property_48",
+      "id": "farm_property_48_yes"
+     },
+     "parent": "48",
+     "why": "ab.farm_property.line48.answer = yes. Entries from ab.farm_property.line48.items. leader dots are not drawn."
+    },
+    {
+     "n": "49",
+     "text": "Farm and fishing equipment, implements, machinery, fixtures, and tools of trade",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "farm_property_49_yes"
+     },
+     "why": "from ab.farm_property.line49.items. Description and amount drawn on the row(s) after \"Yes\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "farm_property_49",
+      "id": "farm_property_49_no"
+     },
+     "parent": "49",
+     "why": "ab.farm_property.line49.answer = no."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "farm_property_49",
+      "id": "farm_property_49_yes"
+     },
+     "parent": "49",
+     "why": "ab.farm_property.line49.answer = yes. Entries from ab.farm_property.line49.items. leader dots are not drawn."
+    },
+    {
+     "n": "50",
+     "text": "Farm and fishing supplies, chemicals, and feed",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "farm_property_50_yes"
+     },
+     "why": "from ab.farm_property.line50.items. Description and amount drawn on the row(s) after \"Yes\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "farm_property_50",
+      "id": "farm_property_50_no"
+     },
+     "parent": "50",
+     "why": "ab.farm_property.line50.answer = no."
+    },
+    {
+     "text": "Yes",
+     "option": {
+      "group": "farm_property_50",
+      "id": "farm_property_50_yes"
+     },
+     "parent": "50",
+     "why": "ab.farm_property.line50.answer = yes. Entries from ab.farm_property.line50.items. leader dots are not drawn."
+    },
+    {
+     "n": "51",
+     "text": "Any farm- and commercial fishing-related property you did not already list",
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "farm_property_51_yes"
+     },
+     "why": "from ab.farm_property.line51.items. Description and amount drawn on the row(s) after \"Yes. Give specific information.\" (through parent). Nothing may be written there unless this line's Yes is checked."
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "farm_property_51",
+      "id": "farm_property_51_no"
+     },
+     "parent": "51",
+     "why": "ab.farm_property.line51.answer = no."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "farm_property_51",
+      "id": "farm_property_51_yes"
+     },
+     "parent": "51",
+     "why": "ab.farm_property.line51.answer = yes. Entries from ab.farm_property.line51.items. leader dots are not drawn."
+    },
+    {
+     "n": "52",
+     "text": "Add the dollar value of all of your entries from Part 6, including any entries for pages you have attached for Part 6. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "sum of lines 47-51 (each from per-line .items list). $0.00 when line 46 is No. Checked by formula."
+    }
+   ]
+  },
+  {
+   "name": "part7",
+   "items": [
+    {
+     "text": "Part 7: Describe All Property You Own or Have an Interest in That You Did Not List Above"
+    },
+    {
+     "n": "53",
+     "text": "Do you have other property of any kind you did not already list?"
+    },
+    {
+     "text": "Examples: Season tickets, country club membership"
+    },
+    {
+     "text": "No",
+     "option": {
+      "group": "other_property",
+      "id": "other_property_no"
+     },
+     "why": "ab.other_property.answer = no. Refuse if ab.other_property.items is present."
+    },
+    {
+     "text": "Yes. Give specific information.",
+     "option": {
+      "group": "other_property",
+      "id": "other_property_yes"
+     },
+     "answer": {
+      "kind": "money+text",
+      "if_checked": "other_property_yes"
+     },
+     "why": "ab.other_property.answer = yes. Refuse if ab.other_property.items is missing or empty, or if any entry has no current value. 3 printed unlabeled rows follow this text; one entry per row with its current value; extras on a continuation sheet attached separately. Leader dots are not drawn."
+    },
+    {
+     "n": "54",
+     "text": "Add the dollar value of all of your entries from Part 7. Write that number here",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed by code over every ab.other_property.items[] entry. $0.00 when the answer is no. Not a test formula: line 53 is a row table."
+    }
+   ]
+  },
+  {
+   "name": "part8",
+   "items": [
+    {
+     "text": "Part 8: List the Totals of Each Part of this Form"
+    },
+    {
+     "n": "55",
+     "text": "Part 1: Total real estate, line 2",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 2."
+    },
+    {
+     "n": "56",
+     "text": "Part 2: Total vehicles, line 5",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 5."
+    },
+    {
+     "n": "57",
+     "text": "Part 3: Total personal and household items, line 15",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 15."
+    },
+    {
+     "n": "58",
+     "text": "Part 4: Total financial assets, line 36",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 36."
+    },
+    {
+     "n": "59",
+     "text": "Part 5: Total business-related property, line 45",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 45."
+    },
+    {
+     "n": "60",
+     "text": "Part 6: Total farm- and fishing-related property, line 52",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 52."
+    },
+    {
+     "n": "61",
+     "text": "Part 7: Total other property not listed, line 54",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copy of line 54. The official \"+\" before the $ is the form's operator sign (drawn as \"+$...\" or a separate \"+\")."
+    },
+    {
+     "n": "62",
+     "text": "Total personal property. Add lines 56 through 61.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "sum of lines 56-61. Its own amount is drawn before \"Copy personal property total\" on the same row. Leader dots are not drawn."
+    },
+    {
+     "text": "Copy personal property total",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "the same amount as line 62, with the official \"+\" sign. No line number on the form, so the test cannot name it in a formula; code copies line 62."
+    },
+    {
+     "n": "63",
+     "text": "Total of all property on Schedule A/B. Add line 55 + line 62.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "line 55 + line 62. The \"+\" inside the label is official text. Leader dots are not drawn."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,579 @@
+{
+ "form": "122A1",
+ "source": "official_text/122A1.txt (Official Form 122A-1, 12/19)",
+ "footer": {
+  "form_label": "Official Form 122A-1",
+  "title": "Chapter 7 Statement of Your Current Monthly Income",
+  "page_format": "page {n}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; meta.amended_filing; not checked on an original chapter 7 filing"
+  },
+  "presumption": {
+   "rule": "exactly_one",
+   "why": "top-right presumption boxes; derived, no key of their own: box1 when means_test.line14 is 14a, box2 when it is 14b; box3 is set only by Form 122A-1Supp (qualified military service), which no key here supplies, so it stays unchecked"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1 marital and filing status; from household.marital_status"
+  },
+  "line1_spouse": {
+   "rule": "exactly_one",
+   "if_checked": "married_not_filing",
+   "why": "line 1 sub-boxes; answered only when Married and your spouse is NOT filing with you is checked"
+  },
+  "line14": {
+   "rule": "exactly_one",
+   "why": "line 14; means_test.line14, exactly one of 14a or 14b, supplied or computed from 12b vs 13"
+  }
+ },
+ "formulas": [
+  "5_net = 5_gross - 5_expenses",
+  "6_net = 6_gross - 6_expenses",
+  "11 = 2A + 3A + 4A + 5A + 6A + 7A + 8A + 9A + 10A + 2B? + 3B? + 4B? + 5B? + 6B? + 7B? + 8B? + 9B? + 10B?",
+  "12a = 11",
+  "12b = 12a x 12",
+  "line14 = 14a if 12b is less than or equal to 13; 14b if 12b is more than 13"
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "debtor.name.first, debtor.name.middle, debtor.name.last, debtor.name.suffix if present"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "blank on a solo filing"
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "shared caption pattern"
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check one box only as directed in this form and in Form 122A-1Supp:"
+     },
+     {
+      "text": "1. There is no presumption of abuse.",
+      "option": {
+       "group": "presumption",
+       "id": "box1"
+      },
+      "why": "checked when means_test.line14 is 14a"
+     },
+     {
+      "text": "2. The calculation to determine if a presumption of abuse applies will be made under Chapter 7 Means Test Calculation (Official Form 122A-2).",
+      "option": {
+       "group": "presumption",
+       "id": "box2"
+      },
+      "why": "checked when means_test.line14 is 14b"
+     },
+     {
+      "text": "3. The Means Test does not apply now because of qualified military service but it could apply later.",
+      "option": {
+       "group": "presumption",
+       "id": "box3"
+      },
+      "why": "Form 122A-1Supp only; no key supplies it; unchecked"
+     },
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 122A-1",
+     "why": "official form prints 122A followed by U+2500; drawn with a plain hyphen"
+    },
+    {
+     "text": "Chapter 7 Statement of Your Current Monthly Income"
+    },
+    {
+     "text": "12/19"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for being accurate. If more space is needed, attach a separate sheet to this form. Include the line number to which the additional information applies. On the top of any additional pages, write your name and case number (if known). If you believe that you are exempted from a presumption of abuse because you do not have primarily consumer debts or because of qualifying military service, complete and file Statement of Exemption from Presumption of Abuse Under § 707(b)(2) (Official Form 122A-1Supp) with this form."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: Calculate Your Current Monthly Income"
+    },
+    {
+     "n": "1",
+     "text": "What is your marital and filing status? Check one only."
+    },
+    {
+     "text": "Not married. Fill out Column A, lines 2-11.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "not_married"
+     }
+    },
+    {
+     "text": "Married and your spouse is filing with you. Fill out both Columns A and B, lines 2-11.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "married_joint"
+     }
+    },
+    {
+     "text": "Married and your spouse is NOT filing with you. You and your spouse are:",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "married_not_filing"
+     }
+    },
+    {
+     "text": "Living in the same household and are not legally separated. Fill out both Columns A and B, lines 2-11.",
+     "parent": "1",
+     "option": {
+      "group": "line1_spouse",
+      "id": "same_household"
+     }
+    },
+    {
+     "text": "Living separately or are legally separated. Fill out Column A, lines 2-11; do not fill out Column B. By checking this box, you declare under penalty of perjury that you and your spouse are legally separated under nonbankruptcy law that applies or that you and your spouse are living apart for reasons that do not include evading the Means Test requirements. 11 U.S.C. § 707(b)(7)(B).",
+     "parent": "1",
+     "option": {
+      "group": "line1_spouse",
+      "id": "living_separately"
+     }
+    },
+    {
+     "text": "Fill in the average monthly income that you received from all sources, derived during the 6 full months before you file this bankruptcy case. 11 U.S.C. § 101(10A). For example, if you are filing on September 15, the 6-month period would be March 1 through August 31. If the amount of your monthly income varied during the 6 months, add the income for all 6 months and divide the total by 6. Fill in the result. Do not include any income amount more than once. For example, if both spouses own the same rental property, put the income from that property in one column only. If you have nothing to report for any line, write $0 in the space."
+    },
+    {
+     "text": "Column A"
+    },
+    {
+     "text": "Column B",
+     "why": "Column B cells on lines 2-11 are drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "text": "Debtor 1"
+    },
+    {
+     "text": "Debtor 2 or non-filing spouse"
+    },
+    {
+     "n": "2",
+     "text": "Your gross wages, salary, tips, bonuses, overtime, and commissions (before all payroll deductions).",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.wages. Column B: cmi.spouse.wages, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "n": "3",
+     "text": "Alimony and maintenance payments. Do not include payments from a spouse if Column B is filled in.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.alimony_maintenance. Column B: cmi.spouse.alimony_maintenance, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "n": "4",
+     "text": "All amounts from any source which are regularly paid for household expenses of you or your dependents, including child support. Include regular contributions from an unmarried partner, members of your household, your dependents, parents, and roommates. Include regular contributions from a spouse only if Column B is not filled in. Do not include payments you listed on line 3.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.household_contributions. Column B: cmi.spouse.household_contributions, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "n": "5",
+     "text": "Net income from operating a business, profession, or farm",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.business_gross - cmi.debtor.business_expenses (the net copied here). Column B: cmi.spouse.business_gross - cmi.spouse.business_expenses, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "text": "Debtor 1",
+     "parent": "5"
+    },
+    {
+     "text": "Debtor 2",
+     "parent": "5",
+     "why": "sub-column blank unless household.include_spouse_income is true"
+    },
+    {
+     "text": "Gross receipts (before all deductions)",
+     "id": "5_gross",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Debtor 1: cmi.debtor.business_gross. Debtor 2: cmi.spouse.business_gross, only when household.include_spouse_income is true"
+    },
+    {
+     "text": "Ordinary and necessary operating expenses",
+     "id": "5_expenses",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Debtor 1: cmi.debtor.business_expenses. Debtor 2: cmi.spouse.business_expenses, only when household.include_spouse_income is true; the form's own minus sign is drawn as an operator"
+    },
+    {
+     "text": "Net monthly income from a business, profession, or farm",
+     "id": "5_net",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed per sub-column: 5_gross - 5_expenses"
+    },
+    {
+     "text": "Copy here",
+     "parent": "5",
+     "why": "drawn on the net row, right of the sub-column amounts, so the Column A / Column B amounts after it belong to line 5"
+    },
+    {
+     "n": "6",
+     "text": "Net income from rental and other real property",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.rental_gross - cmi.debtor.rental_expenses (the net copied here). Column B: cmi.spouse.rental_gross - cmi.spouse.rental_expenses, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "text": "Debtor 1",
+     "parent": "6"
+    },
+    {
+     "text": "Debtor 2",
+     "parent": "6",
+     "why": "sub-column blank unless household.include_spouse_income is true"
+    },
+    {
+     "text": "Gross receipts (before all deductions)",
+     "id": "6_gross",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Debtor 1: cmi.debtor.rental_gross. Debtor 2: cmi.spouse.rental_gross, only when household.include_spouse_income is true"
+    },
+    {
+     "text": "Ordinary and necessary operating expenses",
+     "id": "6_expenses",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Debtor 1: cmi.debtor.rental_expenses. Debtor 2: cmi.spouse.rental_expenses, only when household.include_spouse_income is true; the form's own minus sign is drawn as an operator"
+    },
+    {
+     "text": "Net monthly income from rental or other real property",
+     "id": "6_net",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "computed per sub-column: 6_gross - 6_expenses"
+    },
+    {
+     "text": "Copy here",
+     "parent": "6",
+     "why": "drawn on the net row, right of the sub-column amounts, so the Column A / Column B amounts after it belong to line 6"
+    },
+    {
+     "n": "7",
+     "text": "Interest, dividends, and royalties",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.interest_dividends_royalties. Column B: cmi.spouse.interest_dividends_royalties, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "text": "Column A",
+     "why": "official column headings repeated at the top of page 2, before line 8"
+    },
+    {
+     "text": "Column B"
+    },
+    {
+     "text": "Debtor 1"
+    },
+    {
+     "text": "Debtor 2 or non-filing spouse"
+    },
+    {
+     "n": "8",
+     "text": "Unemployment compensation",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.unemployment. Column B: cmi.spouse.unemployment, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "text": "Do not enter the amount if you contend that the amount received was a benefit under the Social Security Act. Instead, list it here:",
+     "parent": "8"
+    },
+    {
+     "text": "For you",
+     "id": "8_ssa_you",
+     "answer": {
+      "kind": "money_optional"
+     },
+     "why": "no answer key in the closed list; drawn blank"
+    },
+    {
+     "text": "For your spouse",
+     "id": "8_ssa_spouse",
+     "answer": {
+      "kind": "money_optional"
+     },
+     "why": "no answer key in the closed list; drawn blank"
+    },
+    {
+     "n": "9",
+     "text": "Pension or retirement income. Do not include any amount received that was a benefit under the Social Security Act. Also, except as stated in the next sentence, do not include any compensation, pension, pay, annuity, or allowance paid by the United States Government in connection with a disability, combat-related injury or disability, or death of a member of the uniformed services. If you received any retired pay paid under chapter 61 of title 10, then include that pay only to the extent that it does not exceed the amount of retired pay to which you would otherwise be entitled if retired under any provision of title 10 other than chapter 61 of that title.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "Column A: cmi.debtor.pension_retirement_non_ssa. Column B: cmi.spouse.pension_retirement_non_ssa, drawn only when household.include_spouse_income is true; blank otherwise"
+    },
+    {
+     "n": "10",
+     "text": "Income from all other sources not listed above. Specify the source and amount. Do not include any benefits received under the Social Security Act; payments received as a victim of a war crime, a crime against humanity, or international or domestic terrorism; or compensation, pension, pay, annuity, or allowance paid by the United States Government in connection with a disability, combat-related injury or disability, or death of a member of the uniformed services. If necessary, list other sources on a separate page and put the total below.",
+     "answer": {
+      "kind": "money+text"
+     },
+     "why": "two printed write-in rows, each a description and amounts. Column A: cmi.debtor.other_sources (description, amounts). Column B: cmi.spouse.other_sources, drawn only when household.include_spouse_income is true; blank otherwise. money+text because the description is a write-in on the same rows; with no other sources, row 1 shows $0 in Column A. 10A / 10B in the line 11 formula = every line 10 amount in that column, including the separate-pages total"
+    },
+    {
+     "text": "Total amounts from separate pages, if any.",
+     "id": "10_separate_pages",
+     "answer": {
+      "kind": "money_optional"
+     },
+     "why": "used only when other_sources has more entries than the two printed rows; the form's own + sign is drawn as an operator"
+    },
+    {
+     "n": "11",
+     "text": "Calculate your total current monthly income. Add lines 2 through 10 for each column. Then add the total for Column A to the total for Column B.",
+     "answer": {
+      "kind": "money"
+     },
+     "value": "last",
+     "why": "three amounts: Column A total, + Column B total (blank when Column B is not drawn), = total current monthly income. value last reads the = total, which line 12a copies"
+    },
+    {
+     "text": "Total current monthly income",
+     "parent": "11"
+    }
+   ]
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Determine Whether the Means Test Applies to You"
+    },
+    {
+     "n": "12",
+     "text": "Calculate your current monthly income for the year. Follow these steps:"
+    },
+    {
+     "n": "12a",
+     "text": "Copy your total current monthly income from line 11.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "copies the line 11 total current monthly income"
+    },
+    {
+     "text": "Copy line 11 here",
+     "parent": "12a"
+    },
+    {
+     "text": "Multiply by 12 (the number of months in a year)."
+    },
+    {
+     "text": "x 12"
+    },
+    {
+     "n": "12b",
+     "text": "The result is your annual income for this part of the form.",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "12a x 12; the form repeats 12b. beside the amount"
+    },
+    {
+     "n": "13",
+     "text": "Calculate the median family income that applies to you. Follow these steps:",
+     "answer": {
+      "kind": "money"
+     },
+     "why": "means_test.median_income, drawn on the median-income row; the form repeats 13. beside the amount; means_test.median_source is a note only and is not drawn"
+    },
+    {
+     "text": "Fill in the state in which you live.",
+     "id": "13_state",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "text per README; the closed key list names no state key - see note"
+    },
+    {
+     "text": "Fill in the number of people in your household.",
+     "id": "13_household_size",
+     "answer": {
+      "kind": "text"
+     },
+     "why": "means_test.household_size"
+    },
+    {
+     "text": "Fill in the median family income for your state and size of household.",
+     "parent": "13"
+    },
+    {
+     "text": "To find a list of applicable median income amounts, go online using the link specified in the separate instructions for this form. This list may also be available at the bankruptcy clerk’s office."
+    },
+    {
+     "n": "14",
+     "text": "How do the lines compare?"
+    },
+    {
+     "n": "14a",
+     "text": "Line 12b is less than or equal to line 13. On the top of page 1, check box 1, There is no presumption of abuse.",
+     "option": {
+      "group": "line14",
+      "id": "14a"
+     },
+     "why": "checkbox drawn left of 14a."
+    },
+    {
+     "text": "Go to Part 3. Do NOT fill out or file Official Form 122A-2",
+     "parent": "14a"
+    },
+    {
+     "n": "14b",
+     "text": "Line 12b is more than line 13. On the top of page 1, check box 2, The presumption of abuse is determined by Form 122A-2.",
+     "option": {
+      "group": "line14",
+      "id": "14b"
+     },
+     "why": "checkbox drawn left of 14b."
+    },
+    {
+     "text": "Go to Part 3 and fill out Form 122A-2.",
+     "parent": "14b"
+    }
+   ]
+  },
+  {
+   "name": "part3",
+   "items": [
+    {
+     "text": "Part 3: Sign Below"
+    },
+    {
+     "text": "By signing here, I declare under penalty of perjury that the information on this statement and in any attachments is true and correct."
+    }
+   ]
+  },
+  {
+   "name": "signatures",
+   "columns": {
+    "left": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "left blank; the debtor signs by hand"
+     },
+     {
+      "text": "Date"
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ],
+    "right": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "left blank"
+     },
+     {
+      "text": "Date"
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3_after",
+   "items": [
+    {
+     "text": "If you checked line 14a, do NOT fill out or file Form 122A-2."
+    },
+    {
+     "text": "If you checked line 14b, fill out Form 122A-2 and file it with this form."
+    }
+   ]
+  }
+ ]
+}

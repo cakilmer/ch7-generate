@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "edva-ch7-individual/rules.schema.json",
+  "title": "EDVA individual Chapter 7 packet - completeness rules (structured)",
+  "description": "Structured rules. Every condition is a value, never a string to parse. Schema checked on load. Gate refuses to start if the file does not match.",
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_\\[\\]]+(\\.([A-Za-z0-9_\\[\\]]+))*$(?!\\n)",
+      "description": "Dotted path into answers. Must exist in answers.schema.json. Wildcards are expanded by the converter before validation."
+    },
+    "condition": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["eq"], "properties": { "eq": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/$defs/path" }, true] } } },
+        { "type": "object", "additionalProperties": false, "required": ["ne"], "properties": { "ne": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/$defs/path" }, true] } } },
+        { "type": "object", "additionalProperties": false, "required": ["in"], "properties": { "in": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/$defs/path" }, { "type": "array", "minItems": 1 }] } } },
+        { "type": "object", "additionalProperties": false, "required": ["gt0"], "properties": { "gt0": { "$ref": "#/$defs/path" } } },
+        { "type": "object", "additionalProperties": false, "required": ["nonzero"], "properties": { "nonzero": { "$ref": "#/$defs/path" } } },
+        { "type": "object", "additionalProperties": false, "required": ["nonempty"], "properties": { "nonempty": { "$ref": "#/$defs/path" } } },
+        { "type": "object", "additionalProperties": false, "required": ["contains"], "properties": { "contains": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/$defs/path" }, { "type": "string" }] } } },
+        { "type": "object", "additionalProperties": false, "required": ["any_gt0"], "properties": { "any_gt0": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "$ref": "#/$defs/path" }, { "type": "string" }] } } },
+        { "type": "object", "additionalProperties": false, "required": ["all"], "properties": { "all": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/condition" } } } },
+        { "type": "object", "additionalProperties": false, "required": ["any"], "properties": { "any": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/condition" } } } },
+        { "type": "object", "additionalProperties": false, "required": ["not"], "properties": { "not": { "$ref": "#/$defs/condition" } } },
+        { "type": "object", "additionalProperties": false, "required": ["item_eq"], "properties": { "item_eq": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "type": "string" }, true] } } },
+        { "type": "object", "additionalProperties": false, "required": ["item_in"], "properties": { "item_in": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "type": "string" }, { "type": "array" }] } } },
+        { "type": "object", "additionalProperties": false, "required": ["item_contains"], "properties": { "item_contains": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{ "type": "string" }, { "type": "string" }] } } }
+      ]
+    },
+    "require_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "when": { "$ref": "#/$defs/condition" }
+      }
+    },
+    "list_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer", "items"],
+      "properties": {
+        "answer": { "$ref": "#/$defs/path" },
+        "items": { "$ref": "#/$defs/path" },
+        "item_fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/require_entry" }
+        }
+      }
+    },
+    "conditional_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "require"],
+      "properties": {
+        "when": { "$ref": "#/$defs/condition" },
+        "require": { "type": "array", "items": { "$ref": "#/$defs/path" }, "minItems": 1 }
+      }
+    },
+    "judgment_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "when": { "$ref": "#/$defs/condition" },
+        "per_item": { "type": "boolean" }
+      }
+    },
+    "block_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "when": { "$ref": "#/$defs/condition" },
+        "check": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      },
+      "oneOf": [
+        { "required": ["when"] },
+        { "required": ["check"] }
+      ]
+    },
+    "manual_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "asset_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "forms"],
+  "properties": {
+    "version": { "const": 2 },
+    "packet_blocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/block_rule" }
+    },
+    "forms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "required": { "type": "array", "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
+          "lists": { "type": "array", "items": { "$ref": "#/$defs/list_rule" } },
+          "conditional": { "type": "array", "items": { "$ref": "#/$defs/conditional_rule" } },
+          "judgments": { "type": "array", "items": { "$ref": "#/$defs/judgment_rule" } },
+          "blocks": { "type": "array", "items": { "$ref": "#/$defs/block_rule" } },
+          "cross_checks": { "type": "array", "items": { "$ref": "#/$defs/block_rule" } },
+          "requires_complete_forms": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "requires_assets": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "manual": { "type": "array", "items": { "$ref": "#/$defs/manual_item" } },
+          "generate_when": { "$ref": "#/$defs/condition" },
+          "generate": { "enum": ["always", "never", "when"] },
+          "output": { "type": "string" },
+          "stored_fields": { "type": "array", "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
+          "prints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "kind"],
+              "properties": {
+                "path": { "$ref": "#/$defs/path" },
+                "kind": { "enum": ["fact", "math", "judgment"] },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": { "generate": { "const": "when" } },
+          "required": ["generate"]
+        },
+        "then": {
+          "required": ["generate_when"]
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/asset_ref" }
+    },
+    "checks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Names of registered check functions. Gate refuses to load if a block or cross_check names a check not in this list."
+    }
+  }
+}

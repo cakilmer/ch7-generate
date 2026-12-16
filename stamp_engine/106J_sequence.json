@@ -1,0 +1,774 @@
+{
+ "form": "106J",
+ "source": "official_text/106J.txt (Official Form 106J, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106J",
+  "title": "Schedule J: Your Expenses",
+  "page_format": "page {n}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended / supplement boxes; neither is checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1"
+  },
+  "line1_household": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "line 1 follow-up; answered only when line 1 is Yes"
+  },
+  "line2": {
+   "rule": "exactly_one",
+   "why": "line 2"
+  },
+  "line3": {
+   "rule": "exactly_one",
+   "why": "line 3"
+  },
+  "line24": {
+   "rule": "exactly_one",
+   "why": "line 24"
+  },
+  "dependent1": {
+   "rule": "exactly_one",
+   "why": "line 2, dependent row 1: does dependent live with you"
+  },
+  "dependent2": {
+   "rule": "exactly_one",
+   "why": "line 2, dependent row 2: does dependent live with you"
+  },
+  "dependent3": {
+   "rule": "exactly_one",
+   "why": "line 2, dependent row 3: does dependent live with you"
+  },
+  "dependent4": {
+   "rule": "exactly_one",
+   "why": "line 2, dependent row 4: does dependent live with you"
+  },
+  "dependent5": {
+   "rule": "exactly_one",
+   "why": "line 2, dependent row 5: does dependent live with you"
+  }
+ },
+ "formulas": [
+  "22a = 4 + 4a + 4b + 4c + 4d + 5 + 6a + 6b + 6c + 6d + 7 + 8 + 9 + 10 + 11 + 12 + 13 + 14 + 15a + 15b + 15c + 15d + 16 + 17a + 17b + 17c + 17d + 18 + 19 + 20a + 20b + 20c + 20d + 20e + 21",
+  "22c = 22a + 22b?",
+  "23b = 22c",
+  "23c = 23a - 23b"
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is:"
+     },
+     {
+      "text": "An amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     },
+     {
+      "text": "A supplement showing postpetition chapter 13 expenses as of the following date:",
+      "option": {
+       "group": "caption",
+       "id": "supplement"
+      },
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106J"
+    },
+    {
+     "text": "Schedule J: Your Expenses"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, attach another sheet to this form. On the top of any additional pages, write your name and case number (if known). Answer every question."
+    },
+    {
+     "text": "Part 1: Describe Your Household"
+    },
+    {
+     "n": "1",
+     "text": "Is this a joint case?"
+    },
+    {
+     "text": "No. Go to line 2.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_no"
+     }
+    },
+    {
+     "text": "Yes. Does Debtor 2 live in a separate household?",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_yes"
+     }
+    },
+    {
+     "text": "No",
+     "parent": "1",
+     "option": {
+      "group": "line1_household",
+      "id": "l1_household_no"
+     }
+    },
+    {
+     "text": "Yes. Debtor 2 must file Official Form 106J-2, Expenses for Separate Household of Debtor 2.",
+     "parent": "1",
+     "option": {
+      "group": "line1_household",
+      "id": "l1_household_yes"
+     }
+    }
+   ]
+  },
+  {
+   "name": "line2",
+   "columns": {
+    "left": [
+     {
+      "n": "2",
+      "text": "Do you have dependents?"
+     },
+     {
+      "text": "Do not list Debtor 1 and Debtor 2.",
+      "parent": "2"
+     },
+     {
+      "text": "Do not state the dependents’ names.",
+      "parent": "2"
+     }
+    ],
+    "options": [
+     {
+      "text": "No",
+      "parent": "2",
+      "option": {
+       "group": "line2",
+       "id": "l2_no"
+      }
+     },
+     {
+      "text": "Yes. Fill out this information for each dependent",
+      "parent": "2",
+      "option": {
+       "group": "line2",
+       "id": "l2_yes"
+      }
+     }
+    ],
+    "dependents": [
+     {
+      "text": "Dependent’s relationship to Debtor 1 or Debtor 2",
+      "optional": true,
+      "why": "column heading, only when line 2 is Yes"
+     },
+     {
+      "text": "Dependent’s age",
+      "optional": true,
+      "why": "column heading, only when line 2 is Yes"
+     },
+     {
+      "text": "Does dependent live with you?",
+      "optional": true,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "column heading, only when line 2 is Yes; the first row's relationship and age follow it"
+     },
+     {
+      "text": "No",
+      "optional": true,
+      "option": {
+       "group": "dependent1",
+       "id": "dep1_no"
+      },
+      "why": "dependent row 1, only when line 2 is Yes"
+     },
+     {
+      "text": "Yes",
+      "optional": true,
+      "option": {
+       "group": "dependent1",
+       "id": "dep1_yes"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "dependent row 1; the next row's relationship and age follow it"
+     },
+     {
+      "text": "No",
+      "optional": true,
+      "option": {
+       "group": "dependent2",
+       "id": "dep2_no"
+      },
+      "why": "dependent row 2, only when line 2 is Yes"
+     },
+     {
+      "text": "Yes",
+      "optional": true,
+      "option": {
+       "group": "dependent2",
+       "id": "dep2_yes"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "dependent row 2; the next row's relationship and age follow it"
+     },
+     {
+      "text": "No",
+      "optional": true,
+      "option": {
+       "group": "dependent3",
+       "id": "dep3_no"
+      },
+      "why": "dependent row 3, only when line 2 is Yes"
+     },
+     {
+      "text": "Yes",
+      "optional": true,
+      "option": {
+       "group": "dependent3",
+       "id": "dep3_yes"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "dependent row 3; the next row's relationship and age follow it"
+     },
+     {
+      "text": "No",
+      "optional": true,
+      "option": {
+       "group": "dependent4",
+       "id": "dep4_no"
+      },
+      "why": "dependent row 4, only when line 2 is Yes"
+     },
+     {
+      "text": "Yes",
+      "optional": true,
+      "option": {
+       "group": "dependent4",
+       "id": "dep4_yes"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "dependent row 4; the next row's relationship and age follow it"
+     },
+     {
+      "text": "No",
+      "optional": true,
+      "option": {
+       "group": "dependent5",
+       "id": "dep5_no"
+      },
+      "why": "dependent row 5, only when line 2 is Yes"
+     },
+     {
+      "text": "Yes",
+      "optional": true,
+      "option": {
+       "group": "dependent5",
+       "id": "dep5_yes"
+      },
+      "answer": {
+       "kind": "free"
+      },
+      "why": "dependent row 5; the next row's relationship and age follow it"
+     }
+    ]
+   }
+  },
+  {
+   "name": "line3",
+   "columns": {
+    "left": [
+     {
+      "n": "3",
+      "text": "Do your expenses include expenses of people other than yourself and your dependents?"
+     }
+    ],
+    "options": [
+     {
+      "text": "No",
+      "parent": "3",
+      "option": {
+       "group": "line3",
+       "id": "l3_no"
+      }
+     },
+     {
+      "text": "Yes",
+      "parent": "3",
+      "option": {
+       "group": "line3",
+       "id": "l3_yes"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Estimate Your Ongoing Monthly Expenses"
+    },
+    {
+     "text": "Estimate your expenses as of your bankruptcy filing date unless you are using this form as a supplement in a Chapter 13 case to report expenses as of a date after the bankruptcy is filed. If this is a supplemental Schedule J, check the box at the top of the form and fill in the applicable date."
+    },
+    {
+     "text": "Include expenses paid for with non-cash government assistance if you know the value of such assistance and have included it on Schedule I: Your Income (Official Form 106I.)"
+    },
+    {
+     "text": "Your expenses"
+    },
+    {
+     "n": "4",
+     "text": "The rental or home ownership expenses for your residence. Include first mortgage payments and any rent for the ground or lot.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "If not included in line 4:"
+    },
+    {
+     "n": "4a",
+     "text": "Real estate taxes",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "4b",
+     "text": "Property, homeowner’s, or renter’s insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "4c",
+     "text": "Home maintenance, repair, and upkeep expenses",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "4d",
+     "text": "Homeowner’s association or condominium dues",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Your expenses",
+     "optional": true,
+     "why": "repeated column heading at the top of a later page"
+    },
+    {
+     "n": "5",
+     "text": "Additional mortgage payments for your residence, such as home equity loans",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "6",
+     "text": "Utilities:"
+    },
+    {
+     "n": "6a",
+     "text": "Electricity, heat, natural gas",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "6b",
+     "text": "Water, sewer, garbage collection",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "6c",
+     "text": "Telephone, cell phone, Internet, satellite, and cable services",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "6d",
+     "text": "Other. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "7",
+     "text": "Food and housekeeping supplies",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8",
+     "text": "Childcare and children’s education costs",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "9",
+     "text": "Clothing, laundry, and dry cleaning",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "10",
+     "text": "Personal care products and services",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "11",
+     "text": "Medical and dental expenses",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "12",
+     "text": "Transportation. Include gas, maintenance, bus or train fare.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Do not include car payments.",
+     "parent": "12"
+    },
+    {
+     "n": "13",
+     "text": "Entertainment, clubs, recreation, newspapers, magazines, and books",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "14",
+     "text": "Charitable contributions and religious donations",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "15",
+     "text": "Insurance."
+    },
+    {
+     "text": "Do not include insurance deducted from your pay or included in lines 4 or 20.",
+     "parent": "15"
+    },
+    {
+     "n": "15a",
+     "text": "Life insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "15b",
+     "text": "Health insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "15c",
+     "text": "Vehicle insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "15d",
+     "text": "Other insurance. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "16",
+     "text": "Taxes. Do not include taxes deducted from your pay or included in lines 4 or 20.",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "text": "Specify:",
+     "parent": "16"
+    },
+    {
+     "n": "17",
+     "text": "Installment or lease payments:"
+    },
+    {
+     "n": "17a",
+     "text": "Car payments for Vehicle 1",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "17b",
+     "text": "Car payments for Vehicle 2",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "17c",
+     "text": "Other. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "17d",
+     "text": "Other. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "18",
+     "text": "Your payments of alimony, maintenance, and support that you did not report as deducted from your pay on line 5, Schedule I, Your Income (Official Form 106I).",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "19",
+     "text": "Other payments you make to support others who do not live with you.",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "text": "Specify:",
+     "parent": "19"
+    },
+    {
+     "n": "20",
+     "text": "Other real property expenses not included in lines 4 or 5 of this form or on Schedule I: Your Income."
+    },
+    {
+     "n": "20a",
+     "text": "Mortgages on other property",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "20b",
+     "text": "Real estate taxes",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "20c",
+     "text": "Property, homeowner’s, or renter’s insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "20d",
+     "text": "Maintenance, repair, and upkeep expenses",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "20e",
+     "text": "Homeowner’s association or condominium dues",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "21",
+     "text": "Other. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "22",
+     "text": "Calculate your monthly expenses."
+    },
+    {
+     "n": "22a",
+     "text": "Add lines 4 through 21.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "22b",
+     "text": "Copy line 22 (monthly expenses for Debtor 2), if any, from Official Form 106J-2",
+     "answer": {
+      "kind": "money_optional"
+     }
+    },
+    {
+     "n": "22c",
+     "text": "Add line 22a and 22b. The result is your monthly expenses.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "23",
+     "text": "Calculate your monthly net income."
+    },
+    {
+     "n": "23a",
+     "text": "Copy line 12 (your combined monthly income) from Schedule I.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "23b",
+     "text": "Copy your monthly expenses from line 22c above.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "23c",
+     "text": "Subtract your monthly expenses from your monthly income. The result is your monthly net income.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "24",
+     "text": "Do you expect an increase or decrease in your expenses within the year after you file this form?"
+    },
+    {
+     "text": "For example, do you expect to finish paying for your car loan within the year or do you expect your mortgage payment to increase or decrease because of a modification to the terms of your mortgage?",
+     "parent": "24"
+    },
+    {
+     "text": "No.",
+     "parent": "24",
+     "option": {
+      "group": "line24",
+      "id": "l24_no"
+     }
+    },
+    {
+     "text": "Yes. Explain here:",
+     "parent": "24",
+     "option": {
+      "group": "line24",
+      "id": "l24_yes"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "l24_yes"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6540 @@
+{
+ "$comment": "answer_id -> list of {form, line, page_role}. Lines are the official line labels read from the blanks in the project. 'n' in a line (e.g. 4.n) means the numbered repeating block (4.1, 4.2 ... continuing on the official continuation page). Lines starting UNVERIFIED: have no official blank in hand yet.",
+ "page_roles": {
+  "header": "Identity/caption block repeated on every page.",
+  "line": "Primary place the fact prints.",
+  "repeat_block": "Inside a numbered repeating block; overflow uses the official continuation/additional page, never a homemade grid.",
+  "checkbox": "Selects which official box is marked.",
+  "total": "Computed total printed on that line.",
+  "copy": "Value copied from another line/form by code.",
+  "attachment": "Printed on an attached page that the form itself calls for.",
+  "notice": "EDVA mailing matrix entry.",
+  "check": "Verifier check tied to this line; nothing printed."
+ },
+ "forms": {
+  "101": {
+   "title_source": "form_b_101_0624_fillable_clean.pdf",
+   "revision": "06/24",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "16a",
+    "16b",
+    "16c",
+    "attorney_page",
+    "pro_se_page"
+   ]
+  },
+  "106A/B": {
+   "title_source": "form_106AB_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "1.n",
+    "2",
+    "3",
+    "3.n",
+    "4",
+    "4.n",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "17.n",
+    "17.1",
+    "17.2",
+    "17.3",
+    "17.4",
+    "17.5",
+    "17.6",
+    "17.7",
+    "17.8",
+    "17.9",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63"
+   ]
+  },
+  "106C": {
+   "title_source": "form_106C_blank.pdf",
+   "revision": "04/25",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "2.n",
+    "3",
+    "part2_additional_page"
+   ]
+  },
+  "106D": {
+   "title_source": "form_106D_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "2.n",
+    "column_a_page_total",
+    "column_a_all_pages_total",
+    "part2",
+    "part2.n"
+   ]
+  },
+  "106E/F": {
+   "title_source": "form_106EF_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "2.n",
+    "3",
+    "4",
+    "4.n",
+    "5",
+    "5.n",
+    "6a",
+    "6b",
+    "6c",
+    "6d",
+    "6e",
+    "6f",
+    "6g",
+    "6h",
+    "6i",
+    "6j"
+   ]
+  },
+  "106G": {
+   "title_source": "form_106G_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "2.n"
+   ]
+  },
+  "106H": {
+   "title_source": "form_106H_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "3",
+    "3.n"
+   ]
+  },
+  "106I": {
+   "title_source": "form_106I_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5a",
+    "5b",
+    "5c",
+    "5d",
+    "5e",
+    "5f",
+    "5g",
+    "5h",
+    "6",
+    "7",
+    "8a",
+    "8b",
+    "8c",
+    "8d",
+    "8e",
+    "8f",
+    "8g",
+    "8h",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ]
+  },
+  "106J": {
+   "title_source": "form_106J_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "3",
+    "4",
+    "4a",
+    "4b",
+    "4c",
+    "4d",
+    "5",
+    "6a",
+    "6b",
+    "6c",
+    "6d",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15a",
+    "15b",
+    "15c",
+    "15d",
+    "16",
+    "17a",
+    "17b",
+    "17c",
+    "17d",
+    "18",
+    "19",
+    "20a",
+    "20b",
+    "20c",
+    "20d",
+    "20e",
+    "21",
+    "22a",
+    "22b",
+    "22c",
+    "23a",
+    "23b",
+    "23c",
+    "24"
+   ]
+  },
+  "106Sum": {
+   "title_source": "form_106Sum_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1a",
+    "1b",
+    "1c",
+    "2a",
+    "3a",
+    "3b",
+    "total_liabilities",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9a",
+    "9b",
+    "9c",
+    "9d",
+    "9e",
+    "9f",
+    "9g"
+   ]
+  },
+  "106Dec": {
+   "title_source": null,
+   "revision": null,
+   "blank_in_hand": false,
+   "lines_inventory": [
+    "UNVERIFIED:caption",
+    "UNVERIFIED:preparer_question"
+   ]
+  },
+  "107": {
+   "title_source": "form_107_blank.pdf",
+   "revision": "04/25",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "attachments_question",
+    "preparer_question"
+   ]
+  },
+  "108": {
+   "title_source": "form_108_blank.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "caption",
+    "part1",
+    "part1.n",
+    "part2",
+    "part2.n"
+   ]
+  },
+  "122A-1": {
+   "title_source": "form_122A1_official_1219.pdf",
+   "revision": "12/19",
+   "blank_in_hand": true,
+   "sha256": "555618ee62800998658dbc9ec8c19da24308b8296b6782e4cabc12e9560a11ea",
+   "lines_inventory": [
+    "caption",
+    "top_box",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10a",
+    "10b",
+    "10c",
+    "11",
+    "12a",
+    "12b",
+    "13",
+    "14a",
+    "14b"
+   ]
+  },
+  "122A-2": {
+   "title_source": null,
+   "revision": null,
+   "blank_in_hand": false,
+   "lines_inventory": []
+  },
+  "121": {
+   "title_source": "form121_blank_official.pdf",
+   "revision": "12/15",
+   "blank_in_hand": true,
+   "lines_inventory": []
+  },
+  "EDVA-cscredit": {
+   "title_source": "cscredit_blank.pdf",
+   "revision": "cscredit ver. 7/2025",
+   "blank_in_hand": true,
+   "lines_inventory": [
+    "in_re",
+    "case_no",
+    "chapter",
+    "foreign_address_checkbox"
+   ]
+  },
+  "EDVA-matrix": {
+   "title_source": "EDVA matrix format rules (spec section 1.C); vaeb.uscourts.gov instructions not in hand",
+   "revision": null,
+   "blank_in_hand": false,
+   "lines_inventory": [
+    "entry"
+   ]
+  }
+ },
+ "map": {
+  "meta.filing_mode": [],
+  "meta.planned_filing_date": [],
+  "meta.division": [],
+  "meta.case_number": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106A/B",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106C",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106D",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106E/F",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106G",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106H",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106I",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106J",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Sum",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:caption",
+    "page_role": "header"
+   },
+   {
+    "form": "107",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "108",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "122A-1",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "EDVA-cscredit",
+    "line": "case_no",
+    "page_role": "line"
+   }
+  ],
+  "meta.amended_filing": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106A/B",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106C",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106D",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106E/F",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106G",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106H",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106I",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106J",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Sum",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:caption",
+    "page_role": "header"
+   },
+   {
+    "form": "107",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "108",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "122A-1",
+    "line": "caption",
+    "page_role": "header"
+   }
+  ],
+  "header.district": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106A/B",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106C",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106D",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106E/F",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106G",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106H",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106I",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106J",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Sum",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:caption",
+    "page_role": "header"
+   },
+   {
+    "form": "107",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "108",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "122A-1",
+    "line": "caption",
+    "page_role": "header"
+   }
+  ],
+  "header.chapter": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "101",
+    "line": "7",
+    "page_role": "copy"
+   },
+   {
+    "form": "EDVA-cscredit",
+    "line": "chapter",
+    "page_role": "copy"
+   }
+  ],
+  "header.debtor_name": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106A/B",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106C",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106D",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106E/F",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106G",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106H",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106I",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106J",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Sum",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:caption",
+    "page_role": "header"
+   },
+   {
+    "form": "107",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "108",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "122A-1",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "EDVA-cscredit",
+    "line": "in_re",
+    "page_role": "copy"
+   }
+  ],
+  "header.debtor2_blank": [
+   {
+    "form": "101",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106A/B",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106C",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106D",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106E/F",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106G",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106H",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106I",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106J",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Sum",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:caption",
+    "page_role": "header"
+   },
+   {
+    "form": "107",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "108",
+    "line": "caption",
+    "page_role": "header"
+   },
+   {
+    "form": "122A-1",
+    "line": "caption",
+    "page_role": "header"
+   }
+  ],
+  "representation.status": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   },
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.printed_name": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.firm_name": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.address": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.phone": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.email": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.bar_number": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "attorney.bar_state": [
+   {
+    "form": "101",
+    "line": "attorney_page",
+    "page_role": "line"
+   }
+  ],
+  "debtor.name.first": [
+   {
+    "form": "101",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "debtor.name.middle": [
+   {
+    "form": "101",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "debtor.name.last": [
+   {
+    "form": "101",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "debtor.name.suffix": [
+   {
+    "form": "101",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "debtor.other_names.answer": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.other_names.items": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.other_names.items[].first": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.other_names.items[].middle": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.other_names.items[].last": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.business_names.answer": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.business_names.items": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.business_names.items[].name": [
+   {
+    "form": "101",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "debtor.ssn_or_itin_kind": [
+   {
+    "form": "101",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "debtor.ssn_or_itin_last4": [
+   {
+    "form": "101",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "debtor.eins.answer": [
+   {
+    "form": "101",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "debtor.eins.items": [
+   {
+    "form": "101",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "debtor.eins.items[].ein": [
+   {
+    "form": "101",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "debtor.home_address": [
+   {
+    "form": "101",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "debtor.mailing_address_different": [
+   {
+    "form": "101",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "debtor.mailing_address": [
+   {
+    "form": "101",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "debtor.contact_phone": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "debtor.cell_phone": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "debtor.email": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "venue.basis": [
+   {
+    "form": "101",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "venue.other_reason_text": [
+   {
+    "form": "101",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "fee.method": [
+   {
+    "form": "101",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "prior_cases.answer": [
+   {
+    "form": "101",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "prior_cases.items": [
+   {
+    "form": "101",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "prior_cases.items[].district": [
+   {
+    "form": "101",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "prior_cases.items[].date_filed": [
+   {
+    "form": "101",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "prior_cases.items[].case_number": [
+   {
+    "form": "101",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.answer": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items[].debtor_name": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items[].relationship": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items[].district": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items[].date_filed": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "related_cases.items[].case_number": [
+   {
+    "form": "101",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "residence.rents": [
+   {
+    "form": "101",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "residence.eviction_judgment": [
+   {
+    "form": "101",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sole_prop.answer": [
+   {
+    "form": "101",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "sole_prop.items": [
+   {
+    "form": "101",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "sole_prop.items[].name": [
+   {
+    "form": "101",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "sole_prop.items[].address": [
+   {
+    "form": "101",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "sole_prop.items[].business_type": [
+   {
+    "form": "101",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "line13.not_chapter_11": [
+   {
+    "form": "101",
+    "line": "13",
+    "page_role": "checkbox"
+   }
+  ],
+  "hazard.answer": [
+   {
+    "form": "101",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "hazard.what_hazard": [
+   {
+    "form": "101",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "hazard.why_urgent": [
+   {
+    "form": "101",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "hazard.location": [
+   {
+    "form": "101",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "counseling.status": [
+   {
+    "form": "101",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "counseling.certificate_date": [],
+  "counseling.within_180_days": [
+   {
+    "form": "101",
+    "line": "15",
+    "page_role": "check"
+   }
+  ],
+  "judgments.debt_character": [
+   {
+    "form": "101",
+    "line": "16a",
+    "page_role": "checkbox"
+   },
+   {
+    "form": "101",
+    "line": "16b",
+    "page_role": "checkbox"
+   },
+   {
+    "form": "101",
+    "line": "16c",
+    "page_role": "line"
+   },
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "checkbox"
+   },
+   {
+    "form": "106Sum",
+    "line": "7",
+    "page_role": "copy"
+   },
+   {
+    "form": "122A-1",
+    "line": "top_box",
+    "page_role": "copy"
+   }
+  ],
+  "judgments.debt_character_16c_text": [
+   {
+    "form": "101",
+    "line": "16c",
+    "page_role": "line"
+   }
+  ],
+  "debt_character.split_display": [],
+  "judgments.funds_available": [
+   {
+    "form": "101",
+    "line": "17",
+    "page_role": "checkbox"
+   }
+  ],
+  "line18.creditor_bucket": [
+   {
+    "form": "101",
+    "line": "18",
+    "page_role": "checkbox"
+   }
+  ],
+  "line19.asset_bucket": [
+   {
+    "form": "101",
+    "line": "19",
+    "page_role": "checkbox"
+   }
+  ],
+  "line20.liability_bucket": [
+   {
+    "form": "101",
+    "line": "20",
+    "page_role": "checkbox"
+   }
+  ],
+  "pro_se.aware_serious": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "pro_se.aware_fraud": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   }
+  ],
+  "preparer.paid_non_attorney": [
+   {
+    "form": "101",
+    "line": "pro_se_page",
+    "page_role": "line"
+   },
+   {
+    "form": "107",
+    "line": "preparer_question",
+    "page_role": "copy"
+   },
+   {
+    "form": "106Dec",
+    "line": "UNVERIFIED:preparer_question",
+    "page_role": "copy"
+   }
+  ],
+  "parties": [
+   {
+    "form": "EDVA-matrix",
+    "line": "entry",
+    "page_role": "notice"
+   }
+  ],
+  "parties[].name": [
+   {
+    "form": "EDVA-matrix",
+    "line": "entry",
+    "page_role": "notice"
+   }
+  ],
+  "parties[].address": [
+   {
+    "form": "EDVA-matrix",
+    "line": "entry",
+    "page_role": "notice"
+   }
+  ],
+  "parties[].foreign_address": [
+   {
+    "form": "EDVA-cscredit",
+    "line": "foreign_address_checkbox",
+    "page_role": "checkbox"
+   }
+  ],
+  "parties[].country": [
+   {
+    "form": "EDVA-matrix",
+    "line": "entry",
+    "page_role": "notice"
+   }
+  ],
+  "matrix.creditor_set": [
+   {
+    "form": "EDVA-matrix",
+    "line": "entry",
+    "page_role": "notice"
+   }
+  ],
+  "cscredit.foreign_box": [
+   {
+    "form": "EDVA-cscredit",
+    "line": "foreign_address_checkbox",
+    "page_role": "checkbox"
+   }
+  ],
+  "ab.real_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "ab.real_property.items": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].address": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].county": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].property_types": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].property_type_other_text": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].value_entire": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].value_portion_owned": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].ownership_nature": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].who_has_interest": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].community_property": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].other_info": [
+   {
+    "form": "106A/B",
+    "line": "1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.real_property.items[].valuation_source": [],
+  "ab.line2_total": [
+   {
+    "form": "106A/B",
+    "line": "2",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "55",
+    "page_role": "copy"
+   }
+  ],
+  "ab.vehicles.answer": [
+   {
+    "form": "106A/B",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "ab.vehicles.items": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].make": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].model": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].year": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].approx_mileage": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].other_info": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].who_has_interest": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].community_property": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].value_entire": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].value_portion_owned": [
+   {
+    "form": "106A/B",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.vehicles.items[].valuation_source": [],
+  "ab.other_vehicles.answer": [
+   {
+    "form": "106A/B",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_vehicles.items": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].make": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].model": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].year": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].other_info": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].who_has_interest": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].community_property": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].value_entire": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].value_portion_owned": [
+   {
+    "form": "106A/B",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.other_vehicles.items[].valuation_source": [],
+  "ab.line5_total": [
+   {
+    "form": "106A/B",
+    "line": "5",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "56",
+    "page_role": "copy"
+   }
+  ],
+  "ab.household_goods.answer": [
+   {
+    "form": "106A/B",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "ab.household_goods.items": [
+   {
+    "form": "106A/B",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "ab.household_goods.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "ab.household_goods.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "ab.electronics.answer": [
+   {
+    "form": "106A/B",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "ab.electronics.items": [
+   {
+    "form": "106A/B",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "ab.electronics.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "ab.electronics.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "ab.collectibles.answer": [
+   {
+    "form": "106A/B",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "ab.collectibles.items": [
+   {
+    "form": "106A/B",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "ab.collectibles.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "ab.collectibles.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "ab.sports_hobby_equipment.answer": [
+   {
+    "form": "106A/B",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "ab.sports_hobby_equipment.items": [
+   {
+    "form": "106A/B",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "ab.sports_hobby_equipment.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "ab.sports_hobby_equipment.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "ab.firearms.answer": [
+   {
+    "form": "106A/B",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "ab.firearms.items": [
+   {
+    "form": "106A/B",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "ab.firearms.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "ab.firearms.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "ab.clothes.answer": [
+   {
+    "form": "106A/B",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "ab.clothes.items": [
+   {
+    "form": "106A/B",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "ab.clothes.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "ab.clothes.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "ab.jewelry.answer": [
+   {
+    "form": "106A/B",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "ab.jewelry.items": [
+   {
+    "form": "106A/B",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "ab.jewelry.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "ab.jewelry.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "ab.non_farm_animals.answer": [
+   {
+    "form": "106A/B",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "ab.non_farm_animals.items": [
+   {
+    "form": "106A/B",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "ab.non_farm_animals.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "ab.non_farm_animals.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_personal_household.answer": [
+   {
+    "form": "106A/B",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_personal_household.items": [
+   {
+    "form": "106A/B",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_personal_household.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_personal_household.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "ab.line15_total": [
+   {
+    "form": "106A/B",
+    "line": "15",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "57",
+    "page_role": "copy"
+   }
+  ],
+  "ab.cash.answer": [
+   {
+    "form": "106A/B",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "ab.cash.amount": [
+   {
+    "form": "106A/B",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "ab.deposits.answer": [
+   {
+    "form": "106A/B",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "ab.deposits.items": [
+   {
+    "form": "106A/B",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "ab.deposits.items[].account_type": [
+   {
+    "form": "106A/B",
+    "line": "17.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.deposits.items[].institution": [
+   {
+    "form": "106A/B",
+    "line": "17.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.deposits.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "17.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ab.deposits.items[].balance_source": [],
+  "ab.bonds_funds_stocks.answer": [
+   {
+    "form": "106A/B",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "ab.bonds_funds_stocks.items": [
+   {
+    "form": "106A/B",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "ab.bonds_funds_stocks.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "ab.bonds_funds_stocks.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_interests.answer": [
+   {
+    "form": "106A/B",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_interests.items": [
+   {
+    "form": "106A/B",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_interests.items[].entity_name": [
+   {
+    "form": "106A/B",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_interests.items[].ownership_percent": [
+   {
+    "form": "106A/B",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_interests.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "ab.instruments.answer": [
+   {
+    "form": "106A/B",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "ab.instruments.items": [
+   {
+    "form": "106A/B",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "ab.instruments.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "ab.instruments.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "ab.retirement.answer": [
+   {
+    "form": "106A/B",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "ab.retirement.items": [
+   {
+    "form": "106A/B",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "ab.retirement.items[].account_type": [
+   {
+    "form": "106A/B",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "ab.retirement.items[].institution": [
+   {
+    "form": "106A/B",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "ab.retirement.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "ab.security_deposits.answer": [
+   {
+    "form": "106A/B",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "ab.security_deposits.items": [
+   {
+    "form": "106A/B",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "ab.security_deposits.items[].deposit_type": [
+   {
+    "form": "106A/B",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "ab.security_deposits.items[].holder_name": [
+   {
+    "form": "106A/B",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "ab.security_deposits.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "ab.annuities.answer": [
+   {
+    "form": "106A/B",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "ab.annuities.items": [
+   {
+    "form": "106A/B",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "ab.annuities.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "ab.annuities.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "ab.education_accounts.answer": [
+   {
+    "form": "106A/B",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "ab.education_accounts.items": [
+   {
+    "form": "106A/B",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "ab.education_accounts.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "ab.education_accounts.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "ab.trusts_future_interests.answer": [
+   {
+    "form": "106A/B",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "ab.trusts_future_interests.items": [
+   {
+    "form": "106A/B",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "ab.trusts_future_interests.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "ab.trusts_future_interests.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "ab.intellectual_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "ab.intellectual_property.items": [
+   {
+    "form": "106A/B",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "ab.intellectual_property.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "ab.intellectual_property.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "ab.licenses_intangibles.answer": [
+   {
+    "form": "106A/B",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "ab.licenses_intangibles.items": [
+   {
+    "form": "106A/B",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "ab.licenses_intangibles.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "ab.licenses_intangibles.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "ab.tax_refunds.answer": [
+   {
+    "form": "106A/B",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "ab.tax_refunds.description": [
+   {
+    "form": "106A/B",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "ab.tax_refunds.federal": [
+   {
+    "form": "106A/B",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "ab.tax_refunds.state": [
+   {
+    "form": "106A/B",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "ab.tax_refunds.local": [
+   {
+    "form": "106A/B",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "ab.family_support.answer": [
+   {
+    "form": "106A/B",
+    "line": "29",
+    "page_role": "line"
+   }
+  ],
+  "ab.family_support.items": [
+   {
+    "form": "106A/B",
+    "line": "29",
+    "page_role": "line"
+   }
+  ],
+  "ab.family_support.items[].support_type": [
+   {
+    "form": "106A/B",
+    "line": "29",
+    "page_role": "line"
+   }
+  ],
+  "ab.family_support.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "29",
+    "page_role": "line"
+   }
+  ],
+  "ab.family_support.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "29",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_amounts_owed.answer": [
+   {
+    "form": "106A/B",
+    "line": "30",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_amounts_owed.items": [
+   {
+    "form": "106A/B",
+    "line": "30",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_amounts_owed.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "30",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_amounts_owed.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "30",
+    "page_role": "line"
+   }
+  ],
+  "ab.insurance.answer": [
+   {
+    "form": "106A/B",
+    "line": "31",
+    "page_role": "line"
+   }
+  ],
+  "ab.insurance.items": [
+   {
+    "form": "106A/B",
+    "line": "31",
+    "page_role": "line"
+   }
+  ],
+  "ab.insurance.items[].company": [
+   {
+    "form": "106A/B",
+    "line": "31",
+    "page_role": "line"
+   }
+  ],
+  "ab.insurance.items[].beneficiary": [
+   {
+    "form": "106A/B",
+    "line": "31",
+    "page_role": "line"
+   }
+  ],
+  "ab.insurance.items[].surrender_or_refund_value": [
+   {
+    "form": "106A/B",
+    "line": "31",
+    "page_role": "line"
+   }
+  ],
+  "ab.due_from_decedent.answer": [
+   {
+    "form": "106A/B",
+    "line": "32",
+    "page_role": "line"
+   }
+  ],
+  "ab.due_from_decedent.items": [
+   {
+    "form": "106A/B",
+    "line": "32",
+    "page_role": "line"
+   }
+  ],
+  "ab.due_from_decedent.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "32",
+    "page_role": "line"
+   }
+  ],
+  "ab.due_from_decedent.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "32",
+    "page_role": "line"
+   }
+  ],
+  "ab.claims_against_others.answer": [
+   {
+    "form": "106A/B",
+    "line": "33",
+    "page_role": "line"
+   }
+  ],
+  "ab.claims_against_others.items": [
+   {
+    "form": "106A/B",
+    "line": "33",
+    "page_role": "line"
+   }
+  ],
+  "ab.claims_against_others.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "33",
+    "page_role": "line"
+   }
+  ],
+  "ab.claims_against_others.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "33",
+    "page_role": "line"
+   }
+  ],
+  "ab.contingent_claims.answer": [
+   {
+    "form": "106A/B",
+    "line": "34",
+    "page_role": "line"
+   }
+  ],
+  "ab.contingent_claims.items": [
+   {
+    "form": "106A/B",
+    "line": "34",
+    "page_role": "line"
+   }
+  ],
+  "ab.contingent_claims.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "34",
+    "page_role": "line"
+   }
+  ],
+  "ab.contingent_claims.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "34",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_financial_assets.answer": [
+   {
+    "form": "106A/B",
+    "line": "35",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_financial_assets.items": [
+   {
+    "form": "106A/B",
+    "line": "35",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_financial_assets.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "35",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_financial_assets.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "35",
+    "page_role": "line"
+   }
+  ],
+  "ab.line36_total": [
+   {
+    "form": "106A/B",
+    "line": "36",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "58",
+    "page_role": "copy"
+   }
+  ],
+  "ab.business_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "37",
+    "page_role": "line"
+   }
+  ],
+  "ab.accounts_receivable.answer": [
+   {
+    "form": "106A/B",
+    "line": "38",
+    "page_role": "line"
+   }
+  ],
+  "ab.accounts_receivable.items": [
+   {
+    "form": "106A/B",
+    "line": "38",
+    "page_role": "line"
+   }
+  ],
+  "ab.accounts_receivable.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "38",
+    "page_role": "line"
+   }
+  ],
+  "ab.accounts_receivable.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "38",
+    "page_role": "line"
+   }
+  ],
+  "ab.office_equipment.answer": [
+   {
+    "form": "106A/B",
+    "line": "39",
+    "page_role": "line"
+   }
+  ],
+  "ab.office_equipment.items": [
+   {
+    "form": "106A/B",
+    "line": "39",
+    "page_role": "line"
+   }
+  ],
+  "ab.office_equipment.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "39",
+    "page_role": "line"
+   }
+  ],
+  "ab.office_equipment.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "39",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_machinery_tools.answer": [
+   {
+    "form": "106A/B",
+    "line": "40",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_machinery_tools.items": [
+   {
+    "form": "106A/B",
+    "line": "40",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_machinery_tools.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "40",
+    "page_role": "line"
+   }
+  ],
+  "ab.business_machinery_tools.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "40",
+    "page_role": "line"
+   }
+  ],
+  "ab.inventory.answer": [
+   {
+    "form": "106A/B",
+    "line": "41",
+    "page_role": "line"
+   }
+  ],
+  "ab.inventory.items": [
+   {
+    "form": "106A/B",
+    "line": "41",
+    "page_role": "line"
+   }
+  ],
+  "ab.inventory.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "41",
+    "page_role": "line"
+   }
+  ],
+  "ab.inventory.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "41",
+    "page_role": "line"
+   }
+  ],
+  "ab.partnerships.answer": [
+   {
+    "form": "106A/B",
+    "line": "42",
+    "page_role": "line"
+   }
+  ],
+  "ab.partnerships.items": [
+   {
+    "form": "106A/B",
+    "line": "42",
+    "page_role": "line"
+   }
+  ],
+  "ab.partnerships.items[].entity_name": [
+   {
+    "form": "106A/B",
+    "line": "42",
+    "page_role": "line"
+   }
+  ],
+  "ab.partnerships.items[].ownership_percent": [
+   {
+    "form": "106A/B",
+    "line": "42",
+    "page_role": "line"
+   }
+  ],
+  "ab.partnerships.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "42",
+    "page_role": "line"
+   }
+  ],
+  "ab.customer_lists.answer": [
+   {
+    "form": "106A/B",
+    "line": "43",
+    "page_role": "line"
+   }
+  ],
+  "ab.customer_lists.contains_pii": [
+   {
+    "form": "106A/B",
+    "line": "43",
+    "page_role": "line"
+   }
+  ],
+  "ab.customer_lists.description": [
+   {
+    "form": "106A/B",
+    "line": "43",
+    "page_role": "line"
+   }
+  ],
+  "ab.customer_lists.value": [
+   {
+    "form": "106A/B",
+    "line": "43",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_business_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "44",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_business_property.items": [
+   {
+    "form": "106A/B",
+    "line": "44",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_business_property.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "44",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_business_property.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "44",
+    "page_role": "line"
+   }
+  ],
+  "ab.line45_total": [
+   {
+    "form": "106A/B",
+    "line": "45",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "59",
+    "page_role": "copy"
+   }
+  ],
+  "ab.farm_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "46",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_animals.answer": [
+   {
+    "form": "106A/B",
+    "line": "47",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_animals.items": [
+   {
+    "form": "106A/B",
+    "line": "47",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_animals.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "47",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_animals.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "47",
+    "page_role": "line"
+   }
+  ],
+  "ab.crops.answer": [
+   {
+    "form": "106A/B",
+    "line": "48",
+    "page_role": "line"
+   }
+  ],
+  "ab.crops.items": [
+   {
+    "form": "106A/B",
+    "line": "48",
+    "page_role": "line"
+   }
+  ],
+  "ab.crops.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "48",
+    "page_role": "line"
+   }
+  ],
+  "ab.crops.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "48",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_equipment.answer": [
+   {
+    "form": "106A/B",
+    "line": "49",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_equipment.items": [
+   {
+    "form": "106A/B",
+    "line": "49",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_equipment.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "49",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_equipment.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "49",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_supplies.answer": [
+   {
+    "form": "106A/B",
+    "line": "50",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_supplies.items": [
+   {
+    "form": "106A/B",
+    "line": "50",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_supplies.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "50",
+    "page_role": "line"
+   }
+  ],
+  "ab.farm_supplies.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "50",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_farm_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "51",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_farm_property.items": [
+   {
+    "form": "106A/B",
+    "line": "51",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_farm_property.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "51",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_farm_property.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "51",
+    "page_role": "line"
+   }
+  ],
+  "ab.line52_total": [
+   {
+    "form": "106A/B",
+    "line": "52",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "60",
+    "page_role": "copy"
+   }
+  ],
+  "ab.other_property.answer": [
+   {
+    "form": "106A/B",
+    "line": "53",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_property.items": [
+   {
+    "form": "106A/B",
+    "line": "53",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_property.items[].description": [
+   {
+    "form": "106A/B",
+    "line": "53",
+    "page_role": "line"
+   }
+  ],
+  "ab.other_property.items[].value": [
+   {
+    "form": "106A/B",
+    "line": "53",
+    "page_role": "line"
+   }
+  ],
+  "ab.line54_total": [
+   {
+    "form": "106A/B",
+    "line": "54",
+    "page_role": "total"
+   },
+   {
+    "form": "106A/B",
+    "line": "61",
+    "page_role": "copy"
+   }
+  ],
+  "ab.line62_total": [
+   {
+    "form": "106A/B",
+    "line": "62",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "1b",
+    "page_role": "copy"
+   }
+  ],
+  "ab.line63_total": [
+   {
+    "form": "106A/B",
+    "line": "63",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "1c",
+    "page_role": "copy"
+   },
+   {
+    "form": "101",
+    "line": "19",
+    "page_role": "copy"
+   }
+  ],
+  "sum.line1a": [
+   {
+    "form": "106Sum",
+    "line": "1a",
+    "page_role": "copy"
+   }
+  ],
+  "judgments.exemption_system": [
+   {
+    "form": "106C",
+    "line": "1",
+    "page_role": "checkbox"
+   }
+  ],
+  "c.exemption_claims": [
+   {
+    "form": "106C",
+    "line": "2",
+    "page_role": "line"
+   },
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "judgments.exemption_list_complete": [
+   {
+    "form": "106C",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "c.exemption_claims[].ab_item_ref": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "c.exemption_claims[].amount_mode": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "c.exemption_claims[].specific_amount": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "c.exemption_claims[].statute": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "c.exemption_claims[].description_copy": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "copy"
+   }
+  ],
+  "c.exemption_claims[].value_copy": [
+   {
+    "form": "106C",
+    "line": "2.n",
+    "page_role": "copy"
+   }
+  ],
+  "c.homestead_over_limit": [
+   {
+    "form": "106C",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "c.homestead_acquired_recently": [
+   {
+    "form": "106C",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "d.answer": [
+   {
+    "form": "106D",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "d.claims": [
+   {
+    "form": "106D",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "d.claims[].party_id": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].last4": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].date_incurred": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].flags.contingent": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].flags.unliquidated": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].flags.disputed": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].who_owes": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].community_debt": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].amount_source": [],
+  "d.claims[].purpose_as_reported": [],
+  "d.claims[].obligor_basis": [],
+  "d.claims[].liability_character": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "checkbox"
+   }
+  ],
+  "d.claims[].collateral_description": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].collateral_ab_ref": [],
+  "d.claims[].claim_amount": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].collateral_value": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].lien_nature": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].lien_nature_other_text": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].unsecured_portion": [
+   {
+    "form": "106D",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].collateral_value_check": [],
+  "d.claims[].intention": [
+   {
+    "form": "108",
+    "line": "part1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].intention_explain": [
+   {
+    "form": "108",
+    "line": "part1.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.claims[].claimed_exempt_copy": [
+   {
+    "form": "108",
+    "line": "part1.n",
+    "page_role": "copy"
+   }
+  ],
+  "d.notice_parties": [
+   {
+    "form": "106D",
+    "line": "part2",
+    "page_role": "line"
+   }
+  ],
+  "d.notice_parties[].party_id": [
+   {
+    "form": "106D",
+    "line": "part2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.notice_parties[].for_claim_id": [
+   {
+    "form": "106D",
+    "line": "part2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.notice_parties[].last4": [
+   {
+    "form": "106D",
+    "line": "part2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "d.totals": [
+   {
+    "form": "106D",
+    "line": "column_a_page_total",
+    "page_role": "total"
+   },
+   {
+    "form": "106D",
+    "line": "column_a_all_pages_total",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "2a",
+    "page_role": "copy"
+   }
+  ],
+  "ef.priority.answer": [
+   {
+    "form": "106E/F",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "ef.priority_claims": [
+   {
+    "form": "106E/F",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "ef.priority_claims[].party_id": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].last4": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].when_incurred": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].flags.contingent": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].flags.unliquidated": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].flags.disputed": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].who_incurred": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].community_debt": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].amount_source": [],
+  "ef.priority_claims[].purpose_as_reported": [],
+  "ef.priority_claims[].obligor_basis": [],
+  "ef.priority_claims[].liability_character": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "checkbox"
+   }
+  ],
+  "ef.priority_claims[].offset": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].priority_type": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].priority_type_other_text": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].total_claim": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.priority_claims[].priority_split": [
+   {
+    "form": "106E/F",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority.answer": [
+   {
+    "form": "106E/F",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "ef.nonpriority_claims": [
+   {
+    "form": "106E/F",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "ef.nonpriority_claims[].party_id": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].last4": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].when_incurred": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].flags.contingent": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].flags.unliquidated": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].flags.disputed": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].who_incurred": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].community_debt": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].amount_source": [],
+  "ef.nonpriority_claims[].purpose_as_reported": [],
+  "ef.nonpriority_claims[].obligor_basis": [],
+  "ef.nonpriority_claims[].liability_character": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "checkbox"
+   }
+  ],
+  "ef.nonpriority_claims[].offset": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].nonpriority_type": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].nonpriority_type_other_text": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.nonpriority_claims[].total_claim": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.notice_parties": [
+   {
+    "form": "106E/F",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "ef.notice_parties[].party_id": [
+   {
+    "form": "106E/F",
+    "line": "5.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.notice_parties[].for_claim_id": [
+   {
+    "form": "106E/F",
+    "line": "5.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.notice_parties[].last4": [
+   {
+    "form": "106E/F",
+    "line": "5.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "ef.notice_parties[].line_ref": [
+   {
+    "form": "106E/F",
+    "line": "5.n",
+    "page_role": "copy"
+   }
+  ],
+  "judgments.possible_duplicates": [
+   {
+    "form": "106E/F",
+    "line": "4.n",
+    "page_role": "repeat_block"
+   },
+   {
+    "form": "106E/F",
+    "line": "5.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "duplicate_detector.pairs": [],
+  "ef.line6a": [
+   {
+    "form": "106E/F",
+    "line": "6a",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9a",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6b": [
+   {
+    "form": "106E/F",
+    "line": "6b",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9b",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6c": [
+   {
+    "form": "106E/F",
+    "line": "6c",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9c",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6d": [
+   {
+    "form": "106E/F",
+    "line": "6d",
+    "page_role": "total"
+   }
+  ],
+  "ef.line6e": [
+   {
+    "form": "106E/F",
+    "line": "6e",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "3a",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6f": [
+   {
+    "form": "106E/F",
+    "line": "6f",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9d",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6g": [
+   {
+    "form": "106E/F",
+    "line": "6g",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9e",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6h": [
+   {
+    "form": "106E/F",
+    "line": "6h",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "9f",
+    "page_role": "copy"
+   }
+  ],
+  "ef.line6i": [
+   {
+    "form": "106E/F",
+    "line": "6i",
+    "page_role": "total"
+   }
+  ],
+  "ef.line6j": [
+   {
+    "form": "106E/F",
+    "line": "6j",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "3b",
+    "page_role": "copy"
+   }
+  ],
+  "g.answer": [
+   {
+    "form": "106G",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "g.contracts": [
+   {
+    "form": "106G",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "g.contracts[].party_id": [
+   {
+    "form": "106G",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "g.contracts[].what_for": [
+   {
+    "form": "106G",
+    "line": "2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "g.contracts[].contract_kind": [],
+  "g.contracts[].assume_lease": [
+   {
+    "form": "108",
+    "line": "part2.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "g.contracts[].lease_copy_108": [
+   {
+    "form": "108",
+    "line": "part2.n",
+    "page_role": "copy"
+   }
+  ],
+  "h.has_codebtors": [
+   {
+    "form": "106H",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "cp.lived_in_cp_state_8y": [
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cp.spouse_lived_with_you": [
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cp.state_name": [
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cp.spouse_name": [
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cp.spouse_address": [
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q3.answer": [
+   {
+    "form": "107",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q3_consistency": [
+   {
+    "form": "107",
+    "line": "3",
+    "page_role": "check"
+   },
+   {
+    "form": "106H",
+    "line": "2",
+    "page_role": "check"
+   }
+  ],
+  "h.codebtors": [
+   {
+    "form": "106H",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "h.codebtors[].party_id": [
+   {
+    "form": "106H",
+    "line": "3.n",
+    "page_role": "repeat_block"
+   }
+  ],
+  "h.codebtors[].debt_refs": [],
+  "h.codebtors[].schedule_lines": [
+   {
+    "form": "106H",
+    "line": "3.n",
+    "page_role": "copy"
+   }
+  ],
+  "household.marital_status": [
+   {
+    "form": "107",
+    "line": "1",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "1",
+    "page_role": "copy"
+   }
+  ],
+  "household.spouse_arrangement": [
+   {
+    "form": "122A-1",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "household.spouse_arrangement_declaration": [
+   {
+    "form": "122A-1",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "household.include_spouse_income": [],
+  "sched_i.debtor.employment_status": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.occupation": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.employers": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.employers[].name": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.employers[].address": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.employers[].how_long": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.gross_wages": [
+   {
+    "form": "106I",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.overtime": [
+   {
+    "form": "106I",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_tax_medicare_ss": [
+   {
+    "form": "106I",
+    "line": "5a",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_mandatory_retirement": [
+   {
+    "form": "106I",
+    "line": "5b",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_voluntary_retirement": [
+   {
+    "form": "106I",
+    "line": "5c",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_retirement_loan": [
+   {
+    "form": "106I",
+    "line": "5d",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_insurance": [
+   {
+    "form": "106I",
+    "line": "5e",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_domestic_support": [
+   {
+    "form": "106I",
+    "line": "5f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_union_dues": [
+   {
+    "form": "106I",
+    "line": "5g",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_other": [
+   {
+    "form": "106I",
+    "line": "5h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.ded_other_specify": [
+   {
+    "form": "106I",
+    "line": "5h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.net_rental_business": [
+   {
+    "form": "106I",
+    "line": "8a",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.interest_dividends": [
+   {
+    "form": "106I",
+    "line": "8b",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.family_support_received": [
+   {
+    "form": "106I",
+    "line": "8c",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.unemployment": [
+   {
+    "form": "106I",
+    "line": "8d",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.social_security": [
+   {
+    "form": "106I",
+    "line": "8e",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.other_gov_assistance_cash": [
+   {
+    "form": "106I",
+    "line": "8f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.other_gov_assistance_cash_specify": [
+   {
+    "form": "106I",
+    "line": "8f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.pension_retirement": [
+   {
+    "form": "106I",
+    "line": "8g",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.other_monthly_income": [
+   {
+    "form": "106I",
+    "line": "8h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.other_monthly_income_specify": [
+   {
+    "form": "106I",
+    "line": "8h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.debtor.business_statement_attached": [
+   {
+    "form": "106I",
+    "line": "8a",
+    "page_role": "attachment"
+   }
+  ],
+  "sched_i.debtor.line4": [
+   {
+    "form": "106I",
+    "line": "4",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.debtor.line6": [
+   {
+    "form": "106I",
+    "line": "6",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.debtor.line7": [
+   {
+    "form": "106I",
+    "line": "7",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.debtor.line9": [
+   {
+    "form": "106I",
+    "line": "9",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.debtor.line10": [
+   {
+    "form": "106I",
+    "line": "10",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.spouse.employment_status": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.occupation": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.employers": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.employers[].name": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.employers[].address": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.employers[].how_long": [
+   {
+    "form": "106I",
+    "line": "1",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.gross_wages": [
+   {
+    "form": "106I",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.overtime": [
+   {
+    "form": "106I",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_tax_medicare_ss": [
+   {
+    "form": "106I",
+    "line": "5a",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_mandatory_retirement": [
+   {
+    "form": "106I",
+    "line": "5b",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_voluntary_retirement": [
+   {
+    "form": "106I",
+    "line": "5c",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_retirement_loan": [
+   {
+    "form": "106I",
+    "line": "5d",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_insurance": [
+   {
+    "form": "106I",
+    "line": "5e",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_domestic_support": [
+   {
+    "form": "106I",
+    "line": "5f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_union_dues": [
+   {
+    "form": "106I",
+    "line": "5g",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_other": [
+   {
+    "form": "106I",
+    "line": "5h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.ded_other_specify": [
+   {
+    "form": "106I",
+    "line": "5h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.net_rental_business": [
+   {
+    "form": "106I",
+    "line": "8a",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.interest_dividends": [
+   {
+    "form": "106I",
+    "line": "8b",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.family_support_received": [
+   {
+    "form": "106I",
+    "line": "8c",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.unemployment": [
+   {
+    "form": "106I",
+    "line": "8d",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.social_security": [
+   {
+    "form": "106I",
+    "line": "8e",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.other_gov_assistance_cash": [
+   {
+    "form": "106I",
+    "line": "8f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.other_gov_assistance_cash_specify": [
+   {
+    "form": "106I",
+    "line": "8f",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.pension_retirement": [
+   {
+    "form": "106I",
+    "line": "8g",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.other_monthly_income": [
+   {
+    "form": "106I",
+    "line": "8h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.other_monthly_income_specify": [
+   {
+    "form": "106I",
+    "line": "8h",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.spouse.business_statement_attached": [
+   {
+    "form": "106I",
+    "line": "8a",
+    "page_role": "attachment"
+   }
+  ],
+  "sched_i.spouse.line4": [
+   {
+    "form": "106I",
+    "line": "4",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.spouse.line6": [
+   {
+    "form": "106I",
+    "line": "6",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.spouse.line7": [
+   {
+    "form": "106I",
+    "line": "7",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.spouse.line9": [
+   {
+    "form": "106I",
+    "line": "9",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.spouse.line10": [
+   {
+    "form": "106I",
+    "line": "10",
+    "page_role": "total"
+   }
+  ],
+  "sched_i.noncash_assistance": [],
+  "sched_i.noncash_assistance[].kind": [],
+  "sched_i.noncash_assistance[].description": [],
+  "sched_i.noncash_assistance[].monthly_value": [],
+  "sched_i.noncash_assistance[].paid_directly_to": [],
+  "sched_i.noncash_assistance[].treatment": [
+   {
+    "form": "106I",
+    "line": "8f",
+    "page_role": "line"
+   },
+   {
+    "form": "106I",
+    "line": "13",
+    "page_role": "line"
+   },
+   {
+    "form": "106J",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.other_contributions": [
+   {
+    "form": "106I",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.other_contributions_specify": [
+   {
+    "form": "106I",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.line12": [
+   {
+    "form": "106I",
+    "line": "12",
+    "page_role": "total"
+   },
+   {
+    "form": "106J",
+    "line": "23a",
+    "page_role": "copy"
+   },
+   {
+    "form": "106Sum",
+    "line": "4",
+    "page_role": "copy"
+   }
+  ],
+  "sched_i.expect_change": [
+   {
+    "form": "106I",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sched_i.expect_change_explain": [
+   {
+    "form": "106I",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "j.line1_joint": [
+   {
+    "form": "106J",
+    "line": "1",
+    "page_role": "checkbox"
+   }
+  ],
+  "j.dependents.answer": [
+   {
+    "form": "106J",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "j.dependents.items": [
+   {
+    "form": "106J",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "j.dependents.items[].relationship": [
+   {
+    "form": "106J",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "j.dependents.items[].age": [
+   {
+    "form": "106J",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "j.dependents.items[].lives_with_you": [
+   {
+    "form": "106J",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "j.others_expenses": [
+   {
+    "form": "106J",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "j.rent_or_home_ownership": [
+   {
+    "form": "106J",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "j.real_estate_taxes": [
+   {
+    "form": "106J",
+    "line": "4a",
+    "page_role": "line"
+   }
+  ],
+  "j.property_renters_insurance": [
+   {
+    "form": "106J",
+    "line": "4b",
+    "page_role": "line"
+   }
+  ],
+  "j.home_maintenance": [
+   {
+    "form": "106J",
+    "line": "4c",
+    "page_role": "line"
+   }
+  ],
+  "j.hoa_condo_dues": [
+   {
+    "form": "106J",
+    "line": "4d",
+    "page_role": "line"
+   }
+  ],
+  "j.additional_mortgage": [
+   {
+    "form": "106J",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "j.electricity_heat_gas": [
+   {
+    "form": "106J",
+    "line": "6a",
+    "page_role": "line"
+   }
+  ],
+  "j.water_sewer_garbage": [
+   {
+    "form": "106J",
+    "line": "6b",
+    "page_role": "line"
+   }
+  ],
+  "j.phone_internet_tv": [
+   {
+    "form": "106J",
+    "line": "6c",
+    "page_role": "line"
+   }
+  ],
+  "j.utilities_other": [
+   {
+    "form": "106J",
+    "line": "6d",
+    "page_role": "line"
+   }
+  ],
+  "j.utilities_other_specify": [
+   {
+    "form": "106J",
+    "line": "6d",
+    "page_role": "line"
+   }
+  ],
+  "j.food_housekeeping": [
+   {
+    "form": "106J",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "j.childcare_education": [
+   {
+    "form": "106J",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "j.clothing_laundry": [
+   {
+    "form": "106J",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "j.personal_care": [
+   {
+    "form": "106J",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "j.medical_dental": [
+   {
+    "form": "106J",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "j.transportation": [
+   {
+    "form": "106J",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "j.entertainment": [
+   {
+    "form": "106J",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "j.charitable": [
+   {
+    "form": "106J",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "j.life_insurance": [
+   {
+    "form": "106J",
+    "line": "15a",
+    "page_role": "line"
+   }
+  ],
+  "j.health_insurance": [
+   {
+    "form": "106J",
+    "line": "15b",
+    "page_role": "line"
+   }
+  ],
+  "j.vehicle_insurance": [
+   {
+    "form": "106J",
+    "line": "15c",
+    "page_role": "line"
+   }
+  ],
+  "j.insurance_other": [
+   {
+    "form": "106J",
+    "line": "15d",
+    "page_role": "line"
+   }
+  ],
+  "j.insurance_other_specify": [
+   {
+    "form": "106J",
+    "line": "15d",
+    "page_role": "line"
+   }
+  ],
+  "j.taxes": [
+   {
+    "form": "106J",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "j.taxes_specify": [
+   {
+    "form": "106J",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "j.car_payment_vehicle_1": [
+   {
+    "form": "106J",
+    "line": "17a",
+    "page_role": "line"
+   }
+  ],
+  "j.car_payment_vehicle_2": [
+   {
+    "form": "106J",
+    "line": "17b",
+    "page_role": "line"
+   }
+  ],
+  "j.installment_other_1": [
+   {
+    "form": "106J",
+    "line": "17c",
+    "page_role": "line"
+   }
+  ],
+  "j.installment_other_1_specify": [
+   {
+    "form": "106J",
+    "line": "17c",
+    "page_role": "line"
+   }
+  ],
+  "j.installment_other_2": [
+   {
+    "form": "106J",
+    "line": "17d",
+    "page_role": "line"
+   }
+  ],
+  "j.installment_other_2_specify": [
+   {
+    "form": "106J",
+    "line": "17d",
+    "page_role": "line"
+   }
+  ],
+  "j.support_paid": [
+   {
+    "form": "106J",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "j.support_others_elsewhere": [
+   {
+    "form": "106J",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "j.support_others_elsewhere_specify": [
+   {
+    "form": "106J",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "j.other_property_mortgage": [
+   {
+    "form": "106J",
+    "line": "20a",
+    "page_role": "line"
+   }
+  ],
+  "j.other_property_taxes": [
+   {
+    "form": "106J",
+    "line": "20b",
+    "page_role": "line"
+   }
+  ],
+  "j.other_property_insurance": [
+   {
+    "form": "106J",
+    "line": "20c",
+    "page_role": "line"
+   }
+  ],
+  "j.other_property_maintenance": [
+   {
+    "form": "106J",
+    "line": "20d",
+    "page_role": "line"
+   }
+  ],
+  "j.other_property_hoa": [
+   {
+    "form": "106J",
+    "line": "20e",
+    "page_role": "line"
+   }
+  ],
+  "j.other_expenses": [
+   {
+    "form": "106J",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "j.other_expenses_specify": [
+   {
+    "form": "106J",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "j.line22a": [
+   {
+    "form": "106J",
+    "line": "22a",
+    "page_role": "total"
+   }
+  ],
+  "j.line22b": [
+   {
+    "form": "106J",
+    "line": "22b",
+    "page_role": "total"
+   }
+  ],
+  "j.line22c": [
+   {
+    "form": "106J",
+    "line": "22c",
+    "page_role": "total"
+   },
+   {
+    "form": "106J",
+    "line": "23b",
+    "page_role": "copy"
+   },
+   {
+    "form": "106Sum",
+    "line": "5",
+    "page_role": "copy"
+   }
+  ],
+  "j.line23c": [
+   {
+    "form": "106J",
+    "line": "23c",
+    "page_role": "total"
+   }
+  ],
+  "j.expect_change": [
+   {
+    "form": "106J",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "j.expect_change_explain": [
+   {
+    "form": "106J",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sum.total_liabilities": [
+   {
+    "form": "106Sum",
+    "line": "total_liabilities",
+    "page_role": "total"
+   },
+   {
+    "form": "101",
+    "line": "20",
+    "page_role": "copy"
+   }
+  ],
+  "sum.line6": [
+   {
+    "form": "106Sum",
+    "line": "6",
+    "page_role": "checkbox"
+   }
+  ],
+  "sum.line8": [
+   {
+    "form": "106Sum",
+    "line": "8",
+    "page_role": "copy"
+   }
+  ],
+  "sum.line9g": [
+   {
+    "form": "106Sum",
+    "line": "9g",
+    "page_role": "total"
+   }
+  ],
+  "sofa.prior_addresses.answer": [
+   {
+    "form": "107",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.prior_addresses.items": [
+   {
+    "form": "107",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.prior_addresses.items[].address": [
+   {
+    "form": "107",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.prior_addresses.items[].from": [
+   {
+    "form": "107",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.prior_addresses.items[].to": [
+   {
+    "form": "107",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.answer": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_ytd.wages_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_ytd.business_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_prior_1.wages_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_prior_1.business_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_prior_2.wages_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.cal_prior_2.business_gross": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q4.year_labels": [
+   {
+    "form": "107",
+    "line": "4",
+    "page_role": "copy"
+   },
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "copy"
+   }
+  ],
+  "sofa.q5.answer": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_ytd": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_ytd[].source": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_ytd[].gross": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_1": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_1[].source": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_1[].gross": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_2": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_2[].source": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q5.cal_prior_2[].gross": [
+   {
+    "form": "107",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.paid_600_or_more": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].party_id": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].dates": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].total_paid": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].still_owed": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].purpose": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.payments[].purpose_other_text": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q6.printed_answer": [
+   {
+    "form": "107",
+    "line": "6",
+    "page_role": "checkbox"
+   }
+  ],
+  "sofa.q7.answer": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].insider_name": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].insider_address": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].dates": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].total_paid": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].still_owed": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q7.items[].reason": [
+   {
+    "form": "107",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.answer": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].insider_name": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].insider_address": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].dates": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].total_paid": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].still_owed": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q8.items[].reason": [
+   {
+    "form": "107",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.answer": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].case_title": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].case_number": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].nature": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].court_name": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].court_address": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q9.items[].status": [
+   {
+    "form": "107",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.answer": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items[].party_id": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items[].property": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items[].date": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items[].value": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q10.items[].what_happened": [
+   {
+    "form": "107",
+    "line": "10",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.answer": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items[].party_id": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items[].action": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items[].date": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items[].amount": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q11.items[].last4": [
+   {
+    "form": "107",
+    "line": "11",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q12.answer": [
+   {
+    "form": "107",
+    "line": "12",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.answer": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].name": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].address": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].relationship": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].gifts": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].gifts[].description": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].gifts[].date": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q13.recipients[].gifts[].value": [
+   {
+    "form": "107",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.answer": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].name": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].address": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].contributions": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].contributions[].description": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].contributions[].date": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q14.charities[].contributions[].value": [
+   {
+    "form": "107",
+    "line": "14",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.answer": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.items": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.items[].description": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.items[].insurance": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.items[].date": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q15.items[].value": [
+   {
+    "form": "107",
+    "line": "15",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.answer": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].payee_name": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].payee_address": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].payee_email_or_website": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].payer_if_not_you": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].description": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].date": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q16.items[].amount": [
+   {
+    "form": "107",
+    "line": "16",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.answer": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].payee_name": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].payee_address": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].payer_if_not_you": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].description": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].date": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q17.items[].amount": [
+   {
+    "form": "107",
+    "line": "17",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.answer": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].recipient_name": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].recipient_address": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].relationship": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].description_value": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].received_in_exchange": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q18.items[].date": [
+   {
+    "form": "107",
+    "line": "18",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q19.answer": [
+   {
+    "form": "107",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q19.items": [
+   {
+    "form": "107",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q19.items[].trust_name": [
+   {
+    "form": "107",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q19.items[].description_value": [
+   {
+    "form": "107",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q19.items[].date": [
+   {
+    "form": "107",
+    "line": "19",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.answer": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].institution_name": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].institution_address": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].last4": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].account_type": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].account_type_other_text": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].date": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q20.items[].last_balance": [
+   {
+    "form": "107",
+    "line": "20",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.answer": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items[].facility_name": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items[].facility_address": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items[].others_with_access": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items[].contents": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q21.items[].still_have": [
+   {
+    "form": "107",
+    "line": "21",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.answer": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items[].facility_name": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items[].facility_address": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items[].others_with_access": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items[].contents": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q22.items[].still_have": [
+   {
+    "form": "107",
+    "line": "22",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.answer": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items[].owner_name": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items[].owner_address": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items[].location": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items[].description": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q23.items[].value": [
+   {
+    "form": "107",
+    "line": "23",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.answer": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].site_name": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].site_address": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].gov_unit": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].gov_unit_address": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].law": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q24.items[].date": [
+   {
+    "form": "107",
+    "line": "24",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.answer": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].site_name": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].site_address": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].gov_unit": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].gov_unit_address": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].law": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q25.items[].date": [
+   {
+    "form": "107",
+    "line": "25",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.answer": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].case_title": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].case_number": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].court_name": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].court_address": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].nature": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q26.items[].status": [
+   {
+    "form": "107",
+    "line": "26",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.connections": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.answer": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27_consistency": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "check"
+   }
+  ],
+  "sofa.q27.businesses": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].name": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].address": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].nature": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].ein": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].accountant": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].from": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q27.businesses[].to": [
+   {
+    "form": "107",
+    "line": "27",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q28.answer": [
+   {
+    "form": "107",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q28.items": [
+   {
+    "form": "107",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q28.items[].recipient_name": [
+   {
+    "form": "107",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q28.items[].recipient_address": [
+   {
+    "form": "107",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "sofa.q28.items[].date_issued": [
+   {
+    "form": "107",
+    "line": "28",
+    "page_role": "line"
+   }
+  ],
+  "sofa.attachments_question": [
+   {
+    "form": "107",
+    "line": "attachments_question",
+    "page_role": "checkbox"
+   }
+  ],
+  "cmi.window": [],
+  "cmi.debtor.wages": [
+   {
+    "form": "122A-1",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.alimony_maintenance": [
+   {
+    "form": "122A-1",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.household_contributions": [
+   {
+    "form": "122A-1",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.business_gross": [
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.business_expenses": [
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.rental_gross": [
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.rental_expenses": [
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.interest_dividends_royalties": [
+   {
+    "form": "122A-1",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.unemployment": [
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.pension_retirement_non_ssa": [
+   {
+    "form": "122A-1",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.unemployment_claimed_as_ssa": [
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.other_sources": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10b",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10c",
+    "page_role": "attachment"
+   }
+  ],
+  "cmi.debtor.other_sources[].description": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.other_sources[].amounts": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.debtor.averages": [
+   {
+    "form": "122A-1",
+    "line": "2",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "3",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "4",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "7",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "9",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.wages": [
+   {
+    "form": "122A-1",
+    "line": "2",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.alimony_maintenance": [
+   {
+    "form": "122A-1",
+    "line": "3",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.household_contributions": [
+   {
+    "form": "122A-1",
+    "line": "4",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.business_gross": [
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.business_expenses": [
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.rental_gross": [
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.rental_expenses": [
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.interest_dividends_royalties": [
+   {
+    "form": "122A-1",
+    "line": "7",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.unemployment": [
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.pension_retirement_non_ssa": [
+   {
+    "form": "122A-1",
+    "line": "9",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.unemployment_claimed_as_ssa": [
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.other_sources": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10b",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10c",
+    "page_role": "attachment"
+   }
+  ],
+  "cmi.spouse.other_sources[].description": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.other_sources[].amounts": [
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.spouse.averages": [
+   {
+    "form": "122A-1",
+    "line": "2",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "3",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "4",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "5",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "6",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "7",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "8",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "9",
+    "page_role": "line"
+   },
+   {
+    "form": "122A-1",
+    "line": "10a",
+    "page_role": "line"
+   }
+  ],
+  "cmi.no_social_security_check": [],
+  "cmi.line11": [
+   {
+    "form": "122A-1",
+    "line": "11",
+    "page_role": "total"
+   },
+   {
+    "form": "106Sum",
+    "line": "8",
+    "page_role": "copy"
+   }
+  ],
+  "cmi.line12": [
+   {
+    "form": "122A-1",
+    "line": "12a",
+    "page_role": "copy"
+   },
+   {
+    "form": "122A-1",
+    "line": "12b",
+    "page_role": "total"
+   }
+  ],
+  "means_test.state": [
+   {
+    "form": "122A-1",
+    "line": "13",
+    "page_role": "copy"
+   }
+  ],
+  "means_test.household_size": [
+   {
+    "form": "122A-1",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "means_test.median_income": [
+   {
+    "form": "122A-1",
+    "line": "13",
+    "page_role": "line"
+   }
+  ],
+  "means_test.median_source": [],
+  "means_test.line14": [
+   {
+    "form": "122A-1",
+    "line": "14a",
+    "page_role": "checkbox"
+   },
+   {
+    "form": "122A-1",
+    "line": "14b",
+    "page_role": "checkbox"
+   },
+   {
+    "form": "122A-1",
+    "line": "top_box",
+    "page_role": "checkbox"
+   }
+  ],
+  "form121.hand_fill_only": []
+ },
+ "unmapped_supporting_facts": [
+  "meta.filing_mode",
+  "meta.planned_filing_date",
+  "meta.division",
+  "counseling.certificate_date",
+  "debt_character.split_display",
+  "ab.real_property.items[].valuation_source",
+  "ab.vehicles.items[].valuation_source",
+  "ab.other_vehicles.items[].valuation_source",
+  "ab.deposits.items[].balance_source",
+  "d.claims[].amount_source",
+  "d.claims[].purpose_as_reported",
+  "d.claims[].obligor_basis",
+  "d.claims[].collateral_ab_ref",
+  "d.claims[].collateral_value_check",
+  "ef.priority_claims[].amount_source",
+  "ef.priority_claims[].purpose_as_reported",
+  "ef.priority_claims[].obligor_basis",
+  "ef.nonpriority_claims[].amount_source",
+  "ef.nonpriority_claims[].purpose_as_reported",
+  "ef.nonpriority_claims[].obligor_basis",
+  "duplicate_detector.pairs",
+  "g.contracts[].contract_kind",
+  "h.codebtors[].debt_refs",
+  "household.include_spouse_income",
+  "sched_i.noncash_assistance",
+  "sched_i.noncash_assistance[].kind",
+  "sched_i.noncash_assistance[].description",
+  "sched_i.noncash_assistance[].monthly_value",
+  "sched_i.noncash_assistance[].paid_directly_to",
+  "cmi.window",
+  "cmi.no_social_security_check",
+  "means_test.median_source",
+  "form121.hand_fill_only"
+ ]
+}

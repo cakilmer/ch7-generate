@@ -1,0 +1,700 @@
+{
+ "form": "106G",
+ "source": "official_text/106G.txt (Official Form 106G, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106G",
+  "title": "Schedule G: Executory Contracts and Unexpired Leases",
+  "page_format": "page {n} of {total}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1: No or Yes (g.answer). No ends the form; no entries are drawn."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "official 106G.txt shows the caption label as \"Debtor\" (no \"1\"); the continuation header shows \"Debtor 1\". Copied as written."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse If filing)",
+      "why": "copied as written in 106G.txt (no comma, capital I); 106C reads \"(Spouse, if filing)\"."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106G"
+    },
+    {
+     "text": "Schedule G: Executory Contracts and Unexpired Leases"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, copy the additional page, fill it out, number the entries, and attach it to this page. On the top of any additional pages, write your name and case number (if known)."
+    }
+   ]
+  },
+  {
+   "name": "line1",
+   "items": [
+    {
+     "n": "1",
+     "text": "Do you have any executory contracts or unexpired leases?"
+    },
+    {
+     "text": "No. Check this box and file this form with the court with your other schedules. You have nothing else to report on this form.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "no"
+     }
+    },
+    {
+     "text": "Yes. Fill in all of the information below even if the contracts or leases are listed on Schedule A/B: Property (Official Form 106A/B).",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "name": "line2",
+   "items": [
+    {
+     "n": "2",
+     "text": "List separately each person or company with whom you have the contract or lease. Then state what each contract or lease is for (for example, rent, vehicle lease, cell phone). See the instructions for this form in the instruction booklet for more examples of executory contracts and unexpired leases."
+    }
+   ]
+  },
+  {
+   "name": "line2_entries",
+   "repeat": {
+    "unit": "contract_entry",
+    "row_key": "row",
+    "source": "g.contracts[]",
+    "emit": "one entry per contract or lease, in list order, only when g.answer is yes; do not draw an entry that has no contract",
+    "row_requires": [
+     "party_id (Name, Number Street, City State ZIP Code from the address book)",
+     "what_for"
+    ],
+    "address": "party_id is a party reference. Draw the name on the Name underline, the street on the Number Street underline, and city, state and ZIP on the City State ZIP Code underline, each filled from the address book.",
+    "what_for": "g.contracts[].what_for, drawn in the right column level with the entry's Name underline",
+    "rows_shown": 5,
+    "overflow": "additional_entries"
+   },
+   "why": "the repeating party entries under line 2. Page 1 shows exactly 5 entries (2.1 through 2.5). Every entry is optional because a No answer ends the form with no entries drawn. A 6th contract and later go to the Additional Page.",
+   "columns": {
+    "what_for": [
+     {
+      "text": "State what the contract or lease is for",
+      "id": "p1_what_for",
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "column answer: g.contracts[].what_for for each drawn entry. The entries carry no official text in this column, so the test can only confirm that at least one is present when Yes is checked; the draw function must refuse an entry that has no what_for. When No is checked, nothing may be written here. Listed before the party column on purpose: the test locates each block by its first item, and \"Person or company with whom you have the contract or lease\" also heads the Additional Page, which made the test assign the page 2 copy to this block and skip page 2. This column's heading is unique, so it is listed first. On the page the party column is still drawn on the left."
+     }
+    ],
+    "party": [
+     {
+      "text": "Person or company with whom you have the contract or lease"
+     },
+     {
+      "text": "2.1",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed entry number. Its answer is the party name (g.contracts[].party_id -> name), drawn on the Name underline that follows this number and sits above the caption Name.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 1,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.2",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed entry number. Its answer is the party name (g.contracts[].party_id -> name), drawn on the Name underline that follows this number and sits above the caption Name.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 2,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.3",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed entry number. Its answer is the party name (g.contracts[].party_id -> name), drawn on the Name underline that follows this number and sits above the caption Name.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 3,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.4",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed entry number. Its answer is the party name (g.contracts[].party_id -> name), drawn on the Name underline that follows this number and sits above the caption Name.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 4,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.5",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed entry number. Its answer is the party name (g.contracts[].party_id -> name), drawn on the Name underline that follows this number and sits above the caption Name.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 5,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "additional_page",
+   "items": [
+    {
+     "text": "Additional Page if You Have More Contracts or Leases",
+     "optional": true,
+     "why": "first text on page 2 after the continuation header; the official form breaks after entry 2.5 (page 1 of __). Drawn only when there are more than 5 contracts or leases."
+    }
+   ]
+  },
+  {
+   "name": "additional_entries",
+   "repeat": {
+    "unit": "contract_entry",
+    "row_key": "row",
+    "source": "g.contracts[] from the 6th item on",
+    "emit": "one entry per contract or lease after the 5th, in list order; do not draw an entry that has no contract",
+    "row_requires": [
+     "party_id (Name, Number Street, City State ZIP Code from the address book)",
+     "what_for"
+    ],
+    "entry_number": "official label is \"2._\": draw \"2.\" then the entry number as a separate word (2. 6, 2. 7, ...)",
+    "rows_shown": 8,
+    "overflow": "another copy of the Additional Page"
+   },
+   "why": "continuation of the line 2 entries; every item is optional because the page exists only when a 6th contract exists. The official Additional Page shows exactly 8 entries, so this file covers 5 + 8 = 13 contracts. A 14th needs a further copy of the Additional Page; this file does not list a second copy, so the test as written cannot check one. The right-column heading on this page is \"What the contract or lease is for\" (no \"State\"), copied as written.",
+   "columns": {
+    "what_for": [
+     {
+      "text": "What the contract or lease is for",
+      "id": "p2_what_for",
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "optional": true,
+      "why": "column answer: g.contracts[].what_for for each drawn entry on this page; the draw function must refuse an entry that has no what_for. Listed first for the same reason as on page 1; drawn on the right."
+     }
+    ],
+    "party": [
+     {
+      "text": "Person or company with whom you have the contract or lease",
+      "optional": true
+     },
+     {
+      "text": "2",
+      "optional": true,
+      "why": "a bare \"2\" appears in 106G.txt between the column headings and the first 2._ entry. Copied as official text; confirm against the PDF."
+     },
+     {
+      "text": "2.",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 1,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 1,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 2,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 2,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 3,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 3,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 4,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 4,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 5,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 5,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 6,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 6,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 7,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 7,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     },
+     {
+      "text": "2.",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "printed \"2.\" of the official \"2._\" label. Draw \"2.\" as its own word, then the entry number as a separate word in the blank (for example: 2. 6 for the 6th contract), then the party name on the Name underline. The entry number is the contract's position in g.contracts[] (1-based); it is not a separate answer key.",
+      "optional": true
+     },
+     {
+      "text": "Name",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Name underline. Its answer is the NEXT underline: Number Street from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "Number Street",
+      "row": 8,
+      "answer": {
+       "kind": "text",
+       "if_checked": "yes"
+      },
+      "why": "caption under the Number Street underline. Its answer is the NEXT underline: City, State, ZIP Code from the party's address.",
+      "optional": true
+     },
+     {
+      "text": "City State ZIP Code",
+      "row": 8,
+      "why": "caption under the last address underline; nothing is written below it.",
+      "optional": true
+     }
+    ]
+   }
+  }
+ ]
+}

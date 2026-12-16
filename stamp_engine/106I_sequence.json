@@ -1,0 +1,527 @@
+{
+ "form": "106I",
+ "source": "official_text/106I.txt (Official Form 106I, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106I",
+  "title": "Schedule I: Your Income",
+  "page_format": "page {n}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended / supplement boxes; neither is checked on an original chapter 7 filing"
+  },
+  "employment": {
+   "rule": "exactly_one",
+   "why": "line 1, Debtor 1 column"
+  },
+  "employment_d2": {
+   "rule": "any",
+   "why": "line 1, Debtor 2 column; blank when there is no Debtor 2 or non-filing spouse"
+  },
+  "line13": {
+   "rule": "exactly_one",
+   "why": "line 13"
+  }
+ },
+ "formulas": [
+  "4 = 2 + 3",
+  "6 = 5a + 5b + 5c + 5d + 5e + 5f + 5g + 5h",
+  "7 = 4 - 6",
+  "9 = 8a + 8b + 8c + 8d + 8e + 8f + 8g + 8h",
+  "10 = 7 + 9",
+  "12 = 10 + 11"
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is:"
+     },
+     {
+      "text": "An amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     },
+     {
+      "text": "A supplement showing postpetition chapter 13 income as of the following date:",
+      "option": {
+       "group": "caption",
+       "id": "supplement"
+      },
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106I"
+    },
+    {
+     "text": "Schedule I: Your Income"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together (Debtor 1 and Debtor 2), both are equally responsible for supplying correct information. If you are married and not filing jointly, and your spouse is living with you, include information about your spouse. If you are separated and your spouse is not filing with you, do not include information about your spouse. If more space is needed, attach a separate sheet to this form. On the top of any additional pages, write your name and case number (if known). Answer every question."
+    },
+    {
+     "text": "Part 1: Describe Employment"
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "columns": {
+    "left": [
+     {
+      "n": "1",
+      "text": "Fill in your employment information."
+     },
+     {
+      "text": "If you have more than one job, attach a separate page with information about additional employers.",
+      "parent": "1"
+     },
+     {
+      "text": "Include part-time, seasonal, or self-employed work.",
+      "parent": "1"
+     },
+     {
+      "text": "Occupation may include student or homemaker, if it applies.",
+      "parent": "1"
+     }
+    ],
+    "fields": [
+     {
+      "text": "Debtor 1"
+     },
+     {
+      "text": "Debtor 2 or non-filing spouse"
+     },
+     {
+      "text": "Employment status"
+     },
+     {
+      "text": "Employed",
+      "option": {
+       "group": "employment",
+       "id": "employed"
+      }
+     },
+     {
+      "text": "Employed",
+      "optional": true,
+      "option": {
+       "group": "employment_d2",
+       "id": "d2_employed"
+      },
+      "why": "Debtor 2 column"
+     },
+     {
+      "text": "Not employed",
+      "option": {
+       "group": "employment",
+       "id": "not_employed"
+      }
+     },
+     {
+      "text": "Not employed",
+      "optional": true,
+      "option": {
+       "group": "employment_d2",
+       "id": "d2_not_employed"
+      },
+      "why": "Debtor 2 column"
+     },
+     {
+      "text": "Occupation",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Employer’s name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "employed"
+      }
+     },
+     {
+      "text": "Employer’s address",
+      "answer": {
+       "kind": "text",
+       "if_checked": "employed"
+      }
+     },
+     {
+      "text": "Number Street",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "City State ZIP Code"
+     },
+     {
+      "text": "How long employed there?",
+      "answer": {
+       "kind": "text",
+       "if_checked": "employed"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: Give Details About Monthly Income"
+    },
+    {
+     "text": "Estimate monthly income as of the date you file this form. If you have nothing to report for any line, write $0 in the space. Include your non-filing spouse unless you are separated."
+    },
+    {
+     "text": "If you or your non-filing spouse have more than one employer, combine the information for all employers for that person on the lines below. If you need more space, attach a separate sheet to this form."
+    },
+    {
+     "text": "For Debtor 1"
+    },
+    {
+     "text": "For Debtor 2 or non-filing spouse"
+    },
+    {
+     "n": "2",
+     "text": "List monthly gross wages, salary, and commissions (before all payroll deductions). If not paid monthly, calculate what the monthly wage would be.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "3",
+     "text": "Estimate and list monthly overtime pay.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "4",
+     "text": "Calculate gross income. Add line 2 + line 3.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "For Debtor 1",
+     "optional": true,
+     "why": "repeated column heading at the top of a later page"
+    },
+    {
+     "text": "For Debtor 2 or non-filing spouse",
+     "optional": true,
+     "why": "repeated column heading at the top of a later page"
+    },
+    {
+     "text": "Copy line 4 here",
+     "optional": true,
+     "parent": "4",
+     "why": "only when a page break falls after line 4, as on the official form"
+    },
+    {
+     "n": "5",
+     "text": "List all payroll deductions:"
+    },
+    {
+     "n": "5a",
+     "text": "Tax, Medicare, and Social Security deductions",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5b",
+     "text": "Mandatory contributions for retirement plans",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5c",
+     "text": "Voluntary contributions for retirement plans",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5d",
+     "text": "Required repayments of retirement fund loans",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5e",
+     "text": "Insurance",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5f",
+     "text": "Domestic support obligations",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5g",
+     "text": "Union dues",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "5h",
+     "text": "Other deductions. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "6",
+     "text": "Add the payroll deductions. Add lines 5a + 5b + 5c + 5d + 5e +5f + 5g + 5h.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "7",
+     "text": "Calculate total monthly take-home pay. Subtract line 6 from line 4.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8",
+     "text": "List all other income regularly received:"
+    },
+    {
+     "n": "8a",
+     "text": "Net income from rental property and from operating a business, profession, or farm",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Attach a statement for each property and business showing gross receipts, ordinary and necessary business expenses, and the total monthly net income.",
+     "parent": "8a"
+    },
+    {
+     "n": "8b",
+     "text": "Interest and dividends",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8c",
+     "text": "Family support payments that you, a non-filing spouse, or a dependent regularly receive",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Include alimony, spousal support, child support, maintenance, divorce settlement, and property settlement.",
+     "parent": "8c"
+    },
+    {
+     "n": "8d",
+     "text": "Unemployment compensation",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8e",
+     "text": "Social Security",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8f",
+     "text": "Other government assistance that you regularly receive",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "text": "Include cash assistance and the value (if known) of any non-cash assistance that you receive, such as food stamps (benefits under the Supplemental Nutrition Assistance Program) or housing subsidies.",
+     "parent": "8f"
+    },
+    {
+     "text": "Specify:",
+     "parent": "8f"
+    },
+    {
+     "n": "8g",
+     "text": "Pension or retirement income",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "8h",
+     "text": "Other monthly income. Specify:",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "n": "9",
+     "text": "Add all other income. Add lines 8a + 8b + 8c + 8d + 8e + 8f +8g + 8h.",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "n": "10",
+     "text": "Calculate monthly income. Add line 7 + line 9.",
+     "value": "last",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Add the entries in line 10 for Debtor 1 and Debtor 2 or non-filing spouse.",
+     "parent": "10"
+    },
+    {
+     "n": "11",
+     "text": "State all other regular contributions to the expenses that you list in Schedule J.",
+     "answer": {
+      "kind": "money+text"
+     }
+    },
+    {
+     "text": "Include contributions from an unmarried partner, members of your household, your dependents, your roommates, and other friends or relatives.",
+     "parent": "11"
+    },
+    {
+     "text": "Do not include any amounts already included in lines 2-10 or amounts that are not available to pay expenses listed in Schedule J.",
+     "parent": "11"
+    },
+    {
+     "text": "Specify:",
+     "parent": "11"
+    },
+    {
+     "n": "12",
+     "text": "Add the amount in the last column of line 10 to the amount in line 11. The result is the combined monthly income.",
+     "value": "last",
+     "answer": {
+      "kind": "money"
+     }
+    },
+    {
+     "text": "Write that amount on the Summary of Your Assets and Liabilities and Certain Statistical Information, if it applies",
+     "parent": "12"
+    },
+    {
+     "text": "Combined monthly income",
+     "parent": "12"
+    },
+    {
+     "n": "13",
+     "text": "Do you expect an increase or decrease within the year after you file this form?"
+    },
+    {
+     "text": "No.",
+     "parent": "13",
+     "option": {
+      "group": "line13",
+      "id": "no"
+     }
+    },
+    {
+     "text": "Yes. Explain:",
+     "parent": "13",
+     "option": {
+      "group": "line13",
+      "id": "yes"
+     },
+     "answer": {
+      "kind": "text",
+      "if_checked": "yes"
+     }
+    }
+   ]
+  }
+ ]
+}

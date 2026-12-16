@@ -1,0 +1,1941 @@
+{
+ "form": "106D",
+ "source": "official_text/106D.txt (Official Form 106D, 12/15)",
+ "footer": {
+  "form_label": "Official Form 106D",
+  "title": "Schedule D: Creditors Who Have Claims Secured by Property",
+  "page_format": "page {n} of {total}",
+  "title_prefix": {
+   "page 1": "",
+   "Additional Page": "Additional Page of",
+   "Part 2 page": "Part 2 of"
+  },
+  "why": "the official footer title differs by page: page 1 has the bare title, the Additional Page reads 'Additional Page of Schedule D: ...', the Part 2 page reads 'Part 2 of Schedule D: ...'. The test accepts words between the form label and the title, so draw the prefix on those pages."
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1; exactly one of No or Yes. If No, nothing else on the form is filled in"
+  },
+  "p1r1_owes": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: Who owes the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r1_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: community-debt box; checked only if it applies"
+  },
+  "p1r1_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r1_lien": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.1: nature of lien; check all that apply. The test cannot require 'at least one', so the draw function must refuse a claim with no lien box checked"
+  },
+  "p1r2_owes": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: Who owes the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r2_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: community-debt box; checked only if it applies"
+  },
+  "p1r2_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r2_lien": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Part 1, claim 2.2: nature of lien; check all that apply. The test cannot require 'at least one', so the draw function must refuse a claim with no lien box checked"
+  },
+  "p1r3_owes": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.3: Who owes the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r3_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.3: community-debt box; checked only if it applies"
+  },
+  "p1r3_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.3: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r3_lien": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.3: nature of lien; check all that apply. The test cannot require 'at least one', so the draw function must refuse a claim with no lien box checked"
+  },
+  "p1r4_owes": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.4: Who owes the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r4_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.4: community-debt box; checked only if it applies"
+  },
+  "p1r4_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.4: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r4_lien": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.4: nature of lien; check all that apply. The test cannot require 'at least one', so the draw function must refuse a claim with no lien box checked"
+  },
+  "p1r5_owes": {
+   "rule": "exactly_one",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.5: Who owes the debt? Check one. Answered only when line 1 is Yes"
+  },
+  "p1r5_community": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.5: community-debt box; checked only if it applies"
+  },
+  "p1r5_status": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.5: contingent / unliquidated / disputed; check all that apply, none is allowed"
+  },
+  "p1r5_lien": {
+   "rule": "any",
+   "if_checked": "l1_yes",
+   "why": "Additional Page, claim 2.5: nature of lien; check all that apply. The test cannot require 'at least one', so the draw function must refuse a claim with no lien box checked"
+  }
+ },
+ "formulas": [],
+ "computed": [
+  {
+   "target": "Column C of each claim",
+   "rule": "Column A minus Column B when A is larger; blank when B is equal or larger",
+   "source": "not stated on the face of the form (the heading says only 'Unsecured portion / If any'); it is the rule in the README and the official instructions",
+   "checked_by_test": false
+  },
+  {
+   "target": "p1_total_a",
+   "rule": "sum of Column A for the entries drawn on page 1",
+   "source": "official text, page 1",
+   "checked_by_test": false
+  },
+  {
+   "target": "ap_total_a",
+   "rule": "sum of Column A for the entries drawn on the Additional Page",
+   "source": "official text, Additional Page",
+   "checked_by_test": false
+  },
+  {
+   "target": "all_pages_total_a",
+   "rule": "p1_total_a + ap_total_a (plus any further Additional Page totals)",
+   "source": "official text, Additional Page",
+   "checked_by_test": false
+  },
+  {
+   "why": "'formulas' is empty on purpose. The test evaluates formulas only over numbered lines, one value per line; Schedule D's amounts are unnumbered and repeat per claim, so none of these can be written as a formula the test would run. A formula string naming these ids would be skipped without a failure. The draw function must compute and enforce all four."
+  }
+ ],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)"
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      }
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 106D"
+    },
+    {
+     "text": "Schedule D: Creditors Who Have Claims Secured by Property"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. If more space is needed, copy the Additional Page, fill it out, number the entries, and attach it to this form. On the top of any additional pages, write your name and case number (if known)."
+    }
+   ]
+  },
+  {
+   "name": "line1",
+   "items": [
+    {
+     "n": "1",
+     "text": "Do any creditors have claims secured by your property?"
+    },
+    {
+     "text": "No. Check this box and submit this form to the court with your other schedules. You have nothing else to report on this form.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_no"
+     }
+    },
+    {
+     "text": "Yes. Fill in all of the information below.",
+     "parent": "1",
+     "option": {
+      "group": "line1",
+      "id": "l1_yes"
+     }
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: List All Secured Claims"
+    }
+   ]
+  },
+  {
+   "name": "line2_claims",
+   "repeat": {
+    "unit": "secured_claim",
+    "row_key": "row",
+    "emit": "one entry per secured claim, in alphabetical order by creditor name; entry 2.1 is always drawn because the official page prints it; do not draw entry 2.2 unless there is a second claim",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-owes box",
+     "date debt was incurred",
+     "description of the property",
+     "at least one nature-of-lien box (write-in when Other is checked)",
+     "Column A amount",
+     "Column B value"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's three amounts on its 'Describe the property that secures the claim:' row, each starting at or right of its column heading's left edge. Column C is left blank when the claim is fully secured.",
+    "rows_shown": 2,
+    "overflow": "additional_page_claims"
+   },
+   "why": "line 2 and the repeating secured-claim entries. Official page 1 shows exactly 2 entries, 2.1 and 2.2. Entry 2.1's official text is required on every filing; its answers and checkbox rules apply only when line 1 is Yes (if_checked l1_yes), so a No filing shows 2.1 blank and anything written there fails. Entry 2.2 is drawn only for a second claim. A 3rd claim and later go to the Additional Page. The 'creditor' column is listed first because the line 2 label must be matched before the column headings that share its rows.",
+   "columns": {
+    "creditor": [
+     {
+      "n": "2",
+      "text": "List all secured claims. If a creditor has more than one secured claim, list the creditor separately for each claim. If more than one creditor has a particular claim, list the other creditors in Part 2. As much as possible, list the claims in alphabetical order according to the creditor’s name."
+     },
+     {
+      "text": "2.1",
+      "id": "p1r1_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 2.1 and above the caption \"Creditor’s Name\" (the official caption sits under its line).",
+      "row": 1
+     },
+     {
+      "text": "Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 1
+     },
+     {
+      "text": "Number",
+      "row": 1
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 1
+     },
+     {
+      "text": "City",
+      "row": 1
+     },
+     {
+      "text": "State",
+      "row": 1
+     },
+     {
+      "text": "ZIP Code",
+      "row": 1
+     },
+     {
+      "text": "Who owes the debt? Check one.",
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r1_owes",
+       "id": "p1r1_d1"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r1_owes",
+       "id": "p1r1_d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r1_owes",
+       "id": "p1r1_d1d2"
+      },
+      "row": 1
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r1_owes",
+       "id": "p1r1_another"
+      },
+      "row": 1
+     },
+     {
+      "text": "Check if this claim relates to a community debt",
+      "option": {
+       "group": "p1r1_community",
+       "id": "p1r1_community"
+      },
+      "row": 1
+     },
+     {
+      "text": "Date debt was incurred",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 1
+     },
+     {
+      "text": "2.2",
+      "id": "p1r2_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. Its answer is the creditor's name, written on the line beside 2.2 and above the caption \"Creditor’s Name\" (the official caption sits under its line).",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Who owes the debt? Check one.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r2_owes",
+       "id": "p1r2_d1"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r2_owes",
+       "id": "p1r2_d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r2_owes",
+       "id": "p1r2_d1d2"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r2_owes",
+       "id": "p1r2_another"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim relates to a community debt",
+      "option": {
+       "group": "p1r2_community",
+       "id": "p1r2_community"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Date debt was incurred",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 2,
+      "optional": true
+     }
+    ],
+    "property": [
+     {
+      "text": "Describe the property that secures the claim:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "the description is written in the box under this label. The three dollar amounts on this row belong to Columns A, B and C, not to this item.",
+      "row": 1
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 1
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_contingent"
+      },
+      "row": 1
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_unliquidated"
+      },
+      "row": 1
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r1_status",
+       "id": "p1r1_disputed"
+      },
+      "row": 1
+     },
+     {
+      "text": "Nature of lien. Check all that apply.",
+      "row": 1
+     },
+     {
+      "text": "An agreement you made (such as mortgage or secured car loan)",
+      "option": {
+       "group": "p1r1_lien",
+       "id": "p1r1_agreement"
+      },
+      "row": 1
+     },
+     {
+      "text": "Statutory lien (such as tax lien, mechanic’s lien)",
+      "option": {
+       "group": "p1r1_lien",
+       "id": "p1r1_statutory"
+      },
+      "row": 1
+     },
+     {
+      "text": "Judgment lien from a lawsuit",
+      "option": {
+       "group": "p1r1_lien",
+       "id": "p1r1_judgment"
+      },
+      "row": 1
+     },
+     {
+      "text": "Other (including a right to offset)",
+      "option": {
+       "group": "p1r1_lien",
+       "id": "p1r1_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r1_other"
+      },
+      "row": 1
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every secured claim has an account number (a judgment lien, for example). Digits only; never a full account number.",
+      "row": 1
+     },
+     {
+      "text": "Describe the property that secures the claim:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "the description is written in the box under this label. The three dollar amounts on this row belong to Columns A, B and C, not to this item.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_contingent"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_unliquidated"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r2_status",
+       "id": "p1r2_disputed"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Nature of lien. Check all that apply.",
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "An agreement you made (such as mortgage or secured car loan)",
+      "option": {
+       "group": "p1r2_lien",
+       "id": "p1r2_agreement"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Statutory lien (such as tax lien, mechanic’s lien)",
+      "option": {
+       "group": "p1r2_lien",
+       "id": "p1r2_statutory"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Judgment lien from a lawsuit",
+      "option": {
+       "group": "p1r2_lien",
+       "id": "p1r2_judgment"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Other (including a right to offset)",
+      "option": {
+       "group": "p1r2_lien",
+       "id": "p1r2_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r2_other"
+      },
+      "row": 2,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every secured claim has an account number (a judgment lien, for example). Digits only; never a full account number.",
+      "row": 2,
+      "optional": true
+     }
+    ],
+    "col_a": [
+     {
+      "text": "Column A"
+     },
+     {
+      "text": "Amount of claim",
+      "id": "p1_col_a",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1: one dollar amount per drawn claim, on the claim's 'Describe the property' row, each a single token such as $8,450.00. Full claim, with the collateral value NOT deducted. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it."
+     },
+     {
+      "text": "Do not deduct the value of collateral.",
+      "parent": "p1_col_a"
+     }
+    ],
+    "col_b": [
+     {
+      "text": "Column B"
+     },
+     {
+      "text": "Value of collateral that supports this claim",
+      "id": "p1_col_b",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1: one dollar amount per drawn claim, on the same row as its Column A amount. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it."
+     }
+    ],
+    "col_c": [
+     {
+      "text": "Column C"
+     },
+     {
+      "text": "Unsecured portion",
+      "id": "p1_col_c",
+      "answer": {
+       "kind": "money_optional",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, page 1: optional because the form says 'If any'. See top-level 'computed' for the A minus B rule."
+     },
+     {
+      "text": "If any",
+      "parent": "p1_col_c"
+     }
+    ]
+   }
+  },
+  {
+   "name": "page1_total",
+   "items": [
+    {
+     "text": "Add the dollar value of your entries in Column A on this page. Write that number here:",
+     "id": "p1_total_a",
+     "answer": {
+      "kind": "money",
+      "if_checked": "l1_yes"
+     },
+     "why": "computed: sum of the Column A amounts drawn on page 1 (2.1 plus 2.2 if present). Left blank when line 1 is No."
+    }
+   ]
+  },
+  {
+   "name": "additional_page_claims",
+   "repeat": {
+    "unit": "secured_claim",
+    "row_key": "row",
+    "emit": "one entry per secured claim beyond the second, continuing the alphabetical order; do not draw an entry that has no claim",
+    "row_requires": [
+     "entry number",
+     "creditor name",
+     "number and street",
+     "city, state, ZIP code",
+     "exactly one who-owes box",
+     "date debt was incurred",
+     "description of the property",
+     "at least one nature-of-lien box (write-in when Other is checked)",
+     "Column A amount",
+     "Column B value"
+    ],
+    "caption_rule": "On the official form each address caption sits UNDER its blank line. The test credits a written word to the nearest official text above it in the same column, so the answers are hung one step up: the entry number owns the creditor name, 'Creditor’s Name' owns the street line, 'Street' owns the city/state/ZIP lines. Draw them in that order and the test checks all three separately.",
+    "amount_rule": "Draw each claim's three amounts on its 'Describe the property that secures the claim:' row, each starting at or right of its column heading's left edge. Column C is left blank when the claim is fully secured.",
+    "rows_shown": 3,
+    "overflow": "another copy of the Additional Page"
+   },
+   "why": "continuation of the line 2 entries; every item is optional because the page exists only when a 3rd secured claim exists. The official Additional Page shows exactly 3 entries, so this file covers 2 + 3 = 5 secured claims. A 6th claim needs a further copy (entries 2.6, 2.7, 2.8); this file does not list a second copy, so the test as written cannot check one. Heading: the official page shows 'Part 1:' in the part box with 'Additional Page' beside it; listed as one item, as Schedule C's 'Part 2: Additional Page' was. Row keys 3-5 match the entry numbers 2.3-2.5.",
+   "columns": {
+    "creditor": [
+     {
+      "text": "Part 1: Additional Page",
+      "optional": true,
+      "why": "first text on the page after the continuation header; the official form breaks after the page 1 total (page 1 of __)."
+     },
+     {
+      "text": "After listing any entries on this page, number them beginning with 2.3, followed by 2.4, and so forth.",
+      "optional": true
+     },
+     {
+      "text": "2.3",
+      "id": "p1r3_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Additional Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.3. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Creditor’s Name\".",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Who owes the debt? Check one.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r3_owes",
+       "id": "p1r3_d1"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r3_owes",
+       "id": "p1r3_d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r3_owes",
+       "id": "p1r3_d1d2"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r3_owes",
+       "id": "p1r3_another"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim relates to a community debt",
+      "option": {
+       "group": "p1r3_community",
+       "id": "p1r3_community"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Date debt was incurred",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "2.4",
+      "id": "p1r4_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Additional Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.4. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Creditor’s Name\".",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Who owes the debt? Check one.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r4_owes",
+       "id": "p1r4_d1"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r4_owes",
+       "id": "p1r4_d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r4_owes",
+       "id": "p1r4_d1d2"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r4_owes",
+       "id": "p1r4_another"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim relates to a community debt",
+      "option": {
+       "group": "p1r4_community",
+       "id": "p1r4_community"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Date debt was incurred",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "2.5",
+      "id": "p1r5_num",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "entry number. NOT printed on the official Additional Page: the page tells the filer to number the entries beginning with 2.3, so on the first copy this entry is always 2.5. Listed as fixed text so the test can anchor the entry and check its numbering. Its answer is the creditor's name, written on the line beside it and above the caption \"Creditor’s Name\".",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Creditor’s Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the name line. Its answer is the number and street, written on the next line down (above the caption \"Number Street\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "caption under the street line. Its answer is the city, state and ZIP code, written on the one or two lines below (above the caption \"City State ZIP Code\").",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "City",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "State",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Who owes the debt? Check one.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 only",
+      "option": {
+       "group": "p1r5_owes",
+       "id": "p1r5_d1"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 2 only",
+      "option": {
+       "group": "p1r5_owes",
+       "id": "p1r5_d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Debtor 1 and Debtor 2 only",
+      "option": {
+       "group": "p1r5_owes",
+       "id": "p1r5_d1d2"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "At least one of the debtors and another",
+      "option": {
+       "group": "p1r5_owes",
+       "id": "p1r5_another"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Check if this claim relates to a community debt",
+      "option": {
+       "group": "p1r5_community",
+       "id": "p1r5_community"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Date debt was incurred",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "row": 5,
+      "optional": true
+     }
+    ],
+    "property": [
+     {
+      "text": "Describe the property that secures the claim:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "the description is written in the box under this label. The three dollar amounts on this row belong to Columns A, B and C, not to this item.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_contingent"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_unliquidated"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r3_status",
+       "id": "p1r3_disputed"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Nature of lien. Check all that apply.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "An agreement you made (such as mortgage or secured car loan)",
+      "option": {
+       "group": "p1r3_lien",
+       "id": "p1r3_agreement"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Statutory lien (such as tax lien, mechanic’s lien)",
+      "option": {
+       "group": "p1r3_lien",
+       "id": "p1r3_statutory"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Judgment lien from a lawsuit",
+      "option": {
+       "group": "p1r3_lien",
+       "id": "p1r3_judgment"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Other (including a right to offset)",
+      "option": {
+       "group": "p1r3_lien",
+       "id": "p1r3_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r3_other"
+      },
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every secured claim has an account number (a judgment lien, for example). Digits only; never a full account number.",
+      "row": 3,
+      "optional": true
+     },
+     {
+      "text": "Describe the property that secures the claim:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "the description is written in the box under this label. The three dollar amounts on this row belong to Columns A, B and C, not to this item.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_contingent"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_unliquidated"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r4_status",
+       "id": "p1r4_disputed"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Nature of lien. Check all that apply.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "An agreement you made (such as mortgage or secured car loan)",
+      "option": {
+       "group": "p1r4_lien",
+       "id": "p1r4_agreement"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Statutory lien (such as tax lien, mechanic’s lien)",
+      "option": {
+       "group": "p1r4_lien",
+       "id": "p1r4_statutory"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Judgment lien from a lawsuit",
+      "option": {
+       "group": "p1r4_lien",
+       "id": "p1r4_judgment"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Other (including a right to offset)",
+      "option": {
+       "group": "p1r4_lien",
+       "id": "p1r4_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r4_other"
+      },
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every secured claim has an account number (a judgment lien, for example). Digits only; never a full account number.",
+      "row": 4,
+      "optional": true
+     },
+     {
+      "text": "Describe the property that secures the claim:",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "why": "the description is written in the box under this label. The three dollar amounts on this row belong to Columns A, B and C, not to this item.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "As of the date you file, the claim is: Check all that apply.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Contingent",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_contingent"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Unliquidated",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_unliquidated"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Disputed",
+      "option": {
+       "group": "p1r5_status",
+       "id": "p1r5_disputed"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Nature of lien. Check all that apply.",
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "An agreement you made (such as mortgage or secured car loan)",
+      "option": {
+       "group": "p1r5_lien",
+       "id": "p1r5_agreement"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Statutory lien (such as tax lien, mechanic’s lien)",
+      "option": {
+       "group": "p1r5_lien",
+       "id": "p1r5_statutory"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Judgment lien from a lawsuit",
+      "option": {
+       "group": "p1r5_lien",
+       "id": "p1r5_judgment"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Other (including a right to offset)",
+      "option": {
+       "group": "p1r5_lien",
+       "id": "p1r5_other"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1r5_other"
+      },
+      "row": 5,
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "may be blank: not every secured claim has an account number (a judgment lien, for example). Digits only; never a full account number.",
+      "row": 5,
+      "optional": true
+     }
+    ],
+    "col_a": [
+     {
+      "text": "Column A",
+      "optional": true
+     },
+     {
+      "text": "Amount of claim",
+      "id": "ap_col_a",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, Additional Page: one dollar amount per drawn claim, on the claim's 'Describe the property' row, each a single token such as $8,450.00. Full claim, with the collateral value NOT deducted. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it.",
+      "optional": true
+     },
+     {
+      "text": "Do not deduct the value of collateral.",
+      "parent": "ap_col_a",
+      "optional": true
+     }
+    ],
+    "col_b": [
+     {
+      "text": "Column B",
+      "optional": true
+     },
+     {
+      "text": "Value of collateral that supports this claim",
+      "id": "ap_col_b",
+      "answer": {
+       "kind": "money",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, Additional Page: one dollar amount per drawn claim, on the same row as its Column A amount. The entries carry no official text in this column, so the test can only confirm that at least one amount is present; the draw function must refuse a claim that lacks it.",
+      "optional": true
+     }
+    ],
+    "col_c": [
+     {
+      "text": "Column C",
+      "optional": true
+     },
+     {
+      "text": "Unsecured portion",
+      "id": "ap_col_c",
+      "answer": {
+       "kind": "money_optional",
+       "if_checked": "l1_yes"
+      },
+      "why": "column answer, Additional Page: optional because the form says 'If any'. See top-level 'computed' for the A minus B rule.",
+      "optional": true
+     },
+     {
+      "text": "If any",
+      "parent": "ap_col_c",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "additional_page_totals",
+   "items": [
+    {
+     "text": "Add the dollar value of your entries in Column A on this page. Write that number here:",
+     "id": "ap_total_a",
+     "optional": true,
+     "answer": {
+      "kind": "money",
+      "if_checked": "l1_yes"
+     },
+     "why": "computed: sum of the Column A amounts drawn on this Additional Page."
+    },
+    {
+     "text": "If this is the last page of your form, add the dollar value totals from all pages. Write that number here:",
+     "id": "all_pages_total_a",
+     "optional": true,
+     "answer": {
+      "kind": "money",
+      "if_checked": "l1_yes"
+     },
+     "why": "computed: page 1 total plus every Additional Page total. This file models one Additional Page, which is therefore the last page of the claim list, so the amount is required whenever the page is drawn. With no Additional Page the form has no grand-total line; the page 1 total stands alone. This is the Schedule D figure that Form 106Sum line 2a asks for."
+    }
+   ]
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: List Others to Be Notified for a Debt That You Already Listed",
+     "optional": true,
+     "why": "first text on its page after the continuation header. The form says not to fill out or submit this page when there is nobody else to notify, so the whole of Part 2 is optional."
+    },
+    {
+     "text": "Use this page only if you have others to be notified about your bankruptcy for a debt that you already listed in Part 1. For example, if a collection agency is trying to collect from you for a debt you owe to someone else, list the creditor in Part 1, and then list the collection agency here. Similarly, if you have more than one creditor for any of the debts that you listed in Part 1, list the additional creditors here. If you do not have additional persons to be notified for any debts in Part 1, do not fill out or submit this page.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "name": "part2_entry1",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 1,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 1 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e1_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_entry2",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 2,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 2 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e2_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_entry3",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 3,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 3 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e3_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_entry4",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 4,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 4 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e4_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_entry5",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 5,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 5 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e5_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2_entry6",
+   "repeat": {
+    "unit": "notice_party",
+    "entry": 6,
+    "rows_shown": 6,
+    "emit": "one block per additional person to notify, in order; do not draw a block that has no person",
+    "row_requires": [
+     "Part 1 line number (2.1, 2.2, ...)",
+     "name",
+     "number and street",
+     "city, state, ZIP code"
+    ],
+    "overflow": "another copy of the Part 2 page"
+   },
+   "why": "fixed block 6 of the 6 the official Part 2 page shows; optional. One block per entry so that words written in it are credited to this entry only. Draw the 'On which line' row first, the name line below it. The name line has no official text above it in its own column, so the test credits the name to this block's 'On which line' item (one check covers both the line number and the name). 'Name' then owns the street line and 'Street' owns the city/state/ZIP lines, as in Part 1.",
+   "columns": {
+    "reference": [
+     {
+      "text": "On which line in Part 1 did you enter the creditor?",
+      "id": "p2e6_line",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Last 4 digits of account number",
+      "answer": {
+       "kind": "free"
+      },
+      "optional": true
+     }
+    ],
+    "creditor": [
+     {
+      "text": "Name",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "Number",
+      "optional": true
+     },
+     {
+      "text": "Street",
+      "answer": {
+       "kind": "text",
+       "if_checked": "l1_yes"
+      },
+      "optional": true
+     },
+     {
+      "text": "City",
+      "optional": true
+     },
+     {
+      "text": "State",
+      "optional": true
+     },
+     {
+      "text": "ZIP Code",
+      "optional": true
+     }
+    ]
+   }
+  }
+ ]
+}

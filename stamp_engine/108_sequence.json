@@ -1,0 +1,589 @@
+{
+ "form": "108",
+ "source": "official_text/108.txt (Official Form 108, 12/15)",
+ "footer": {
+  "form_label": "Official Form 108",
+  "title": "Statement of Intention for Individuals Filing Under Chapter 7",
+  "page_format": "page {n}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box (meta.amended_filing); not checked on an original chapter 7 filing"
+  },
+  "p1_e1_intent": {
+   "rule": "any",
+   "why": "Part 1 entry 1 intention: surrender / redeem / reaffirm / explain (d.claims[0].intention). Exactly one when the entry is drawn; none when it is not. The rule is \"any\" because the test cannot see d.answer (no checkbox on the form) and has no trigger for \"entry drawn\". The draw function enforces exactly one by refusing (see refusal cases)."
+  },
+  "p1_e1_exempt": {
+   "rule": "any",
+   "why": "Part 1 entry 1 exempt on Schedule C: No / Yes (d.claims[0].exempt). Exactly one when the entry is drawn; none when it is not. Same reason for \"any\" as the intention group; the draw function enforces it."
+  },
+  "p1_e2_intent": {
+   "rule": "any",
+   "why": "Part 1 entry 2 intention: surrender / redeem / reaffirm / explain (d.claims[1].intention). Exactly one when the entry is drawn; none when it is not. The rule is \"any\" because the test cannot see d.answer (no checkbox on the form) and has no trigger for \"entry drawn\". The draw function enforces exactly one by refusing (see refusal cases)."
+  },
+  "p1_e2_exempt": {
+   "rule": "any",
+   "why": "Part 1 entry 2 exempt on Schedule C: No / Yes (d.claims[1].exempt). Exactly one when the entry is drawn; none when it is not. Same reason for \"any\" as the intention group; the draw function enforces it."
+  },
+  "p1_e3_intent": {
+   "rule": "any",
+   "why": "Part 1 entry 3 intention: surrender / redeem / reaffirm / explain (d.claims[2].intention). Exactly one when the entry is drawn; none when it is not. The rule is \"any\" because the test cannot see d.answer (no checkbox on the form) and has no trigger for \"entry drawn\". The draw function enforces exactly one by refusing (see refusal cases)."
+  },
+  "p1_e3_exempt": {
+   "rule": "any",
+   "why": "Part 1 entry 3 exempt on Schedule C: No / Yes (d.claims[2].exempt). Exactly one when the entry is drawn; none when it is not. Same reason for \"any\" as the intention group; the draw function enforces it."
+  },
+  "p2_e1_assume": {
+   "rule": "any",
+   "why": "Part 2 entry 1 will the lease be assumed: No / Yes (g.contracts[0].assume_lease). Exactly one when the entry is drawn; none when it is not. The test cannot see g.answer, so the rule is \"any\"; the draw function enforces it."
+  },
+  "p2_e2_assume": {
+   "rule": "any",
+   "why": "Part 2 entry 2 will the lease be assumed: No / Yes (g.contracts[1].assume_lease). Exactly one when the entry is drawn; none when it is not. The test cannot see g.answer, so the rule is \"any\"; the draw function enforces it."
+  }
+ },
+ "formulas": [],
+ "blocks": [
+  {
+   "name": "caption",
+   "columns": {
+    "left": [
+     {
+      "text": "Fill in this information to identify your case:"
+     },
+     {
+      "text": "Debtor 1",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "caption pattern from 106H; copied as written in 108.txt."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "Debtor 2",
+      "answer": {
+       "kind": "free"
+      }
+     },
+     {
+      "text": "(Spouse, if filing)",
+      "why": "copied as written in 108.txt (comma, lower-case if), same as 106H."
+     },
+     {
+      "text": "First Name"
+     },
+     {
+      "text": "Middle Name"
+     },
+     {
+      "text": "Last Name"
+     },
+     {
+      "text": "United States Bankruptcy Court for the:",
+      "answer": {
+       "kind": "text"
+      },
+      "why": "closed decision: caption matches the 106H pattern. The district is the answer drawn after the colon. The scattered \"District of\" fragments in 108.txt are fill-in furniture from the PDF field layout, not separate official labels."
+     },
+     {
+      "text": "Case number",
+      "answer": {
+       "kind": "free"
+      },
+      "why": "meta.case_number; blank if unknown"
+     },
+     {
+      "text": "(If known)"
+     }
+    ],
+    "right": [
+     {
+      "text": "Check if this is an amended filing",
+      "option": {
+       "group": "caption",
+       "id": "amended"
+      },
+      "why": "meta.amended_filing"
+     }
+    ]
+   }
+  },
+  {
+   "name": "title",
+   "items": [
+    {
+     "text": "Official Form 108"
+    },
+    {
+     "text": "Statement of Intention for Individuals Filing Under Chapter 7"
+    },
+    {
+     "text": "12/15"
+    },
+    {
+     "text": "If you are an individual filing under chapter 7, you must fill out this form if:"
+    },
+    {
+     "text": "creditors have claims secured by your property, or",
+     "why": "first bullet. 108.txt shows the bullet as an unprintable symbol-font glyph. Draw the bullet as a small graphic dot, not as a text character, so no extra word appears. Do not substitute a hyphen."
+    },
+    {
+     "text": "you have leased personal property and the lease has not expired.",
+     "why": "second bullet; same rule as the first."
+    },
+    {
+     "text": "You must file this form with the court within 30 days after you file your bankruptcy petition or by the date set for the meeting of creditors, whichever is earlier, unless the court extends the time for cause. You must also send copies to the creditors and lessors you list on the form."
+    },
+    {
+     "text": "If two married people are filing together in a joint case, both are equally responsible for supplying correct information."
+    },
+    {
+     "text": "Both debtors must sign and date the form."
+    },
+    {
+     "text": "Be as complete and accurate as possible. If more space is needed, attach a separate sheet to this form. On the top of any additional pages, write your name and case number (if known)."
+    }
+   ]
+  },
+  {
+   "name": "part1",
+   "items": [
+    {
+     "text": "Part 1: List Your Creditors Who Have Secured Claims",
+     "why": "part label and title drawn on one row, left to right."
+    },
+    {
+     "n": "1",
+     "text": "For any creditors that you listed in Part 1 of Schedule D: Creditors Who Have Claims Secured by Property (Official Form 106D), fill in the information below.",
+     "why": "line 1 has no checkbox on the official form. d.answer (no / yes) is a control key only: it decides whether the Part 1 entry frames are filled. It is never drawn."
+    },
+    {
+     "text": "Identify the creditor and the property that is collateral",
+     "why": "column heading, left column. Kept in this block so the entry block starts with its own first caption, same lesson as 106G/106H."
+    },
+    {
+     "text": "What do you intend to do with the property that secures a debt?",
+     "why": "column heading, middle column; same row as the left heading, to the right."
+    },
+    {
+     "text": "Did you claim the property as exempt on Schedule C?",
+     "why": "column heading, right column; same row, to the right."
+    }
+   ]
+  },
+  {
+   "name": "part1_entries",
+   "repeat": {
+    "unit": "secured_claim_entry",
+    "row_key": "row",
+    "source": "d.claims[]",
+    "emit": "the page always shows the 3 printed entry frames (closed decision). Fill one per claim, in list order, only when d.answer is yes. Leave unused frames blank. Never draw a partial entry.",
+    "row_requires": [
+     "party_id (creditor name)",
+     "intention (exactly one of surrender / redeem / reaffirm / explain)",
+     "intention_explain (only when intention is explain)",
+     "exempt (exactly one of no / yes)"
+    ],
+    "rows_shown": 3,
+    "overflow": "attached separate sheet, per the official instruction \"If more space is needed, attach a separate sheet to this form.\" Its layout is not defined in this file (closed decision: do not invent a second page layout)."
+   },
+   "why": "Part 1 entry frames. The official text shows 4 frames; the closed decision is 3. Three columns per frame: creditor and property, intention, exempt on Schedule C.",
+   "columns": {
+    "col1": [
+     {
+      "text": "Creditor’s name:",
+      "row": 1,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "d.claims[0].party_id -> name, drawn after the colon. \"free\" because the test cannot see d.answer (it has no checkbox) and a yes answer may have fewer than 3 claims. The draw function fills this frame only when d.answer is yes and claim 1 exists, and refuses a drawn frame with no party_id."
+     },
+     {
+      "text": "Description of property securing debt:",
+      "row": 1,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "OPEN GAP: the README key list has no key for the collateral description on d.claims[]. No key is invented here. Until a key is added by the human, the draw function writes nothing on this line. See note."
+     },
+     {
+      "text": "Creditor’s name:",
+      "row": 2,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "d.claims[1].party_id -> name, drawn after the colon. \"free\" because the test cannot see d.answer (it has no checkbox) and a yes answer may have fewer than 3 claims. The draw function fills this frame only when d.answer is yes and claim 2 exists, and refuses a drawn frame with no party_id."
+     },
+     {
+      "text": "Description of property securing debt:",
+      "row": 2,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "OPEN GAP: the README key list has no key for the collateral description on d.claims[]. No key is invented here. Until a key is added by the human, the draw function writes nothing on this line. See note."
+     },
+     {
+      "text": "Creditor’s name:",
+      "row": 3,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "d.claims[2].party_id -> name, drawn after the colon. \"free\" because the test cannot see d.answer (it has no checkbox) and a yes answer may have fewer than 3 claims. The draw function fills this frame only when d.answer is yes and claim 3 exists, and refuses a drawn frame with no party_id."
+     },
+     {
+      "text": "Description of property securing debt:",
+      "row": 3,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "OPEN GAP: the README key list has no key for the collateral description on d.claims[]. No key is invented here. Until a key is added by the human, the draw function writes nothing on this line. See note."
+     }
+    ],
+    "col2": [
+     {
+      "text": "Surrender the property.",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_intent",
+       "id": "p1_e1_surrender"
+      },
+      "why": "d.claims[0].intention = surrender"
+     },
+     {
+      "text": "Retain the property and redeem it.",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_intent",
+       "id": "p1_e1_redeem"
+      },
+      "why": "d.claims[0].intention = redeem"
+     },
+     {
+      "text": "Retain the property and enter into a Reaffirmation Agreement.",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_intent",
+       "id": "p1_e1_reaffirm"
+      },
+      "why": "d.claims[0].intention = reaffirm. Wraps to a second row as on the official form."
+     },
+     {
+      "text": "Retain the property and [explain]:",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_intent",
+       "id": "p1_e1_explain"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1_e1_explain"
+      },
+      "why": "d.claims[0].intention = explain. Its answer is d.claims[0].intention_explain, drawn after the colon and on the underline below. When explain is not checked, nothing may be written there."
+     },
+     {
+      "text": "Surrender the property.",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_intent",
+       "id": "p1_e2_surrender"
+      },
+      "why": "d.claims[1].intention = surrender"
+     },
+     {
+      "text": "Retain the property and redeem it.",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_intent",
+       "id": "p1_e2_redeem"
+      },
+      "why": "d.claims[1].intention = redeem"
+     },
+     {
+      "text": "Retain the property and enter into a Reaffirmation Agreement.",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_intent",
+       "id": "p1_e2_reaffirm"
+      },
+      "why": "d.claims[1].intention = reaffirm. Wraps to a second row as on the official form."
+     },
+     {
+      "text": "Retain the property and [explain]:",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_intent",
+       "id": "p1_e2_explain"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1_e2_explain"
+      },
+      "why": "d.claims[1].intention = explain. Its answer is d.claims[1].intention_explain, drawn after the colon and on the underline below. When explain is not checked, nothing may be written there."
+     },
+     {
+      "text": "Surrender the property.",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_intent",
+       "id": "p1_e3_surrender"
+      },
+      "why": "d.claims[2].intention = surrender"
+     },
+     {
+      "text": "Retain the property and redeem it.",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_intent",
+       "id": "p1_e3_redeem"
+      },
+      "why": "d.claims[2].intention = redeem"
+     },
+     {
+      "text": "Retain the property and enter into a Reaffirmation Agreement.",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_intent",
+       "id": "p1_e3_reaffirm"
+      },
+      "why": "d.claims[2].intention = reaffirm. Wraps to a second row as on the official form."
+     },
+     {
+      "text": "Retain the property and [explain]:",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_intent",
+       "id": "p1_e3_explain"
+      },
+      "answer": {
+       "kind": "text",
+       "if_checked": "p1_e3_explain"
+      },
+      "why": "d.claims[2].intention = explain. Its answer is d.claims[2].intention_explain, drawn after the colon and on the underline below. When explain is not checked, nothing may be written there."
+     }
+    ],
+    "col3": [
+     {
+      "text": "No",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_exempt",
+       "id": "p1_e1_exempt_no"
+      },
+      "why": "d.claims[0].exempt = no"
+     },
+     {
+      "text": "Yes",
+      "row": 1,
+      "option": {
+       "group": "p1_e1_exempt",
+       "id": "p1_e1_exempt_yes"
+      },
+      "why": "d.claims[0].exempt = yes"
+     },
+     {
+      "text": "No",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_exempt",
+       "id": "p1_e2_exempt_no"
+      },
+      "why": "d.claims[1].exempt = no"
+     },
+     {
+      "text": "Yes",
+      "row": 2,
+      "option": {
+       "group": "p1_e2_exempt",
+       "id": "p1_e2_exempt_yes"
+      },
+      "why": "d.claims[1].exempt = yes"
+     },
+     {
+      "text": "No",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_exempt",
+       "id": "p1_e3_exempt_no"
+      },
+      "why": "d.claims[2].exempt = no"
+     },
+     {
+      "text": "Yes",
+      "row": 3,
+      "option": {
+       "group": "p1_e3_exempt",
+       "id": "p1_e3_exempt_yes"
+      },
+      "why": "d.claims[2].exempt = yes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "part2",
+   "items": [
+    {
+     "text": "Part 2: List Your Unexpired Personal Property Leases",
+     "why": "part label and title drawn on one row, left to right."
+    },
+    {
+     "text": "For any unexpired personal property lease that you listed in Schedule G: Executory Contracts and Unexpired Leases (Official Form 106G), fill in the information below. Do not list real estate leases. Unexpired leases are leases that are still in effect; the lease period has not yet ended. You may assume an unexpired personal property lease if the trustee does not assume it. 11 U.S.C. § 365(p)(2).",
+     "why": "Part 2 has no numbered line and no checkbox question on the official form. g.answer (no / yes) is a control key only: it decides whether the Part 2 entry frames are filled. It is never drawn."
+    },
+    {
+     "text": "Describe your unexpired personal property leases",
+     "why": "column heading, left column."
+    },
+    {
+     "text": "Will the lease be assumed?",
+     "why": "column heading, right column; same row, to the right."
+    }
+   ]
+  },
+  {
+   "name": "part2_entries",
+   "repeat": {
+    "unit": "personal_property_lease_entry",
+    "row_key": "row",
+    "source": "g.contracts[]",
+    "emit": "the page always shows the 2 printed entry frames (closed decision). Fill one per lease, in list order, only when g.answer is yes. Leave unused frames blank. Never draw a partial entry.",
+    "row_requires": [
+     "party_id (lessor name)",
+     "contract_kind (description of leased property)",
+     "assume_lease (exactly one of no / yes)"
+    ],
+    "rows_shown": 2,
+    "overflow": "attached separate sheet, per the official instruction on page 1. Its layout is not defined in this file (closed decision: do not invent a second page layout)."
+   },
+   "why": "Part 2 entry frames. The official text shows 7 frames; the closed decision is 2. Two columns per frame: lessor and property, assumed No / Yes.",
+   "columns": {
+    "col1": [
+     {
+      "text": "Lessor’s name:",
+      "row": 1,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "g.contracts[0].party_id -> name, drawn after the colon. \"free\" because the test cannot see g.answer and a yes answer may have fewer than 2 leases. The draw function fills this frame only when g.answer is yes and lease 1 exists, and refuses a drawn frame with no party_id."
+     },
+     {
+      "text": "Description of leased property:",
+      "row": 1,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "g.contracts[0].contract_kind, drawn after the colon."
+     },
+     {
+      "text": "Lessor’s name:",
+      "row": 2,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "g.contracts[1].party_id -> name, drawn after the colon. \"free\" because the test cannot see g.answer and a yes answer may have fewer than 2 leases. The draw function fills this frame only when g.answer is yes and lease 2 exists, and refuses a drawn frame with no party_id."
+     },
+     {
+      "text": "Description of leased property:",
+      "row": 2,
+      "answer": {
+       "kind": "free"
+      },
+      "why": "g.contracts[1].contract_kind, drawn after the colon."
+     }
+    ],
+    "col2": [
+     {
+      "text": "No",
+      "row": 1,
+      "option": {
+       "group": "p2_e1_assume",
+       "id": "p2_e1_assume_no"
+      },
+      "why": "g.contracts[0].assume_lease = no"
+     },
+     {
+      "text": "Yes",
+      "row": 1,
+      "option": {
+       "group": "p2_e1_assume",
+       "id": "p2_e1_assume_yes"
+      },
+      "why": "g.contracts[0].assume_lease = yes"
+     },
+     {
+      "text": "No",
+      "row": 2,
+      "option": {
+       "group": "p2_e2_assume",
+       "id": "p2_e2_assume_no"
+      },
+      "why": "g.contracts[1].assume_lease = no"
+     },
+     {
+      "text": "Yes",
+      "row": 2,
+      "option": {
+       "group": "p2_e2_assume",
+       "id": "p2_e2_assume_yes"
+      },
+      "why": "g.contracts[1].assume_lease = yes"
+     }
+    ]
+   }
+  },
+  {
+   "name": "part3",
+   "items": [
+    {
+     "text": "Part 3: Sign Below",
+     "why": "part label and title drawn on one row, left to right."
+    },
+    {
+     "text": "Under penalty of perjury, I declare that I have indicated my intention about any property of my estate that secures a debt and any personal property that is subject to an unexpired lease."
+    }
+   ]
+  },
+  {
+   "name": "signature",
+   "columns": {
+    "debtor1": [
+     {
+      "text": "Signature of Debtor 1",
+      "why": "caption under a blank signature underline. No answer: the line stays blank (closed decision). Charles signs by hand. Any word drawn here fails the test as X."
+     },
+     {
+      "text": "Date",
+      "why": "blank date underline after the word. No answer: stays blank."
+     },
+     {
+      "text": "MM / DD / YYYY",
+      "why": "caption under the date underline; plain slashes as printed."
+     }
+    ],
+    "debtor2": [
+     {
+      "text": "Signature of Debtor 2",
+      "why": "same as Debtor 1; stays blank."
+     },
+     {
+      "text": "Date",
+      "why": "stays blank."
+     },
+     {
+      "text": "MM / DD / YYYY"
+     }
+    ]
+   }
+  }
+ ]
+}
