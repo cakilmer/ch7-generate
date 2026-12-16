@@ -749,8 +749,6 @@
     },
     "106A/B": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -3211,8 +3209,6 @@
     },
     "106C": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -3379,8 +3375,6 @@
     },
     "106D": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -3676,8 +3670,6 @@
     },
     "106E/F": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -4219,8 +4211,6 @@
     },
     "106G": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -4319,8 +4309,6 @@
     },
     "106H": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -4481,8 +4469,6 @@
     },
     "106I": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -5176,8 +5162,6 @@
     },
     "106J": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -5708,8 +5692,6 @@
     },
     "106Sum": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -5877,8 +5859,6 @@
     },
     "106Dec": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -5955,8 +5935,6 @@
     },
     "107": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -7910,8 +7888,6 @@
     },
     "108": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -8031,8 +8007,6 @@
     },
     "122A-1": {
       "required": [
-        "meta.filing_mode",
-        "meta.planned_filing_date",
         "meta.division",
         "meta.case_number",
         "meta.amended_filing",
@@ -8051,8 +8025,7 @@
         "cmi.debtor.unemployment",
         "cmi.debtor.pension_retirement_non_ssa",
         "means_test.household_size",
-        "means_test.median_income",
-        "means_test.median_source"
+        "means_test.median_income"
       ],
       "conditional": [
         {
@@ -8402,12 +8375,14 @@
           "means_test.line14",
           "14b"
         ]
-      }
+      },
+      "required": []
     },
     "121": {
       "generate": "never",
       "output": "instruction sheet only (hand-fill at clerk with the card in hand)",
-      "stored_fields": []
+      "stored_fields": [],
+      "required": []
     },
     "EDVA-cscredit": {
       "required": [
