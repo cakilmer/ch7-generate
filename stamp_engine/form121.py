@@ -18,6 +18,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, ArrayObject, NumberObject
 
 from edva_coversheet import _name, _text
 
@@ -134,10 +135,53 @@ def fill_form121(answers: dict, out_path: str | Path) -> None:
     fields = {k: v for k, v in fields.items() if k in _ALLOWED}
 
     writer.update_page_form_field_values(writer.pages[0], fields)
+
+    # Remove only push-button widgets (Print / Save As / Reset).
+    # Walk /Parent to find the field type when the widget does not have one.
+    # Keep text fields and checkboxes. Use PDF types so pypdf accepts the assignment.
+    page = writer.pages[0]
+    if "/Annots" in page:
+        annots = page["/Annots"]
+        keep = []
+        for ref in annots:
+            obj = ref.get_object()
+            if obj.get("/Subtype") == "/Widget":
+                # Resolve field type, walking up parents.
+                ft = obj.get("/FT")
+                flags = obj.get("/Ff", 0)
+                parent = obj.get("/Parent")
+                while ft is None and parent is not None:
+                    parent = parent.get_object()
+                    ft = parent.get("/FT")
+                    if flags == 0:
+                        flags = parent.get("/Ff", 0)
+                    parent = parent.get("/Parent")
+                # Push button: /FT /Btn and bit 17 (65536) set.
+                if ft == "/Btn" and (int(flags) & 65536):
+                    continue
+            keep.append(ref)
+        page[NameObject("/Annots")] = ArrayObject(keep)
+
+    # Also drop push-button fields from the form dictionary.
+    if "/AcroForm" in writer._root_object:
+        acro = writer._root_object["/AcroForm"].get_object()
+        if "/Fields" in acro:
+            fields_arr = acro["/Fields"]
+            kept_fields = []
+            for fref in fields_arr:
+                fobj = fref.get_object()
+                ft = fobj.get("/FT")
+                flags = int(fobj.get("/Ff", 0))
+                if ft == "/Btn" and (flags & 65536):
+                    continue
+                kept_fields.append(fref)
+            acro[NameObject("/Fields")] = ArrayObject(kept_fields)
+
     with open(out_path, "wb") as f:
         writer.write(f)
 
     # Read back and confirm no forbidden field was written, and the SSN was.
+    # Also confirm the SSN widget is still on the page.
     check = PdfReader(out_path)
     got = check.get_fields() or {}
     for name_ in _FORBIDDEN:
@@ -147,3 +191,24 @@ def fill_form121(answers: dict, out_path: str | Path) -> None:
     written = (got.get("Debtor1a.SSNum") or {}).get("/V")
     if written != ssn:
         raise ValueError("Form 121: Social Security number was not written to the form. Refusing.")
+    # Confirm the SSN widget survived on the page.
+    # Build the full dotted name by walking up /Parent and joining /T values.
+    page0 = check.pages[0]
+    ssn_on_page = False
+    if "/Annots" in page0:
+        for ref in page0["/Annots"]:
+            obj = ref.get_object()
+            parts = []
+            cur = obj
+            while cur is not None:
+                t = cur.get("/T")
+                if t:
+                    parts.append(str(t))
+                parent = cur.get("/Parent")
+                cur = parent.get_object() if parent is not None else None
+            full_name = ".".join(reversed(parts))
+            if full_name == "Debtor1a.SSNum":
+                ssn_on_page = True
+                break
+    if not ssn_on_page:
+        raise ValueError("Form 121: Social Security number widget was removed from the page. Refusing.")
