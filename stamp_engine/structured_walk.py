@@ -449,10 +449,9 @@ def check_form(form, answers, context=None):
                             problems.append(f"missing item field: {items_path}[{i}].{fpath}")
         elif ans_s == "no":
             # A present non-list is bad data on No as well as on Yes.
+            # Leftover items after a switch to No are stale. Ignore them.
             if found_i and items is not None and not is_list:
                 problems.append(f"not a list: {items_path}")
-            elif is_list and len(items) > 0:
-                problems.append(f"no parent but list has items: {items_path}")
 
     # judgments
     for rule in per.get("judgments") or []:
