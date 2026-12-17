@@ -202,6 +202,9 @@ def no_full_ssn(answers, context=None):
     for path, val in _walk_strings(answers):
         if path.endswith("last4") or path.endswith("account_last4"):
             continue
+        # The SSN field is allowed to hold the full number. Form 121 needs it.
+        if path in ("debtor.ssn", "debtor1.ssn"):
+            continue
         # Strip ZIP+4 so it cannot be partially matched
         cleaned = zip4_re.sub("", val)
         if ssn_re.search(cleaned):
