@@ -2713,7 +2713,7 @@ def draw_form_106C(c, answers):
 
     Answer keys
       c.line_1        'state' or 'federal' (exactly one set of exemptions)
-      c.exemptions    list of claimed items, in the order claimed. 1 to 15 items.
+      c.exemptions    list of claimed items, in the order claimed. 0 to 15 items.
                       Items 1-3 are drawn on page 1; items 4-15 on Part 2: Additional Page.
                       Each item is an object with exactly these keys:
                         description       brief description of the property
@@ -2810,8 +2810,9 @@ def draw_form_106C(c, answers):
         return " ".join(str(v).split())
 
     listed = require_list(answers, "c.exemptions")
-    if not listed:
-        raise ValueError("c.exemptions is empty. A Schedule C with nothing claimed is refused: row 1 is required.")
+    # Empty is allowed. Official Form 106C does not require a claim.
+    # Line 1 and line 3 are still required (checked above). No rows are drawn.
+    # Do not invent a claim. Do not print None or N/A.
     if len(listed) > page1["shown"] + page2["shown"]:
         raise ValueError(f"c.exemptions has {len(listed)} items. This sequence covers {page1['shown']} + {page2['shown']} = "
                          f"{page1['shown'] + page2['shown']}; a second Additional Page is not in it. Refusing to generate.")
