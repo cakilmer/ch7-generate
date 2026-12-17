@@ -98,20 +98,43 @@ def adapt_for_drawer(form, answers):
 
 
     def _flatten_text_or_none(v):
-        """Questionnaire text_or_none object -> string the drawer can words()."""
+        """Questionnaire text_or_none object -> string the drawer can words().
+        Entered with no value stays missing. None becomes "".
+        not-yet-reviewed is left unchanged for the gate."""
         if isinstance(v, dict) and "status" in v:
             if v.get("status") == "none":
                 return ""
             if v.get("status") == "entered":
-                return v.get("value") or ""
+                val = v.get("value")
+                return val if val else None
         return v
 
-    # Flatten name and contact fields before any debtor1 copy,
-    # so an entered middle/suffix object becomes a string the copy can see.
-    for _k in ("debtor.name.middle", "debtor.name.suffix",
-               "debtor.contact_phone", "debtor.cell_phone", "debtor.email"):
+    # Collapse flat text_or_none keys and drop flat children whenever a
+    # parent exists, before _was_object is built. The questionnaire can
+    # export both shapes. The drawer refuses a .status key.
+    _TEXT_OR_NONE = ("debtor.name.middle", "debtor.name.suffix",
+                     "debtor.contact_phone", "debtor.cell_phone", "debtor.email",
+                     "meta.case_number")
+    for _k in _TEXT_OR_NONE:
+        _status_key = _k + ".status"
+        _value_key = _k + ".value"
+        if _status_key in out:
+            _st = out.pop(_status_key)
+            _val = out.pop(_value_key, None)
+            if _k not in out:
+                if _st == "none":
+                    out[_k] = ""
+                elif _st == "entered" and _val:
+                    out[_k] = _val
+                elif _st == "not-yet-reviewed":
+                    out[_status_key] = _st
+                # entered with no value: stay missing. Do not write "".
         if _k in out:
-            out[_k] = _flatten_text_or_none(out[_k])
+            _flat = _flatten_text_or_none(out[_k])
+            if _flat is None:
+                out.pop(_k)
+            else:
+                out[_k] = _flat
 
     if form in DEBTOR1_FORMS:
         for src, dst in _NAME_MAP:
