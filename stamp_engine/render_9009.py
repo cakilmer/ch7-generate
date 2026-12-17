@@ -3094,7 +3094,8 @@ def draw_form_106I(c, answers):
     if status not in ("employed", "not employed"):
         raise ValueError(f"i.employment_status must be 'Employed' or 'Not employed', got {answers.get('i.employment_status')!r}")
     employed = status == "employed"
-    occupation = need_text("i.occupation")
+    # Official line is blank when not employed. The form does not ask it then.
+    occupation = need_text("i.occupation") if employed else ""
     emp_name = emp_long = ""
     emp_addr = []
     if employed:
