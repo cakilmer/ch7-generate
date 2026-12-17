@@ -628,9 +628,16 @@ def adapt_for_drawer(form, answers):
         # Map c.homestead_over_limit -> c.line_3
         if "c.homestead_over_limit" in out:
             out["c.line_3"] = out.pop("c.homestead_over_limit")
-        # Map c.homestead_acquired_recently -> c.line_3a (answered only when line 3 is yes)
+        # Map c.homestead_acquired_recently -> c.line_3a only when line 3 is yes.
+        # On No, drop it so a stale Yes-then-No does not leave line_3a for the
+        # drawer to refuse. Other parent shapes leave the key for the drawer.
+        _l3 = out.get("c.line_3")
+        _l3_yn = _l3.strip().lower() if isinstance(_l3, str) else ""
         if "c.homestead_acquired_recently" in out:
-            out["c.line_3a"] = out.pop("c.homestead_acquired_recently")
+            if _l3_yn == "yes":
+                out["c.line_3a"] = out.pop("c.homestead_acquired_recently")
+            elif _l3_yn == "no":
+                out.pop("c.homestead_acquired_recently")
 
         # Portion categories store value_portion_owned (never value_entire).
         # Every other category stores value. Copy only from the source field.
