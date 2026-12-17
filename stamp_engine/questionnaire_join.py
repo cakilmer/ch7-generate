@@ -1630,10 +1630,14 @@ def adapt_for_drawer(form, answers):
             out["i.line_13"] = "yes"
             _ex = out.get("i.line_13_explain")
             _tag = "Income will go up." if _dir == "up" else "Income will go down."
-            if isinstance(_ex, str) and _ex.strip() and not _ex.startswith(_tag):
-                out["i.line_13_explain"] = _tag + " " + _ex.strip()
-            elif not _ex:
-                out["i.line_13_explain"] = _tag
+            # Do not invent an explanation. A blank or spaces-only explain stays
+            # missing so the drawer refuses. Prepend the direction only when
+            # the person wrote a real explanation.
+            if isinstance(_ex, str) and _ex.strip():
+                if not _ex.strip().startswith(_tag):
+                    out["i.line_13_explain"] = _tag + " " + _ex.strip()
+            else:
+                out.pop("i.line_13_explain", None)
         elif _dir == "same":
             out["i.line_13"] = "no"
             out.pop("i.line_13_explain", None)
