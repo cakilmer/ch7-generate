@@ -3117,6 +3117,11 @@ def draw_form_106I(c, answers):
         if not n or n in targets or kind not in ("money", "money+text"):
             continue
         key = f"i.line_{n}"
+        # Wages and payroll deductions are asked only when employed.
+        # A not-employed filer has no amounts. Official lines print $0.
+        if not employed and n in ("2", "3", "5a", "5b", "5c", "5d", "5e", "5f", "5g", "5h"):
+            cents[n] = 0
+            continue
         cents[n] = int(round(require_money(answers, key) * 100))
         if kind == "money+text":
             specify[n] = str(answers.get(f"{key}_specify", "")).strip()
