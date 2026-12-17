@@ -5390,11 +5390,6 @@
           "note": "header.debtor2_blank (math)"
         },
         {
-          "path": "sched_i.noncash_assistance[].treatment",
-          "kind": "judgment",
-          "note": "sched_i.noncash_assistance[].treatment (judgment)"
-        },
-        {
           "path": "sched_i.line12",
           "kind": "math",
           "note": "sched_i.line12 (math)"
