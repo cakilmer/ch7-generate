@@ -750,8 +750,6 @@
     "106A/B": {
       "required": [
         "meta.division",
-        "meta.case_number",
-        "meta.amended_filing",
         "debtor.name.first",
         "debtor.name.last",
         "ab.real_property.answer",
@@ -5163,8 +5161,6 @@
     "106J": {
       "required": [
         "meta.division",
-        "meta.case_number",
-        "meta.amended_filing",
         "debtor.name.first",
         "debtor.name.last",
         "j.dependents.answer",
