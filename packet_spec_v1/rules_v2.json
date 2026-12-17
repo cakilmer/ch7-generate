@@ -4473,16 +4473,6 @@
         "debtor.name.first",
         "debtor.name.last",
         "sched_i.debtor.employment_status",
-        "sched_i.debtor.gross_wages",
-        "sched_i.debtor.overtime",
-        "sched_i.debtor.ded_tax_medicare_ss",
-        "sched_i.debtor.ded_mandatory_retirement",
-        "sched_i.debtor.ded_voluntary_retirement",
-        "sched_i.debtor.ded_retirement_loan",
-        "sched_i.debtor.ded_insurance",
-        "sched_i.debtor.ded_domestic_support",
-        "sched_i.debtor.ded_union_dues",
-        "sched_i.debtor.ded_other",
         "sched_i.debtor.net_rental_business",
         "sched_i.debtor.interest_dividends",
         "sched_i.debtor.family_support_received",
@@ -4509,7 +4499,17 @@
         },
         {
           "when": {
-            "gt0": "sched_i.debtor.ded_other"
+            "all": [
+              {
+                "eq": [
+                  "sched_i.debtor.employment_status",
+                  "employed"
+                ]
+              },
+              {
+                "gt0": "sched_i.debtor.ded_other"
+              }
+            ]
           },
           "require": [
             "sched_i.debtor.ded_other_specify"
@@ -4529,35 +4529,6 @@
           },
           "require": [
             "sched_i.debtor.other_monthly_income_specify"
-          ]
-        },
-        {
-          "when": {
-            "eq": [
-              "household.include_spouse_income",
-              "true"
-            ]
-          },
-          "require": [
-            "sched_i.spouse.employment_status",
-            "sched_i.spouse.gross_wages",
-            "sched_i.spouse.overtime",
-            "sched_i.spouse.ded_tax_medicare_ss",
-            "sched_i.spouse.ded_mandatory_retirement",
-            "sched_i.spouse.ded_voluntary_retirement",
-            "sched_i.spouse.ded_retirement_loan",
-            "sched_i.spouse.ded_insurance",
-            "sched_i.spouse.ded_domestic_support",
-            "sched_i.spouse.ded_union_dues",
-            "sched_i.spouse.ded_other",
-            "sched_i.spouse.net_rental_business",
-            "sched_i.spouse.interest_dividends",
-            "sched_i.spouse.family_support_received",
-            "sched_i.spouse.unemployment",
-            "sched_i.spouse.social_security",
-            "sched_i.spouse.other_gov_assistance_cash",
-            "sched_i.spouse.pension_retirement",
-            "sched_i.spouse.other_monthly_income"
           ]
         },
         {
@@ -4589,6 +4560,12 @@
                 "eq": [
                   "household.include_spouse_income",
                   "true"
+                ]
+              },
+              {
+                "eq": [
+                  "sched_i.spouse.employment_status",
+                  "employed"
                 ]
               },
               {
@@ -4646,13 +4623,85 @@
         },
         {
           "when": {
-            "eq": [
+            "in": [
               "sched_i.expect_change",
-              "yes"
+              [
+                "up",
+                "down"
+              ]
             ]
           },
           "require": [
             "sched_i.expect_change_explain"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "sched_i.debtor.employment_status",
+              "employed"
+            ]
+          },
+          "require": [
+            "sched_i.debtor.gross_wages",
+            "sched_i.debtor.overtime",
+            "sched_i.debtor.ded_tax_medicare_ss",
+            "sched_i.debtor.ded_mandatory_retirement",
+            "sched_i.debtor.ded_voluntary_retirement",
+            "sched_i.debtor.ded_retirement_loan",
+            "sched_i.debtor.ded_insurance",
+            "sched_i.debtor.ded_domestic_support",
+            "sched_i.debtor.ded_union_dues",
+            "sched_i.debtor.ded_other"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "household.include_spouse_income",
+              "true"
+            ]
+          },
+          "require": [
+            "sched_i.spouse.employment_status",
+            "sched_i.spouse.net_rental_business",
+            "sched_i.spouse.interest_dividends",
+            "sched_i.spouse.family_support_received",
+            "sched_i.spouse.unemployment",
+            "sched_i.spouse.social_security",
+            "sched_i.spouse.other_gov_assistance_cash",
+            "sched_i.spouse.pension_retirement",
+            "sched_i.spouse.other_monthly_income"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "household.include_spouse_income",
+                  "true"
+                ]
+              },
+              {
+                "eq": [
+                  "sched_i.spouse.employment_status",
+                  "employed"
+                ]
+              }
+            ]
+          },
+          "require": [
+            "sched_i.spouse.gross_wages",
+            "sched_i.spouse.overtime",
+            "sched_i.spouse.ded_tax_medicare_ss",
+            "sched_i.spouse.ded_mandatory_retirement",
+            "sched_i.spouse.ded_voluntary_retirement",
+            "sched_i.spouse.ded_retirement_loan",
+            "sched_i.spouse.ded_insurance",
+            "sched_i.spouse.ded_domestic_support",
+            "sched_i.spouse.ded_union_dues",
+            "sched_i.spouse.ded_other"
           ]
         }
       ],
@@ -4710,7 +4759,7 @@
           ]
         },
         {
-          "answer": "sched_i.noncash_assistance",
+          "answer": "sched_i.noncash_assistance_yn",
           "items": "sched_i.noncash_assistance",
           "item_fields": [
             {
@@ -5282,66 +5331,8 @@
           ]
         }
       ],
-      "judgments": [
-        {
-          "path": "sched_i.noncash_assistance.treatment",
-          "when": {
-            "any": [
-              {
-                "item_eq": [
-                  "paid_directly_to",
-                  "third_party_directly_e_g_landlord"
-                ]
-              },
-              {
-                "item_eq": [
-                  "kind",
-                  "housing_subsidy"
-                ]
-              }
-            ]
-          },
-          "per_item": true
-        }
-      ],
+      "judgments": [],
       "lists": [
-        {
-          "answer": "sched_i.noncash_assistance",
-          "items": "sched_i.noncash_assistance",
-          "item_fields": [
-            {
-              "path": "kind"
-            },
-            {
-              "path": "description"
-            },
-            {
-              "path": "monthly_value"
-            },
-            {
-              "path": "paid_directly_to"
-            },
-            {
-              "path": "treatment",
-              "when": {
-                "any": [
-                  {
-                    "item_eq": [
-                      "paid_directly_to",
-                      "third_party_directly_e_g_landlord"
-                    ]
-                  },
-                  {
-                    "item_eq": [
-                      "kind",
-                      "housing_subsidy"
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        },
         {
           "answer": "j.dependents.answer",
           "items": "j.dependents.items",
