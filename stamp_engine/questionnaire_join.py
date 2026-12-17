@@ -1622,6 +1622,21 @@ def adapt_for_drawer(form, answers):
                 out.pop(_k)
 
     elif form == "106I":
+        # Questionnaire stores up / down / same. Official line 13 is Yes or No.
+        # Up and Down both print as Yes. Stay the same prints as No.
+        # Direction is kept in the explanation. Do not invent an explanation.
+        _dir = out.get("i.line_13")
+        if _dir in ("up", "down"):
+            out["i.line_13"] = "yes"
+            _ex = out.get("i.line_13_explain")
+            _tag = "Income will go up." if _dir == "up" else "Income will go down."
+            if isinstance(_ex, str) and _ex.strip() and not _ex.startswith(_tag):
+                out["i.line_13_explain"] = _tag + " " + _ex.strip()
+            elif not _ex:
+                out["i.line_13_explain"] = _tag
+        elif _dir == "same":
+            out["i.line_13"] = "no"
+            out.pop("i.line_13_explain", None)
         # Adapter has already renamed sched_i.* -> i.*. Flatten money on line keys
         # with the shared 15-digit helper. Drop original questionnaire keys.
         # Do not invent amounts. Stamp tests: HTML shape and fixture shape both rc=0.
