@@ -545,6 +545,63 @@ def adapt_for_drawer(form, answers):
             else:
                 out["ab.cash.amount"] = _num
 
+        # Business and farm sub-lines. Questionnaire uses semantic names.
+        # Drawer requires line-number keys when the parent is Yes, and
+        # refuses any semantic key. Translate on Yes; drop on No so a
+        # stale Yes-then-No does not leave unknown keys.
+        # Line numbers from 106AB_sequence.json (official form).
+        _BIZ = {
+            "accounts_receivable": 38,
+            "office_equipment": 39,
+            "business_machinery_tools": 40,
+            "inventory": 41,
+            "partnerships": 42,
+            "customer_lists": 43,
+            "other_business_property": 44,
+        }
+        _FARM = {
+            "farm_animals": 47,
+            "crops": 48,
+            "farm_equipment": 49,
+            "farm_supplies": 50,
+            "other_farm_property": 51,
+        }
+
+        def _yn(key):
+            v = out.get(key)
+            if isinstance(v, str):
+                return v.strip().lower()
+            return ""
+
+        def _map_subs(parent, mapping):
+            # Translate only on an explicit text "yes". Drop only on an
+            # explicit text "no" (including stale Yes-then-No). Any other
+            # parent shape (True, None, object, missing) is left alone so
+            # the drawer can refuse it with its own message. Do not invent.
+            parent_yn = _yn(f"ab.{parent}.answer")
+            for semantic, n in mapping.items():
+                for suffix in (".answer", ".items"):
+                    src = f"ab.{semantic}{suffix}"
+                    if src not in out:
+                        continue
+                    if parent_yn == "yes":
+                        dest = f"ab.{parent}.line{n}{suffix}"
+                        out[dest] = out.pop(src)
+                    elif parent_yn == "no":
+                        out.pop(src)
+                # Drop other fields under the semantic key only when we
+                # translated or dropped the answer/items. On any other
+                # parent shape leave them so the drawer sees the unknown
+                # keys and refuses. Do not invent drawer keys.
+                if parent_yn in ("yes", "no"):
+                    prefix = f"ab.{semantic}."
+                    for k in list(out):
+                        if k.startswith(prefix):
+                            out.pop(k)
+
+        _map_subs("business_property", _BIZ)
+        _map_subs("farm_property", _FARM)
+
     elif form == "106C":
         # Map judgments.exemption_system -> c.line_1.
         # Object shape: selected field. HTML SAMPLE shape: the selected
