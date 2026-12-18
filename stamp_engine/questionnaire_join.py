@@ -1843,6 +1843,110 @@ def adapt_for_drawer(form, answers):
         for _k in _MONEY_KEYS:
             _ALLOWED.add(f"cmi.debtor.{_k}")
         _ALLOWED.add("cmi.debtor.other_sources")
+        # Translate questionnaire marital facts to the three values the
+        # 122A-1 drawer expects. The questionnaire stores married / not_married.
+        # The drawer expects not_married / married_joint / married_not_filing.
+        # This app is single-debtor only (no second debtor on the petition),
+        # so married_joint is never produced. include_spouse_income is set
+        # only when the status is settled. Missing or blank status drops
+        # the flag (and the status itself). An unrecognized status raises.
+        # A stored flag that disagrees with a settled status raises.
+        # Already-translated drawer values pass through so a second run
+        # does not raise, but an unrecognized flag on those values raises.
+        _ms = out.get("household.marital_status")
+        if isinstance(_ms, str):
+            _ms = _ms.strip()
+            if _ms:
+                out["household.marital_status"] = _ms
+        def _is_definite_false(v):
+            return v in (False, "false", "False", "no", "No", "NO")
+        # Already-translated drawer values pass through (adapter may run twice).
+        # married_joint is never produced by this single-debtor app, so a
+        # stored married_joint raises. An unrecognized flag on a
+        # married_not_filing value raises.
+        if _ms == "married_joint":
+            raise ValueError(
+                "household.marital_status married_joint is not produced "
+                "by this single-debtor app. Refusing."
+            )
+        if _ms == "married_not_filing":
+            _stored = out.get("household.include_spouse_income")
+            if _stored is not None and not _is_spouse_include(_stored) and not _is_definite_false(_stored):
+                raise ValueError(
+                    f"household.include_spouse_income {_stored!r} is not "
+                    "a recognized true or false value. Refusing."
+                )
+        elif _ms in ("", None):
+            # Missing or blank: drop the status and any stored flag so
+            # nothing about the spouse is supplied unless the status is settled.
+            out.pop("household.marital_status", None)
+            out.pop("household.include_spouse_income", None)
+        elif _ms == "not_married":
+            _stored = out.get("household.include_spouse_income")
+            if _stored is not None and not _is_definite_false(_stored):
+                if _is_spouse_include(_stored):
+                    raise ValueError(
+                        "household.marital_status is not_married but "
+                        "household.include_spouse_income is true. "
+                        "Column A only cannot include a spouse. Refusing."
+                    )
+                raise ValueError(
+                    f"household.include_spouse_income {_stored!r} is not "
+                    "a recognized true or false value. Refusing."
+                )
+            out["household.marital_status"] = "not_married"
+            out["household.include_spouse_income"] = False
+        elif _ms == "married":
+            _arr = out.get("household.spouse_arrangement")
+            if isinstance(_arr, str):
+                _arr = _arr.strip()
+            _stored = out.get("household.include_spouse_income")
+            if _arr == "same_household_not_legally_separated":
+                if _stored is not None and not _is_spouse_include(_stored):
+                    if _is_definite_false(_stored):
+                        raise ValueError(
+                            "household.spouse_arrangement is same household "
+                            "but household.include_spouse_income is false. "
+                            "Same household must include spouse income. Refusing."
+                        )
+                    raise ValueError(
+                        f"household.include_spouse_income {_stored!r} is not "
+                        "a recognized true or false value. Refusing."
+                    )
+                out["household.marital_status"] = "married_not_filing"
+                out["household.include_spouse_income"] = True
+            elif _arr == "living_separately_or_legally_separated":
+                if _stored is not None and not _is_definite_false(_stored):
+                    if _is_spouse_include(_stored):
+                        raise ValueError(
+                            "household.spouse_arrangement is living apart "
+                            "but household.include_spouse_income is true. "
+                            "Living apart does not include spouse income. Refusing."
+                        )
+                    raise ValueError(
+                        f"household.include_spouse_income {_stored!r} is not "
+                        "a recognized true or false value. Refusing."
+                    )
+                out["household.marital_status"] = "married_not_filing"
+                out["household.include_spouse_income"] = False
+            else:
+                # Arrangement missing or unrecognized. Raise if a flag
+                # is stored; otherwise drop it so nothing about the
+                # spouse is supplied.
+                _stored = out.get("household.include_spouse_income")
+                if _stored is not None:
+                    raise ValueError(
+                        "household.marital_status is married but "
+                        "household.spouse_arrangement is missing or "
+                        "unrecognized, and a spouse-income flag is stored. "
+                        "Refusing."
+                    )
+                out.pop("household.include_spouse_income", None)
+        else:
+            raise ValueError(
+                f"household.marital_status {_ms!r} is not a value "
+                "this form recognizes (married or not_married). Refusing."
+            )
         _include_spouse = _is_spouse_include(out.get("household.include_spouse_income"))
         if _include_spouse:
             for _k in _MONEY_KEYS:
