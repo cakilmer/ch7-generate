@@ -121,14 +121,17 @@ def adapt_for_drawer(form, answers):
         if _status_key in out:
             _st = out.pop(_status_key)
             _val = out.pop(_value_key, None)
-            if _k not in out:
-                if _st == "none":
-                    out[_k] = ""
-                elif _st == "entered" and _val:
-                    out[_k] = _val
-                elif _st == "not-yet-reviewed":
-                    out[_status_key] = _st
-                # entered with no value: stay missing. Do not write "".
+            # A flat status always beats an older object. The questionnaire
+            # writes flat keys and never deletes the object, so the object
+            # must not silently win.
+            out.pop(_k, None)
+            if _st == "none":
+                out[_k] = ""
+            elif _st == "entered" and _val:
+                out[_k] = _val
+            elif _st == "not-yet-reviewed" and _k not in out:
+                out[_status_key] = _st
+            # entered with no value and no object: stay missing.
         if _k in out:
             _flat = _flatten_text_or_none(out[_k])
             if _flat is None:
