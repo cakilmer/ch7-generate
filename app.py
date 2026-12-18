@@ -144,12 +144,19 @@ def _copy_sum_lines(answers):
         return None
     for dst, srcs in copies:
         if dst in out:
+            # Line 4 already present: still ensure i.line_12 exists for the check.
+            if dst == "sum.line_4" and "i.line_12" not in out:
+                n = _num(out[dst])
+                if n is not None:
+                    out["i.line_12"] = n
             continue
         for s in srcs:
             if s in out:
                 n = _num(out[s])
                 if n is not None:
                     out[dst] = n
+                    if dst == "sum.line_4" and "i.line_12" not in out:
+                        out["i.line_12"] = n
                     break
     return out
 
