@@ -3242,6 +3242,7 @@
         {
           "answer": "c.exemption_claims",
           "items": "c.exemption_claims",
+          "optional": true,
           "item_fields": [
             {
               "path": "ab_item_ref"
