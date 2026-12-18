@@ -8070,7 +8070,8 @@
             {
               "path": "amounts"
             }
-          ]
+          ],
+          "optional": true
         },
         {
           "answer": "cmi.spouse.other_sources",
@@ -8082,7 +8083,8 @@
             {
               "path": "amounts"
             }
-          ]
+          ],
+          "optional": true
         }
       ],
       "blocks": [
