@@ -157,23 +157,26 @@ def _copy_sum_lines(answers):
                     if dst == "sum.line_4" and "i.line_12" not in out:
                         out["i.line_12"] = n
                     break
-    # Secured claims: 0 only when d.claims is present and empty.
-    # Absent list is not the same as empty. Do not invent.
+    # Secured claims: 0 when d.answer is no, or when d.claims is present and empty.
+    # Sum claim_amount when the list has items. Absent answer stays missing.
     if "sum.line_2a" not in out:
+        ans = out.get("d.answer")
         claims = out.get("d.claims")
-        if isinstance(claims, list) and len(claims) == 0:
+        if ans in ("no", "No", False) or (isinstance(claims, list) and len(claims) == 0):
             out["sum.line_2a"] = 0.0
         elif isinstance(claims, list) and claims:
             total = 0.0
             for c in claims:
                 if not isinstance(c, dict):
                     raise ValueError("sum.line_2a: d.claims item is not an object")
-                n = _num(c.get("amount_of_claim"))
+                n = _num(c.get("claim_amount"))
                 if n is None:
-                    raise ValueError("sum.line_2a: d.claims item has no readable amount_of_claim")
+                    n = _num(c.get("amount_of_claim"))
+                if n is None:
+                    raise ValueError("sum.line_2a: d.claims item has no readable claim_amount")
                 total += n
             out["sum.line_2a"] = total
-        # else: absent. Leave missing so the drawer refuses with a clear message.
+        # else: no answer and no list. Leave missing.
     # Priority / nonpriority: 0 only on an explicit empty list.
     # Absent list stays missing. Do not invent.
     if "sum.line_3a" not in out:
