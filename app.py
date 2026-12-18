@@ -112,6 +112,48 @@ def _has_nonfinite(obj) -> bool:
     return False
 
 
+def _copy_sum_lines(answers):
+    """Copy schedule totals into sum lines when the sum line is absent.
+    Mirrors the join's _COPY table so the cross-check sees the values
+    the join would produce. Does not invent a source. Does not overwrite
+    a present sum line."""
+    if not isinstance(answers, dict):
+        return answers
+    out = dict(answers)
+    copies = (
+        ("sum.line_1a", ("ab.line2_total", "ab.line_55", "ab.line55")),
+        ("sum.line_1b", ("ab.line62_total", "ab.line_62", "ab.line62")),
+        ("sum.line_2a", ("d.totals",)),
+        ("sum.line_3a", ("ef.line6e", "ef.line_6e")),
+        ("sum.line_3b", ("ef.line6j", "ef.line_6j")),
+        ("sum.line_4", ("sched_i.line12", "i.line_12", "i.line12")),
+        ("sum.line_5", ("j.line22c", "j.line_22c")),
+        ("sum.line_8", ("cmi.line11", "cmi.line_11")),
+        ("sum.line_9a", ("ef.line6a", "ef.line_6a")),
+        ("sum.line_9b", ("ef.line6b", "ef.line_6b")),
+        ("sum.line_9c", ("ef.line6c", "ef.line_6c")),
+        ("sum.line_9d", ("ef.line6f", "ef.line_6f")),
+        ("sum.line_9e", ("ef.line6g", "ef.line_6g")),
+        ("sum.line_9f", ("ef.line6h", "ef.line_6h")),
+    )
+    def _num(v):
+        if isinstance(v, dict) and isinstance(v.get("amount_cents"), int):
+            return v["amount_cents"] / 100.0
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+        return None
+    for dst, srcs in copies:
+        if dst in out:
+            continue
+        for s in srcs:
+            if s in out:
+                n = _num(out[s])
+                if n is not None:
+                    out[dst] = n
+                    break
+    return out
+
+
 @app.route("/generate", methods=["POST"])
 def generate_endpoint():
     try:
@@ -146,6 +188,7 @@ def generate_endpoint():
         return jsonify({"error": _scrub_ssn(e)}), 400
 
     try:
+        answers = _copy_sum_lines(answers)
         cross = check_packet_totals(answers)
     except Exception as e:
         return jsonify({
