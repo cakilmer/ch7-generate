@@ -509,6 +509,19 @@ def adapt_for_drawer(form, answers):
             if _k in ("counseling.certificate_date",):
                 out.pop(_k)
 
+        # Drop summary totals written by the 106Sum questionnaire into the
+        # shared store (ab.line_55 real-property total, ab.line_62 personal
+        # property total, ab.line_63 combined). The A/B drawer does not use
+        # them and refuses any ab. key not in its KNOWN set. Drop them here
+        # so a download of Schedule A/B succeeds when those keys are present.
+        # Also drop the alternate spellings the 106Sum join looks for
+        # (ab.line55, ab.line62, ab.line2_total, ab.line62_total). A later
+        # path that wrote one of those would still be refused. Do not invent;
+        # only remove known summary keys.
+        for _k in ("ab.line_55", "ab.line_62", "ab.line_63",
+                   "ab.line55", "ab.line62", "ab.line2_total", "ab.line62_total"):
+            out.pop(_k, None)
+
         # Item translation. Drawer accepts only current_value, never the
         # questionnaire's value / value_portion_owned / value_entire.
         # Do not invent: if the source value field is absent, current_value
