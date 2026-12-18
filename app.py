@@ -137,9 +137,9 @@ def _copy_sum_lines(answers):
         ("sum.line_9f", ("ef.line6h", "ef.line_6h")),
     )
     def _num(v):
-        if isinstance(v, dict) and isinstance(v.get("amount_cents"), int):
+        if isinstance(v, dict) and type(v.get("amount_cents")) is int:
             return v["amount_cents"] / 100.0
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
+        if type(v) is int or type(v) is float:
             return float(v)
         return None
     for dst, srcs in copies:
@@ -157,25 +157,34 @@ def _copy_sum_lines(answers):
                     if dst == "sum.line_4" and "i.line_12" not in out:
                         out["i.line_12"] = n
                     break
-    # Secured claims: no d.totals key. Sum the claims, or 0 when none.
+    # Secured claims: 0 only when d.claims is present and empty.
+    # Absent list is not the same as empty. Do not invent.
     if "sum.line_2a" not in out:
         claims = out.get("d.claims")
-        if isinstance(claims, list) and claims:
+        if isinstance(claims, list) and len(claims) == 0:
+            out["sum.line_2a"] = 0.0
+        elif isinstance(claims, list) and claims:
             total = 0.0
             for c in claims:
-                if isinstance(c, dict):
-                    total += _num(c.get("amount_of_claim")) or 0
+                if not isinstance(c, dict):
+                    raise ValueError("sum.line_2a: d.claims item is not an object")
+                n = _num(c.get("amount_of_claim"))
+                if n is None:
+                    raise ValueError("sum.line_2a: d.claims item has no readable amount_of_claim")
+                total += n
             out["sum.line_2a"] = total
-        else:
-            out["sum.line_2a"] = 0.0
-    # Priority and nonpriority: 0 when the claim list is absent or empty.
+        # else: absent. Leave missing so the drawer refuses with a clear message.
+    # Priority / nonpriority: 0 only on an explicit empty list.
+    # Absent list stays missing. Do not invent.
     if "sum.line_3a" not in out:
-        out["sum.line_3a"] = 0.0
+        pri = out.get("ef.priority_claims")
+        if isinstance(pri, list) and len(pri) == 0:
+            out["sum.line_3a"] = 0.0
     if "sum.line_3b" not in out:
-        out["sum.line_3b"] = 0.0
-    # Expenses total: 0 when Schedule J total is absent.
-    if "sum.line_5" not in out:
-        out["sum.line_5"] = 0.0
+        non = out.get("ef.nonpriority_claims")
+        if isinstance(non, list) and len(non) == 0:
+            out["sum.line_3b"] = 0.0
+    # Expenses: never default. Require the Schedule J total.
     return out
 
 
