@@ -144,7 +144,6 @@ def _copy_sum_lines(answers):
         return None
     for dst, srcs in copies:
         if dst in out:
-            # Line 4 already present: still ensure i.line_12 exists for the check.
             if dst == "sum.line_4" and "i.line_12" not in out:
                 n = _num(out[dst])
                 if n is not None:
@@ -158,6 +157,25 @@ def _copy_sum_lines(answers):
                     if dst == "sum.line_4" and "i.line_12" not in out:
                         out["i.line_12"] = n
                     break
+    # Secured claims: no d.totals key. Sum the claims, or 0 when none.
+    if "sum.line_2a" not in out:
+        claims = out.get("d.claims")
+        if isinstance(claims, list) and claims:
+            total = 0.0
+            for c in claims:
+                if isinstance(c, dict):
+                    total += _num(c.get("amount_of_claim")) or 0
+            out["sum.line_2a"] = total
+        else:
+            out["sum.line_2a"] = 0.0
+    # Priority and nonpriority: 0 when the claim list is absent or empty.
+    if "sum.line_3a" not in out:
+        out["sum.line_3a"] = 0.0
+    if "sum.line_3b" not in out:
+        out["sum.line_3b"] = 0.0
+    # Expenses total: 0 when Schedule J total is absent.
+    if "sum.line_5" not in out:
+        out["sum.line_5"] = 0.0
     return out
 
 
