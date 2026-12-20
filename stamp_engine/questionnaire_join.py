@@ -15,6 +15,8 @@ Drawer-shaped answers pass through: an already-embedded party object
 is left alone, and yes/no amended values are left alone.
 """
 
+import sys
+
 # Item keys each drawer accepts. A form not listed is not stripped;
 # party_id is still resolved if it is a string.
 ITEM_KEEP = {
@@ -2660,6 +2662,9 @@ def adapt_for_drawer(form, answers):
         }
         for _k in list(out):
             if _k not in _KEEP:
+                # Log so a misspelled key is visible. Do not invent.
+                # Do not refuse here. The drop is already the design.
+                print(f"106Dec join dropped key not in KEEP: {_k}", file=sys.stderr)
                 out.pop(_k)
 
     return out
