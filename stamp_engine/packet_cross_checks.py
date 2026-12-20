@@ -5,7 +5,8 @@ Runs after individual form gates. Compares totals that must agree across forms.
 Does not invent keys or amounts. Reads only keys the drawers document.
 
 Documented keys used:
-  d.claims[].amount_of_claim     Schedule D Column A (draw_form_106D)
+  d.claims[].amount_of_claim     Schedule D Column A (draw_form_106D, post-join)
+  d.claims[].claim_amount        Schedule D questionnaire money object (pre-join)
   ef.priority_claims[].priority_amount (+ nonpriority_amount if present)
   ef.nonpriority_claims[].total_claim
   i.line_12                      Schedule I line 12 (read by 106Sum drawer)
@@ -21,9 +22,11 @@ When a flat key is present, one-sided absence of its sum line is a hard failure.
 Bad amounts (text, negative, non-finite, overflow, above the $10 billion ceiling,
 or missing on a claim that is present) are hard failures, never silent zeros.
 Accepts a plain number or a questionnaire money object {amount_cents}.
-One-sided presence is a hard failure in both directions for I, D, E/F, and for A/B
-when flat keys are present. The zero-claims exception: an empty or absent claim list
-with a sum line of 0 counts as a match. A nonzero sum line with no list is a hard failure.
+One-sided presence is a hard failure in both directions for I, E/F, and for A/B
+when flat keys are present. For D, one-sided presence of claims without sum.line_2a
+is a soft note (choice 2, 20 Dec 2026): an unfinished Summary does not block a 108
+download. The zero-claims exception: an empty or absent claim list with a sum line of 0
+counts as a match. A nonzero sum line with no list is a hard failure.
 A claim key that is present but not a list is a hard failure.
 A hard failure from unreadable input (a bad amount, a value that is not a list,
 an item that is not an object, or a missing claim key) suppresses that section's
@@ -145,7 +148,12 @@ def check_packet_totals(answers: dict) -> list[str]:
     if s1a is not None and s1b is not None and s1c is not None and (s1a + s1b) != s1c:
         hard(f"sum.line_1c ({s1c}) is not 1a+1b ({s1a + s1b})")
 
-    # ---- D: documented key is d.claims[].amount_of_claim ----
+    # ---- D: accept amount_of_claim (post-join) or claim_amount (questionnaire money object) ----
+    # Choice 3 (20 Dec 2026): the questionnaire writes claim_amount as a money object.
+    # The join maps it to amount_of_claim later. The cross-check runs on raw answers,
+    # so it must accept the pre-join shape. Unentered amounts are not zero.
+    # Choice 2: the comparison against sum.line_2a runs only when that key is present.
+    # An unfinished Summary does not block a 108 download.
     d_bad = False
     try:
         d_list = answers.get("d.claims")
@@ -160,11 +168,58 @@ def check_packet_totals(answers: dict) -> list[str]:
                     hard(f"d.claims item {i} is not an object")
                     d_bad = True
                     continue
-                if "amount_of_claim" not in e:
-                    hard(f"d.claims item {i} missing amount_of_claim")
+                # Prefer the post-join key; fall back to the questionnaire key.
+                # Gap 1: the "entered" check is by shape, not by key name.
+                # Gap 2: both keys present and differing is a hard problem.
+                # A plain number under claim_amount is rejected (questionnaire never writes that).
+                has_aoc = "amount_of_claim" in e
+                has_ca = "claim_amount" in e
+                if not has_aoc and not has_ca:
+                    hard(f"d.claims item {i} missing amount_of_claim or claim_amount")
                     d_bad = True
                     continue
-                d_total += _cents(e["amount_of_claim"], f"d.claims[{i}].amount_of_claim")
+                raw = None
+                label = None
+                if has_aoc:
+                    raw = e["amount_of_claim"]
+                    label = f"d.claims[{i}].amount_of_claim"
+                if has_ca:
+                    ca = e["claim_amount"]
+                    if not isinstance(ca, dict):
+                        hard(f"d.claims[{i}].claim_amount expected a money object, got {type(ca).__name__}")
+                        d_bad = True
+                        continue
+                    if not has_aoc:
+                        raw = ca
+                        label = f"d.claims[{i}].claim_amount"
+                    else:
+                        # Both present: compare cents. Differing is a hard problem.
+                        # After they agree, still check claim_amount status.
+                        try:
+                            aoc_cents = _cents(e["amount_of_claim"], f"d.claims[{i}].amount_of_claim")
+                            ca_cents = _cents(ca, f"d.claims[{i}].claim_amount")
+                        except ValueError as ex:
+                            hard(str(ex))
+                            d_bad = True
+                            continue
+                        if aoc_cents != ca_cents:
+                            hard(f"d.claims item {i}: amount_of_claim ({aoc_cents} cents) and claim_amount ({ca_cents} cents) differ")
+                            d_bad = True
+                            continue
+                        st = ca.get("status")
+                        if st != "entered":
+                            hard(f"d.claims[{i}].claim_amount is not entered (status={st!r})")
+                            d_bad = True
+                            continue
+                        # They agree and claim_amount is entered; keep the amount_of_claim path.
+                # Status check by shape for whichever value we are using.
+                if isinstance(raw, dict):
+                    st = raw.get("status")
+                    if st != "entered":
+                        hard(f"{label} is not entered (status={st!r})")
+                        d_bad = True
+                        continue
+                d_total += _cents(raw, label)
         s2a = _money_key(answers, "sum.line_2a")
     except ValueError as e:
         hard(str(e))
@@ -180,7 +235,8 @@ def check_packet_totals(answers: dict) -> list[str]:
             else:
                 hard("sum.line_2a is nonzero but d.claims is absent or empty")
         if d_total is not None and s2a is None:
-            hard("d.claims present but sum.line_2a absent")
+            # Choice 2: unfinished Summary does not block. Note only.
+            soft("d.claims present but sum.line_2a absent (comparison skipped)")
         if d_total is None and s2a is None:
             soft("D claims and sum.line_2a not present")
 

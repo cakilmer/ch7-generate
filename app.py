@@ -235,11 +235,25 @@ def generate_endpoint():
         })
 
     hard = [_scrub_ssn(p) for p in cross if not p.startswith("note:")]
+    notes = [_scrub_ssn(p) for p in cross if p.startswith("note:")]
+    # 108-only: scope cross-check failures to D (secured claims).
+    # Form 108 covers intentions for secured debts and leases.
+    # I/E/F one-sided presence must not block a 108 download.
+    # Filtered-out problems become notes so the mismatch is still visible.
+    # Full-packet and other single-form requests keep every hard problem.
+    if hard and set(requested) == {"108"}:
+        kept = []
+        for h in hard:
+            if "d.claims" in h or "sum.line_2a" in h:
+                kept.append(h)
+            else:
+                notes.append(f"note: (not blocking 108) {h}")
+        hard = kept
     if hard:
         return jsonify({
             "ok": [],
             "failed": {"packet_cross_checks": hard},
-            "notes": [_scrub_ssn(p) for p in cross if p.startswith("note:")],
+            "notes": notes,
         })
 
     results = {"ok": [], "failed": {}}
@@ -319,7 +333,8 @@ def generate_endpoint():
             except Exception as e:
                 results["failed"]["manifest"] = [_scrub_ssn(e)]
 
-        notes = [_scrub_ssn(p) for p in cross if p.startswith("note:")]
+        # notes was already built above (soft notes + any 108-filtered problems).
+        # Do not rebuild from cross alone; that drops the "(not blocking 108)" notes.
         payload = {"ok": results["ok"], "failed": results["failed"], "notes": notes}
         produced = [x for x in results["ok"] if x not in ("manifest", "cscredit")]
         if produced:
