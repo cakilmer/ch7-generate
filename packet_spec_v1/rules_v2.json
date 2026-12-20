@@ -1,1 +1,486 @@
-PLACEHOLDER_FOR_CONTENT
+{
+  "version": 2,
+  "forms": {
+    "101": {
+      "required": [
+        "meta.filing_mode",
+        "meta.planned_filing_date",
+        "meta.division",
+        "meta.case_number",
+        "meta.amended_filing",
+        "debtor.name.first",
+        "debtor.name.last",
+        "representation.status",
+        "debtor.other_names.answer",
+        "debtor.business_names.answer",
+        "debtor.ssn_or_itin_kind",
+        "debtor.ssn_or_itin_last4",
+        "debtor.eins.answer",
+        "debtor.home_address",
+        "debtor.mailing_address_different",
+        "venue.basis",
+        "fee.method",
+        "prior_cases.answer",
+        "related_cases.answer",
+        "residence.rents",
+        "sole_prop.answer",
+        "hazard.answer",
+        "counseling.status",
+        "judgments.debt_character",
+        "judgments.funds_available",
+        "preparer.paid_non_attorney"
+      ],
+      "conditional": [
+        {
+          "when": {
+            "eq": [
+              "representation.status",
+              "attorney"
+            ]
+          },
+          "require": [
+            "attorney.printed_name",
+            "attorney.firm_name",
+            "attorney.address",
+            "attorney.phone",
+            "attorney.email",
+            "attorney.bar_number",
+            "attorney.bar_state"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.other_names.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.other_names.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.business_names.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.business_names.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.eins.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.eins.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.mailing_address_different",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.mailing_address"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "representation.status",
+              "pro_se"
+            ]
+          },
+          "require": [
+            "debtor.contact_phone",
+            "debtor.cell_phone",
+            "debtor.email",
+            "pro_se.aware_serious",
+            "pro_se.aware_fraud"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "venue.basis",
+              "other_reason"
+            ]
+          },
+          "require": [
+            "venue.other_reason_text"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "prior_cases.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "prior_cases.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "related_cases.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "related_cases.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "residence.rents",
+              "yes"
+            ]
+          },
+          "require": [
+            "residence.eviction_judgment"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "sole_prop.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "sole_prop.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "hazard.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "hazard.what_hazard",
+            "hazard.why_urgent",
+            "hazard.location"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "counseling.status",
+              "received_have_certificate"
+            ]
+          },
+          "require": [
+            "counseling.certificate_date"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "judgments.debt_character.selected",
+              "16c_neither_state_type"
+            ]
+          },
+          "require": [
+            "judgments.debt_character_16c_text"
+          ]
+        }
+      ],
+      "judgments": [
+        {
+          "path": "judgments.debt_character"
+        },
+        {
+          "path": "judgments.debt_character_16c_text",
+          "when": {
+            "eq": [
+              "judgments.debt_character.selected",
+              "16c_neither_state_type"
+            ]
+          }
+        },
+        {
+          "path": "judgments.funds_available"
+        }
+      ],
+      "lists": [
+        {
+          "answer": "debtor.other_names.items",
+          "items": "debtor.other_names.items",
+          "item_fields": [
+            {
+              "path": "first"
+            },
+            {
+              "path": "middle"
+            },
+            {
+              "path": "last"
+            },
+            {
+              "path": "suffix"
+            }
+          ]
+        },
+        {
+          "answer": "debtor.business_names.items",
+          "items": "debtor.business_names.items",
+          "item_fields": [
+            {
+              "path": "name"
+            },
+            {
+              "path": "ein"
+            }
+          ]
+        },
+        {
+          "answer": "debtor.eins.items",
+          "items": "debtor.eins.items",
+          "item_fields": [
+            {
+              "path": "ein"
+            }
+          ]
+        },
+        {
+          "answer": "prior_cases.items",
+          "items": "prior_cases.items",
+          "item_fields": [
+            {
+              "path": "case_number"
+            },
+            {
+              "path": "district"
+            },
+            {
+              "path": "date_filed"
+            },
+            {
+              "path": "discharged"
+            },
+            {
+              "path": "dismissed"
+            }
+          ]
+        },
+        {
+          "answer": "related_cases.items",
+          "items": "related_cases.items",
+          "item_fields": [
+            {
+              "path": "debtor_name"
+            },
+            {
+              "path": "case_number"
+            },
+            {
+              "path": "district"
+            },
+            {
+              "path": "date_filed"
+            },
+            {
+              "path": "relationship"
+            }
+          ]
+        },
+        {
+          "answer": "sole_prop.items",
+          "items": "sole_prop.items",
+          "item_fields": [
+            {
+              "path": "name"
+            },
+            {
+              "path": "ein"
+            },
+            {
+              "path": "address"
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "when": {
+            "eq": [
+              "representation.status",
+              "attorney"
+            ]
+          },
+          "require": [
+            "attorney.printed_name",
+            "attorney.firm_name",
+            "attorney.address",
+            "attorney.phone",
+            "attorney.email",
+            "attorney.bar_number",
+            "attorney.bar_state"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.other_names.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.other_names.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.business_names.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.business_names.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.eins.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.eins.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "debtor.mailing_address_different",
+              "yes"
+            ]
+          },
+          "require": [
+            "debtor.mailing_address"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "representation.status",
+              "pro_se"
+            ]
+          },
+          "require": [
+            "debtor.contact_phone",
+            "debtor.cell_phone",
+            "debtor.email",
+            "pro_se.aware_serious",
+            "pro_se.aware_fraud"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "venue.basis",
+              "other_reason"
+            ]
+          },
+          "require": [
+            "venue.other_reason_text"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "prior_cases.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "prior_cases.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "related_cases.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "related_cases.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "residence.rents",
+              "yes"
+            ]
+          },
+          "require": [
+            "residence.eviction_judgment"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "sole_prop.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "sole_prop.items"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "hazard.answer",
+              "yes"
+            ]
+          },
+          "require": [
+            "hazard.what_hazard",
+            "hazard.why_urgent",
+            "hazard.location"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "counseling.status",
+              "received_have_certificate"
+            ]
+          },
+          "require": [
+            "counseling.certificate_date"
+          ]
+        },
+        {
+          "when": {
+            "eq": [
+              "judgments.debt_character.selected",
+              "16c_neither_state_type"
+            ]
+          },
+          "require": [
+            "judgments.debt_character_16c_text"
+          ]
+        }
+      ]
+    }
+  }
+}
