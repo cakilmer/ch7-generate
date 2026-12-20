@@ -2664,7 +2664,11 @@ def adapt_for_drawer(form, answers):
             if _k not in _KEEP:
                 # Log so a misspelled key is visible. Do not invent.
                 # Do not refuse here. The drop is already the design.
-                print(f"106Dec join dropped key not in KEEP: {_k}", file=sys.stderr)
+                # A closed stderr must not crash the join.
+                try:
+                    print(f"106Dec join dropped key not in KEEP: {_k}", file=sys.stderr)
+                except Exception:
+                    pass
                 out.pop(_k)
 
     return out
