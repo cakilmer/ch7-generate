@@ -194,6 +194,14 @@ def adapt_for_drawer(form, answers):
     # the drawer keys, flatten text_or_none objects the drawers treat as strings,
     # and drop keys the target drawer refuses. They do not invent values.
 
+    # Shell-only flags. No drawer uses them. The browser store keeps them.
+    # Name each one exactly; never drop by prefix. Do not invent.
+    # dec.paid_non_attorney exists in older fixtures, so a prefix drop
+    # is not safe.
+    SHELL_FLAGS = {"dec.reviewed"}
+    for _k in SHELL_FLAGS:
+        out.pop(_k, None)
+
     # Shared money helpers (lifted from 106EF so later forms can reuse the
     # 15-digit guard). Whole non-negative cents only, up to 15 digits
     # ($9.99 trillion). Plain numbers are dollars, same ceiling. Anything
