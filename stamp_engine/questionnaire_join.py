@@ -2042,7 +2042,9 @@ def adapt_for_drawer(form, answers):
             "yes": "funds_yes",
             "no": "funds_no",
         }
-        for _jkey in ("judgments.debt_character", "judgments.funds_available"):
+        for _jkey in ("judgments.debt_character", "judgments.funds_available",
+                      "judgments.creditors_bucket", "judgments.assets_bucket",
+                      "judgments.liabilities_bucket"):
             _val = out.get(_jkey)
             if isinstance(_val, dict) and "selected" in _val:
                 out[_jkey] = _JMAP.get(_val["selected"], _val["selected"])
