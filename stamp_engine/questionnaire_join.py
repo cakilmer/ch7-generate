@@ -15,8 +15,6 @@ Drawer-shaped answers pass through: an already-embedded party object
 is left alone, and yes/no amended values are left alone.
 """
 
-import sys
-
 # Item keys each drawer accepts. A form not listed is not stripped;
 # party_id is still resolved if it is a string.
 ITEM_KEEP = {
@@ -195,14 +193,6 @@ def adapt_for_drawer(form, answers):
     # These run after the shared translations. They rename questionnaire keys to
     # the drawer keys, flatten text_or_none objects the drawers treat as strings,
     # and drop keys the target drawer refuses. They do not invent values.
-
-    # Shell-only flags. No drawer uses them. The browser store keeps them.
-    # Name each one exactly; never drop by prefix. Do not invent.
-    # dec.paid_non_attorney exists in older fixtures, so a prefix drop
-    # is not safe.
-    SHELL_FLAGS = {"dec.reviewed"}
-    for _k in SHELL_FLAGS:
-        out.pop(_k, None)
 
     # Shared money helpers (lifted from 106EF so later forms can reuse the
     # 15-digit guard). Whole non-negative cents only, up to 15 digits
@@ -518,19 +508,6 @@ def adapt_for_drawer(form, answers):
         for _k in list(out):
             if _k in ("counseling.certificate_date",):
                 out.pop(_k)
-
-        # Drop summary totals written by the 106Sum questionnaire into the
-        # shared store (ab.line_55 real-property total, ab.line_62 personal
-        # property total, ab.line_63 combined). The A/B drawer does not use
-        # them and refuses any ab. key not in its KNOWN set. Drop them here
-        # so a download of Schedule A/B succeeds when those keys are present.
-        # Also drop the alternate spellings the 106Sum join looks for
-        # (ab.line55, ab.line62, ab.line2_total, ab.line62_total). A later
-        # path that wrote one of those would still be refused. Do not invent;
-        # only remove known summary keys.
-        for _k in ("ab.line_55", "ab.line_62", "ab.line_63",
-                   "ab.line55", "ab.line62", "ab.line2_total", "ab.line62_total"):
-            out.pop(_k, None)
 
         # Item translation. Drawer accepts only current_value, never the
         # questionnaire's value / value_portion_owned / value_entire.
@@ -912,236 +889,6 @@ def adapt_for_drawer(form, answers):
         # A present-but-unreadable sum line (junk) raises if a source exists.
         # Two source spellings that disagree with each other raise.
         # Lines 1c, total liabilities, and 9g stay computed by the drawer.
-        #
-        # Lines 9a-9f: computed here from the E/F claims, using the same
-        # Part 4 rules the E/F drawer uses. The questionnaire does not
-        # write ef.line6a etc. The E/F drawer computes them at draw time
-        # and never reads a stored total. Do not invent a total.
-        # A "can't compute" error is raised only after line 7 is settled
-        # to consumer. When line 7 is not_consumer, lines 9a-9f are not
-        # on the form and must not block the download.
-        _P_CAT = {
-            "domestic_support_obligations": "6a",
-            "domestic_support": "6a",
-            "taxes_and_certain_government_debts": "6b",
-            "taxes": "6b",
-            "death_or_injury_while_intoxicated": "6c",
-            "death_injury": "6c",
-            "other": "6d",
-        }
-        _N_CAT = {
-            "student_loans": "6f",
-            "separation_or_divorce_obligations_not_priority": "6g",
-            "separation": "6g",
-            "pension_or_profit_sharing_debts": "6h",
-            "pension": "6h",
-            "other": "6i",
-        }
-        _P_LINES = ("6a", "6b", "6c", "6d")
-        _N_LINES = ("6f", "6g", "6h", "6i")
-
-        def _yn_answer(key1, key2):
-            """'yes', 'no', or None. Both spellings present and disagree
-            raises. Not-yet-reviewed and unrecognized stay None."""
-            def _norm(v):
-                if v in ("yes", "no"):
-                    return v
-                if v is True:
-                    return "yes"
-                if v is False:
-                    return "no"
-                if isinstance(v, dict):
-                    s = v.get("selected") or v.get("status")
-                    if s in ("yes", "no"):
-                        return s
-                return None
-            a = _norm(out.get(key1))
-            b = _norm(out.get(key2))
-            if a is not None and b is not None and a != b:
-                raise ValueError(
-                    f"{key1} is {a!r} but {key2} is {b!r}. "
-                    "Refusing to generate."
-                )
-            return a if a is not None else b
-
-        def _claim_priority_total(item, idx):
-            """Priority claim total in dollars, or (None, reason).
-            Amount is priority half + nonpriority half, same as the
-            E/F drawer. Do not use total_claim alone."""
-            what = f"ef.priority_claims item {idx}"
-            # priority half: direct, then split, then cents
-            def _half(which):
-                direct = item.get(f"{which}_amount")
-                num = _money_to_number(direct)
-                if num is not None:
-                    return num
-                split = item.get("priority_split")
-                if not isinstance(split, dict):
-                    return None
-                nested = split.get(f"{which}_amount")
-                num = _money_to_number(nested)
-                if num is not None:
-                    return num
-                return _cents_to_dollars(split.get(f"{which}_cents"))
-            pa = _half("priority")
-            npa = _half("nonpriority")
-            tc = _money_to_number(item.get("total_claim"))
-            if pa is None:
-                return None, f"{what}: priority amount is missing or unreadable"
-            # A missing nonpriority half must not become $0 unless we can
-            # confirm it against total_claim. If total_claim is also
-            # unreadable, refuse. The user may not have finished the claim.
-            if npa is None and tc is None:
-                return None, (
-                    f"{what}: nonpriority amount is missing and "
-                    "total_claim cannot be read. Refusing to generate."
-                )
-            if npa is not None and tc is not None and abs((pa + npa) - tc) > 0.005:
-                return None, (
-                    f"{what}: priority + nonpriority ({pa + npa}) "
-                    f"does not equal total_claim ({tc})"
-                )
-            if npa is None and tc is not None and abs(tc - pa) > 0.005:
-                return None, (
-                    f"{what}: nonpriority amount is missing and "
-                    f"total_claim ({tc}) does not equal the priority "
-                    f"amount ({pa})"
-                )
-            # Add in whole cents, then convert once.
-            pa_cents = round(pa * 100)
-            npa_cents = round(npa * 100) if npa is not None else 0
-            return (pa_cents + npa_cents) / 100.0, None
-
-        def _claim_nonpriority_total(item, idx):
-            what = f"ef.nonpriority_claims item {idx}"
-            tc = _money_to_number(item.get("total_claim"))
-            if tc is None:
-                return None, f"{what}: total_claim is missing or unreadable"
-            return tc, None
-
-        def _part_sums(answer, claims, cat_map, lines, part_name):
-            """Return (dict of line->dollars, error) for one Part.
-            error is None on success. 'missing' means leave missing
-            (answer not settled and list absent)."""
-            if claims is not None and not isinstance(claims, list):
-                return None, f"{part_name} claims is not a list"
-            n = len(claims) if isinstance(claims, list) else None
-            if answer == "no":
-                if n and n > 0:
-                    return None, (
-                        f"{part_name} answer is no but the list has "
-                        f"{n} entries. Refusing to generate."
-                    )
-                return {k: 0.0 for k in lines}, None
-            if answer == "yes":
-                if not n:
-                    return None, (
-                        f"{part_name} answer is yes but the list is "
-                        "empty. A Yes answer needs at least one claim. "
-                        "Refusing to generate."
-                    )
-            elif answer is None:
-                if claims is None:
-                    return "missing", None
-                if n == 0:
-                    return {k: 0.0 for k in lines}, None
-                return None, (
-                    f"{part_name} has entries but the yes/no answer "
-                    "is not settled. Refusing to generate."
-                )
-            totals = {k: 0 for k in lines}  # whole cents
-            for i, item in enumerate(claims, 1):
-                if not isinstance(item, dict):
-                    return None, f"{part_name} item {i} is not an object"
-                # type: questionnaire enum or drawer claim_type
-                ctype = item.get(
-                    "priority_type" if part_name == "priority" else "nonpriority_type"
-                )
-                if ctype is None:
-                    ctype = item.get("claim_type")
-                if not isinstance(ctype, str) or ctype not in cat_map:
-                    return None, (
-                        f"{part_name} item {i}: type is missing or "
-                        f"not a known choice, got {ctype!r}"
-                    )
-                if part_name == "priority":
-                    amt, err = _claim_priority_total(item, i)
-                else:
-                    amt, err = _claim_nonpriority_total(item, i)
-                if err:
-                    return None, err
-                cents = round(amt * 100)
-                totals[cat_map[ctype]] += cents
-            return {k: totals[k] / 100.0 for k in lines}, None
-
-        _part4_status = "ok"
-        _part4_error = None
-        _part4_values = None
-        try:
-            _p_ans = _yn_answer("ef.priority.answer", "ef.line_1")
-            _n_ans = _yn_answer("ef.nonpriority.answer", "ef.line_3")
-            _p_claims = out.get("ef.priority_claims")
-            _n_claims = out.get("ef.nonpriority_claims")
-            _p_vals, _p_err = _part_sums(
-                _p_ans, _p_claims, _P_CAT, _P_LINES, "priority"
-            )
-            _n_vals, _n_err = _part_sums(
-                _n_ans, _n_claims, _N_CAT, _N_LINES, "nonpriority"
-            )
-            if _p_err or _n_err:
-                _part4_status = "error"
-                _part4_error = _p_err or _n_err
-            elif _p_vals == "missing" or _n_vals == "missing":
-                _part4_status = "missing"
-                _part4_error = (
-                    "Schedule E/F is not finished. "
-                    "Cannot compute line 9 amounts."
-                )
-            else:
-                _part4_values = dict(_p_vals)
-                _part4_values["6e"] = sum(_p_vals[k] for k in _P_LINES)
-                _part4_values.update(_n_vals)
-                _part4_values["6j"] = sum(_n_vals[k] for k in _N_LINES)
-        except ValueError as _e:
-            _part4_status = "error"
-            _part4_error = str(_e)
-
-        # Cross-check computed 6e/6j against stored totals. Do not overwrite.
-        if _part4_values is not None:
-            for _line, _keys in (
-                ("6e", ("ef.line6e", "ef.line_6e")),
-                ("6j", ("ef.line6j", "ef.line_6j")),
-            ):
-                _found = []
-                for _k in _keys:
-                    if _k in out:
-                        _n = _money_to_number(out[_k])
-                        if _n is not None:
-                            _found.append((_n, _k))
-                if not _found:
-                    continue
-                _cents = {round(n * 100) for n, _k in _found}
-                if len(_cents) > 1:
-                    _detail = ", ".join(f"{k}={n}" for n, k in _found)
-                    raise ValueError(
-                        f"ef.line{_line} sources disagree ({_detail}). "
-                        "Refusing to generate."
-                    )
-                _src_val, _src_key = _found[0]
-                _comp = _part4_values[_line]
-                if round(_comp * 100) != round(_src_val * 100):
-                    raise ValueError(
-                        f"computed ef.line{_line} ({_comp}) does not "
-                        f"match {_src_key} ({_src_val}). "
-                        "Refusing to generate."
-                    )
-
-        # Do not inject computed totals into the general copy loop.
-        # Line 9 is copied only after line 7 is settled to consumer,
-        # so a disagreement on a line that is not on the form cannot
-        # block a not_consumer download. Stored ef.line6a etc. are
-        # still checked by the general loop below.
-
         _COPY = (
             ("sum.line_1a", ("ab.line2_total", "ab.line_55", "ab.line55")),
             ("sum.line_1b", ("ab.line62_total", "ab.line_62", "ab.line62")),
@@ -1168,31 +915,7 @@ def adapt_for_drawer(form, answers):
                         found.append((n, k))
             return found
 
-        # Lines 8 and 9a-9f are only on the form when line 7 is consumer.
-        # Line 7 is not set yet, so work it out the same way the later
-        # code does: debt character maps to consumer/not_consumer; 16c
-        # or missing keeps a typed sum.line_7. Skip the compare for
-        # those lines when the filer is not_consumer, so a mismatch on
-        # a line that will never be printed cannot block the download.
-        _dc_early = out.get("judgments.debt_character")
-        _sel_early = (
-            _dc_early.get("selected") if isinstance(_dc_early, dict)
-            else (_dc_early if isinstance(_dc_early, str) else None)
-        )
-        _L7_EARLY = {
-            "16a_primarily_consumer": "consumer",
-            "16b_primarily_business": "not_consumer",
-        }
-        _l7_early = _L7_EARLY.get(_sel_early, out.get("sum.line_7"))
-        _skip_line89 = _l7_early == "not_consumer"
-        _LINE89 = {
-            "sum.line_8", "sum.line_9a", "sum.line_9b", "sum.line_9c",
-            "sum.line_9d", "sum.line_9e", "sum.line_9f",
-        }
-
         for _dst, _srcs in _COPY:
-            if _skip_line89 and _dst in _LINE89:
-                continue
             _found = _all_dollars(_srcs)
             if not _found:
                 continue
@@ -1259,83 +982,6 @@ def adapt_for_drawer(form, answers):
                     f"sum.line_7 is {_cur!r} but judgments.debt_character "
                     f"is {_selected!r}. Refusing to generate."
                 )
-
-        # Line 9 amounts are required only when line 7 is consumer.
-        # A stored 6e/6j that cannot be verified blocks line 3a for
-        # every filer, whether the Part 4 status is "error" or "missing".
-        # When line 7 is not_consumer, or not yet settled, do not block
-        # on line 9 itself. The drawer raises its own line 7 error when
-        # missing.
-        if _part4_status != "ok":
-            _stored_totals = [
-                k for k in ("ef.line6e", "ef.line_6e", "ef.line6j", "ef.line_6j")
-                if k in out
-            ]
-            if _stored_totals:
-                # Use the "verify totals" message whenever line 7 is not
-                # consumer. That covers not_consumer and also an unsettled
-                # line 7 (16c who never typed it, or no debt character).
-                # Line 9 may not be on the form in those cases, so a
-                # message about line 9 would be misleading. Only a
-                # confirmed consumer filer gets the line 9 message.
-                # An actual error (unreadable claim, bad type) keeps its
-                # specific message.
-                if (_part4_status == "missing"
-                        and out.get("sum.line_7") != "consumer"):
-                    raise ValueError(
-                        "Cannot verify Schedule E/F totals. "
-                        "Refusing to generate."
-                    )
-                raise ValueError(
-                    _part4_error or "Cannot verify Schedule E/F totals. "
-                    "Refusing to generate."
-                )
-        if out.get("sum.line_7") == "consumer":
-            if _part4_status != "ok":
-                raise ValueError(
-                    _part4_error or "Cannot compute line 9 amounts. "
-                    "Refusing to generate."
-                )
-            # Copy computed category totals. Plain wording; no internal keys.
-            _LINE9 = (
-                ("sum.line_9a", "6a"),
-                ("sum.line_9b", "6b"),
-                ("sum.line_9c", "6c"),
-                ("sum.line_9d", "6f"),
-                ("sum.line_9e", "6g"),
-                ("sum.line_9f", "6h"),
-            )
-            for _dst, _line in _LINE9:
-                _comp = _part4_values[_line]
-                if _dst in _SUM_BAD:
-                    raise ValueError(
-                        f"{_dst} is present but not a readable amount, and "
-                        f"the amount computed from Schedule E/F claims is "
-                        f"{_comp}. Refusing to generate."
-                    )
-                if _dst not in out:
-                    out[_dst] = _comp
-                    continue
-                _own = _money_to_number(out[_dst])
-                if _own is None:
-                    raise ValueError(
-                        f"{_dst} is present but not a readable amount. "
-                        "Refusing to generate."
-                    )
-                if round(_own * 100) != round(_comp * 100):
-                    raise ValueError(
-                        f"{_dst} ({_own}) does not match the amount "
-                        f"computed from Schedule E/F claims ({_comp}). "
-                        "Refusing to generate."
-                    )
-        elif out.get("sum.line_7") == "not_consumer":
-            # Lines 8 and 9a-9f are only on the form when line 7 is
-            # consumer. The drawer already leaves them blank. Drop any
-            # copied or typed values so the answers match the form.
-            for _k in ("sum.line_8", "sum.line_9a", "sum.line_9b",
-                       "sum.line_9c", "sum.line_9d", "sum.line_9e",
-                       "sum.line_9f"):
-                out.pop(_k, None)
 
         # Drawer reads meta.amended ('yes'/'no'). Shared code already
         # translated meta.amended_filing original|amended -> no|yes.
@@ -2042,7 +1688,9 @@ def adapt_for_drawer(form, answers):
             "yes": "funds_yes",
             "no": "funds_no",
         }
-        for _jkey in ("judgments.debt_character", "judgments.funds_available"):
+        for _jkey in ("judgments.debt_character", "judgments.funds_available",
+                      "judgments.creditors_bucket", "judgments.assets_bucket",
+                      "judgments.liabilities_bucket"):
             _val = out.get(_jkey)
             if isinstance(_val, dict) and "selected" in _val:
                 out[_jkey] = _JMAP.get(_val["selected"], _val["selected"])
@@ -2184,110 +1832,6 @@ def adapt_for_drawer(form, answers):
         for _k in _MONEY_KEYS:
             _ALLOWED.add(f"cmi.debtor.{_k}")
         _ALLOWED.add("cmi.debtor.other_sources")
-        # Translate questionnaire marital facts to the three values the
-        # 122A-1 drawer expects. The questionnaire stores married / not_married.
-        # The drawer expects not_married / married_joint / married_not_filing.
-        # This app is single-debtor only (no second debtor on the petition),
-        # so married_joint is never produced. include_spouse_income is set
-        # only when the status is settled. Missing or blank status drops
-        # the flag (and the status itself). An unrecognized status raises.
-        # A stored flag that disagrees with a settled status raises.
-        # Already-translated drawer values pass through so a second run
-        # does not raise, but an unrecognized flag on those values raises.
-        _ms = out.get("household.marital_status")
-        if isinstance(_ms, str):
-            _ms = _ms.strip()
-            if _ms:
-                out["household.marital_status"] = _ms
-        def _is_definite_false(v):
-            return v in (False, "false", "False", "no", "No", "NO")
-        # Already-translated drawer values pass through (adapter may run twice).
-        # married_joint is never produced by this single-debtor app, so a
-        # stored married_joint raises. An unrecognized flag on a
-        # married_not_filing value raises.
-        if _ms == "married_joint":
-            raise ValueError(
-                "household.marital_status married_joint is not produced "
-                "by this single-debtor app. Refusing."
-            )
-        if _ms == "married_not_filing":
-            _stored = out.get("household.include_spouse_income")
-            if _stored is not None and not _is_spouse_include(_stored) and not _is_definite_false(_stored):
-                raise ValueError(
-                    f"household.include_spouse_income {_stored!r} is not "
-                    "a recognized true or false value. Refusing."
-                )
-        elif _ms in ("", None):
-            # Missing or blank: drop the status and any stored flag so
-            # nothing about the spouse is supplied unless the status is settled.
-            out.pop("household.marital_status", None)
-            out.pop("household.include_spouse_income", None)
-        elif _ms == "not_married":
-            _stored = out.get("household.include_spouse_income")
-            if _stored is not None and not _is_definite_false(_stored):
-                if _is_spouse_include(_stored):
-                    raise ValueError(
-                        "household.marital_status is not_married but "
-                        "household.include_spouse_income is true. "
-                        "Column A only cannot include a spouse. Refusing."
-                    )
-                raise ValueError(
-                    f"household.include_spouse_income {_stored!r} is not "
-                    "a recognized true or false value. Refusing."
-                )
-            out["household.marital_status"] = "not_married"
-            out["household.include_spouse_income"] = False
-        elif _ms == "married":
-            _arr = out.get("household.spouse_arrangement")
-            if isinstance(_arr, str):
-                _arr = _arr.strip()
-            _stored = out.get("household.include_spouse_income")
-            if _arr == "same_household_not_legally_separated":
-                if _stored is not None and not _is_spouse_include(_stored):
-                    if _is_definite_false(_stored):
-                        raise ValueError(
-                            "household.spouse_arrangement is same household "
-                            "but household.include_spouse_income is false. "
-                            "Same household must include spouse income. Refusing."
-                        )
-                    raise ValueError(
-                        f"household.include_spouse_income {_stored!r} is not "
-                        "a recognized true or false value. Refusing."
-                    )
-                out["household.marital_status"] = "married_not_filing"
-                out["household.include_spouse_income"] = True
-            elif _arr == "living_separately_or_legally_separated":
-                if _stored is not None and not _is_definite_false(_stored):
-                    if _is_spouse_include(_stored):
-                        raise ValueError(
-                            "household.spouse_arrangement is living apart "
-                            "but household.include_spouse_income is true. "
-                            "Living apart does not include spouse income. Refusing."
-                        )
-                    raise ValueError(
-                        f"household.include_spouse_income {_stored!r} is not "
-                        "a recognized true or false value. Refusing."
-                    )
-                out["household.marital_status"] = "married_not_filing"
-                out["household.include_spouse_income"] = False
-            else:
-                # Arrangement missing or unrecognized. Raise if a flag
-                # is stored; otherwise drop it so nothing about the
-                # spouse is supplied.
-                _stored = out.get("household.include_spouse_income")
-                if _stored is not None:
-                    raise ValueError(
-                        "household.marital_status is married but "
-                        "household.spouse_arrangement is missing or "
-                        "unrecognized, and a spouse-income flag is stored. "
-                        "Refusing."
-                    )
-                out.pop("household.include_spouse_income", None)
-        else:
-            raise ValueError(
-                f"household.marital_status {_ms!r} is not a value "
-                "this form recognizes (married or not_married). Refusing."
-            )
         _include_spouse = _is_spouse_include(out.get("household.include_spouse_income"))
         if _include_spouse:
             for _k in _MONEY_KEYS:
@@ -2662,13 +2206,6 @@ def adapt_for_drawer(form, answers):
         }
         for _k in list(out):
             if _k not in _KEEP:
-                # Log so a misspelled key is visible. Do not invent.
-                # Do not refuse here. The drop is already the design.
-                # A closed stderr must not crash the join.
-                try:
-                    print(f"106Dec join dropped key not in KEEP: {_k}", file=sys.stderr)
-                except Exception:
-                    pass
                 out.pop(_k)
 
     return out
