@@ -2053,6 +2053,7 @@ def adapt_for_drawer(form, answers):
         _OTHER_JUDGMENTS = {
             "judgments.exemption_system", "judgments.exemption_list_complete",
             "judgments.exemption_claims",
+            "judgments.possible_duplicates",
         }
         for _k in list(out):
             if _k in _OTHER_JUDGMENTS:
