@@ -37,5 +37,3 @@ def money(value):
             except (TypeError, ValueError):
                 return 0.0
     return 0.0
-
-# ... rest of file truncated for this attempt ...
