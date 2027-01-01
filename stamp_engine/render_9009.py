@@ -6445,9 +6445,10 @@ def draw_form_101(c, answers):
       debtor.ssn_or_itin_last4         exactly 4 digits (text). Never a full number.
       debtor.eins.answer               'no' / 'yes'
       debtor.eins.items                yes only: 1-2 of {ein}, written NN-NNNNNNN
-      debtor.home_address              {street, city, state, zip}
+      debtor.home_address              {street, city, state, zip, optional county}. Street required.
       debtor.mailing_address_different 'no' / 'yes'
-      debtor.mailing_address           yes only: {street, city, state, zip}
+      debtor.mailing_address           yes only: {street, city, state, zip, optional po_box}.
+                                       Street required unless po_box is present. One of the two is required.
       venue.basis                      venue_d1_180_days
       fee.method                       fee_full / fee_installments / fee_waiver
       prior_cases.answer               'no' / 'yes'
@@ -6685,14 +6686,26 @@ def draw_form_101(c, answers):
         if key in answers:
             raise ValueError(f"{key} is given but {because}. Nothing may be written there. Refusing to generate.")
 
-    def address(key, what):
+    def address(key, what, optional=()):
         v = answers.get(key)
         if not isinstance(v, dict):
             raise ValueError(f"Missing required answer: {key} (an object with street, city, state, zip)")
-        extra = set(v) - {"street", "city", "state", "zip"}
+        # Optional parts are named per call. County only on the home address.
+        # P.O. Box only on the mailing address. Other addresses refuse both.
+        # A mailing address may be a P.O. Box with no street. One of the two is required.
+        # Absent optional parts stay blank. Do not invent.
+        allowed = {"street", "city", "state", "zip"} | set(optional)
+        extra = set(v) - allowed
         if extra:
-            raise ValueError(f"{key} has parts {sorted(extra)}; only street, city, state, zip are used. Refusing to generate.")
-        return {p: words(v.get(p), f"{key}.{p}") for p in ("street", "city", "state", "zip")}
+            raise ValueError(f"{key} has parts {sorted(extra)}; only {', '.join(('street', 'city', 'state', 'zip') + tuple(optional))} are used. Refusing to generate.")
+        has_box = "po_box" in optional and bool(str(v.get("po_box") or "").strip())
+        out = {p: words(v.get(p), f"{key}.{p}", required=not (p == "street" and has_box))
+               for p in ("street", "city", "state", "zip")}
+        for opt in optional:
+            raw = v.get(opt)
+            if raw is not None and str(raw).strip():
+                out[opt] = words(raw, f"{key}.{opt}")
+        return out
 
     def entries(ans_key, items_key, limit, fields, required_fields):
         """A conditional list: absent when its answer is no; 1..limit objects when yes."""
@@ -6754,9 +6767,9 @@ def draw_form_101(c, answers):
         raise ValueError("debtor.ssn_or_itin_last4 must be exactly 4 digits, written as text. Line 3 shows only "
                          "the last 4 digits; never a full number. Refusing to generate.")
 
-    home = address("debtor.home_address", "home address")
+    home = address("debtor.home_address", "home address", ("county",))
     if pick("debtor.mailing_address_different", ("no", "yes")) == "yes":
-        mail = address("debtor.mailing_address", "mailing address")
+        mail = address("debtor.mailing_address", "mailing address", ("po_box",))
     else:
         absent("debtor.mailing_address", "debtor.mailing_address_different is 'no'")
         mail = None
@@ -6883,9 +6896,17 @@ def draw_form_101(c, answers):
         setv("line4", "d1", n, e["ein"])
     for i, p in enumerate(("street", "city", "state", "zip")):
         setv("line5", "d1", i, home[p])
+    # County blank on the official form. Prints only when the answer carries it.
+    if home.get("county"):
+        setv("line5", "d1", 4, home["county"])
     if mail:
         for i, p in ((6, "street"), (8, "city"), (9, "state"), (10, "zip")):
             setv("line5", "d1", i, mail[p])
+        # P.O. Box blank. Prints only when the answer carries a separate po_box.
+        # A box number typed as the street still prints on Number Street; this
+        # blank stays empty unless the answer has an explicit po_box part.
+        if mail.get("po_box"):
+            setv("line5", "d1", 7, mail["po_box"])
     for n, e in enumerate(prior[1] if prior else []):
         for i, f in enumerate(p9):
             setv("line9", "main", 2 + 4 * n + i, e[f])

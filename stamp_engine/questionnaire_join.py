@@ -2003,13 +2003,22 @@ def adapt_for_drawer(form, answers):
                 _line2 = _addr.get("line2") or _addr.get("street2") or ""
                 if _line2:
                     _street = f"{_street} {_line2}".strip() if _street else _line2
-                # Keep only the four parts the drawer accepts.
-                out[_ak] = {
+                # Keep the four required parts. Pass optional county and po_box
+                # when the answer carries them so Form 101 line 5 blanks print.
+                # Absent stays absent. Do not invent.
+                _kept = {
                     "street": _street,
                     "city": _addr.get("city") or "",
                     "state": _addr.get("state") or "",
                     "zip": _addr.get("zip") or "",
                 }
+                _county = _addr.get("county")
+                if _county is not None and str(_county).strip():
+                    _kept["county"] = str(_county).strip()
+                _pobox = _addr.get("po_box") or _addr.get("pobox")
+                if _pobox is not None and str(_pobox).strip():
+                    _kept["po_box"] = str(_pobox).strip()
+                out[_ak] = _kept
         # Questionnaire venue.basis uses lived_here_longest_last_180_days / other_reason.
         # Map the 180-days case. Leave other_reason unmapped (same as 16c): the drawer
         # refuses venue_d1_other because the closed spec has no key for the explanation.
@@ -2048,7 +2057,7 @@ def adapt_for_drawer(form, answers):
             _val = out.get(_jkey)
             if isinstance(_val, dict) and "selected" in _val:
                 out[_jkey] = _JMAP.get(_val["selected"], _val["selected"])
-        # Known other-form judgment keys (Schedule C). A typo of a 101
+        # Known other-form judgment keys. A typo of a 101
         # judgment key (judgments.debt_charcter) is left for the drawer.
         _OTHER_JUDGMENTS = {
             "judgments.exemption_system", "judgments.exemption_list_complete",
