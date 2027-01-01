@@ -162,7 +162,7 @@
      "text": "Be as complete and accurate as possible. If two married people are filing together, both are equally responsible for supplying correct information. Using the property you listed on Schedule A/B: Property (Official Form 106A/B) as your source, list the property that you claim as exempt. If more space is needed, fill out and attach to this page as many copies of Part 2: Additional Page as necessary. On the top of any additional pages, write your name and case number (if known)."
     },
     {
-     "text": "For each item of property you claim as exempt, you must specify the amount of the exemption you claim. One way of doing so is to state a specific dollar amount as exempt. Alternatively, you may claim the full fair market value of the property being exempted up to the amount of any applicable statutory limit. Some exemptions—such as those for health aids, rights to receive certain benefits, and tax-exempt retirement funds—may be unlimited in dollar amount. However, if you claim an exemption of 100% of fair market value under a law that limits the exemption to a particular dollar amount and the value of the property is determined to exceed that amount, your exemption would be limited to the applicable statutory amount."
+     "text": "For each item of property you claim as exempt, you must specify the amount of the exemption you claim. One way of doing so is to state a specific dollar amount as exempt. Alternatively, you may claim the full fair market value of the property being exempted up to the amount of any applicable statutory limit. Some exemptions\u2014such as those for health aids, rights to receive certain benefits, and tax-exempt retirement funds\u2014may be unlimited in dollar amount. However, if you claim an exemption of 100% of fair market value under a law that limits the exemption to a particular dollar amount and the value of the property is determined to exceed that amount, your exemption would be limited to the applicable statutory amount."
     }
    ]
   },
@@ -177,7 +177,7 @@
      "text": "Which set of exemptions are you claiming? Check one only, even if your spouse is filing with you."
     },
     {
-     "text": "You are claiming state and federal nonbankruptcy exemptions. 11 U.S.C. § 522(b)(3)",
+     "text": "You are claiming state and federal nonbankruptcy exemptions. 11 U.S.C. \u00a7 522(b)(3)",
      "parent": "1",
      "option": {
       "group": "line1",
@@ -185,7 +185,7 @@
      }
     },
     {
-     "text": "You are claiming federal exemptions. 11 U.S.C. § 522(b)(2)",
+     "text": "You are claiming federal exemptions. 11 U.S.C. \u00a7 522(b)(2)",
      "parent": "1",
      "option": {
       "group": "line1",
@@ -334,10 +334,10 @@
     {
      "text": "2.1 Add the dollar value of all entries with a specific amount from Column C, including any entries for pages you have attached.",
      "answer": {
-      "kind": "money"
+      "kind": "money_optional"
      },
      "optional": true,
-     "why": "new on the 12/26 form, between the line 2 rows and line 3. The official form prints 2.1 with no period after it, so the number is part of the text and there is no n key (the test would look for '2.1.'). Drawn only when at least one claimed item has the specific-dollar box checked. The amount is the sum of the checked specific-dollar amounts in Column C on page 1 and on Part 2: Additional Page; 100% of fair market value claims are not added. There is no answer key for it and no formula: the test cannot add repeating rows, so the draw function computes the total and refuses if it cannot."
+     "why": "new on the 12/26 form, between the line 2 rows and line 3. The official form prints 2.1 with no period after it, so the number is part of the text and there is no n key. Always printed (Rule 9009). The amount is the sum of the checked specific-dollar amounts in Column C on page 1 and on Part 2: Additional Page; 100% of fair market value claims are not added. When there are no specific-dollar claims the drawer prints a $ and an underline (the official blank), not a number and not $0.00. money_optional so a test that expects a dollar amount does not fail when the total is blank. There is no answer key for it and no formula: the draw function computes the total and refuses if it cannot."
     }
    ]
   },

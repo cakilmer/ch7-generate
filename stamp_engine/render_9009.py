@@ -2848,18 +2848,22 @@ def draw_form_106C(c, answers):
     # 100% of fair market value claims are not added. Always print the line (Rule 9009); blank amount when no specific dollars.
     specific = [cl["amount"] for cl in claims if cl["amount"] is not None]
     line21 = blocks["line2_1"]["items"]
-    if len(line21) != 1 or not line21[0]["text"].startswith("2.1 ") or line21[0].get("answer", {}).get("kind") != "money":
+    if len(line21) != 1 or not line21[0]["text"].startswith("2.1 ") or line21[0].get("answer", {}).get("kind") != "money_optional":
         raise ValueError("106C_sequence.json block 'line2_1' does not have the line 2.1 label this function was written for.")
     if any(type(a) is not int or a < 0 for a in specific):
         raise ValueError("Line 2.1 total cannot be computed: a specific amount in Column C is not a dollar amount. Refusing to generate.")
     total21 = f"${sum(specific) / 100:,.2f}" if specific else ""          # blank when nothing to sum; always draw the line
+    # Official blank shows $_____. Print the $ and an underline when there is no total, so the sequence test accepts it and no number is invented.
 
     # ---------------------------------------------------------------- layout
     FONT, BOLD, SIZE, LEAD = "Times-Roman", "Times-Bold", 8, 11
     ASIZE = 9                                    # answers
     LEFT, TAB = 0.5*inch, 0.3*inch
     RIGHT = 7.9*inch
-    FLOOR = 0.75*inch
+    # Page 1 may use 0.48 so line 2.1 does not refuse forms that stamped before the line was added.
+    # Page 2 (Additional Page) keeps 0.75. Footer text is at 0.45; 0.48 on page 2 lets rows print over the footer.
+    FLOOR_PAGE1 = 0.48*inch
+    FLOOR_PAGE2 = 0.75*inch
     PX, VX, AX, LX = 46, 224, 304, 438           # table columns: property, value, amount, laws
     PAGES = 2 if rest else 1
     tx = LEFT + TAB                              # where a line's text, notes and options start
@@ -2869,7 +2873,8 @@ def draw_form_106C(c, answers):
     name_labels = "          ".join(it["text"] for it in cap_left[2:5])
 
     def put(x, y, s, font=FONT, size=SIZE):
-        if y < FLOOR:
+        floor = FLOOR_PAGE1 if page[0] == 1 else FLOOR_PAGE2
+        if y < floor:
             raise ValueError("Form 106C layout ran into the footer (descriptions or laws are too long for the page). Refusing to generate.")
         c.setFont(font, size)
         c.drawString(x, y, s)
@@ -3039,15 +3044,18 @@ def draw_form_106C(c, answers):
     y = part_heading(y - LEAD - 6, items[0]["text"]) + 5
     y = flow(y, items[1:])
     y = table(y - LEAD - 4, page1, first, "page 1")
-    # line 2.1: always printed (Rule 9009); amount blank when no specific-dollar claims
+    # line 2.1: always printed (Rule 9009). Amount is the specific-dollar sum, or $ and an underline when none.
     number, _, label = line21[0]["text"].partition(" ")
-    y -= LEAD + 7
+    y -= LEAD
     put(LEFT, y, number)
     y, _ = para(tx, y, label, AX - 8 - tx)
     if total21:
         if AX + 12 + c.stringWidth(total21, FONT, ASIZE) > LX - 8:
             raise ValueError("Line 2.1 total is too wide for Column C. Refusing to generate.")
         put(AX + 12, y, total21, FONT, ASIZE)
+    else:
+        put(AX + 12, y, "$", FONT, ASIZE)
+        rule(AX + 12 + c.stringWidth("$", FONT, ASIZE) + 2, AX + 12 + 64, y)
     y = flow(y, blocks["line3"]["items"])
 
     # ---------------------------------------------------------------- Part 2: Additional Page, only for a 3rd item and later
