@@ -1,1 +1,21 @@
-FULL_CONTENT_HERE
+{
+ "form": "106C",
+ "source": "form_106C_official_1226.pdf (Official Form 106C, 12/26)",
+ "footer": {
+  "form_label": "Official Form 106C",
+  "title": "Schedule C: The Property You Claim as Exempt",
+  "page_format": "page {n} of {total}"
+ },
+ "groups": {
+  "caption": {
+   "rule": "any",
+   "why": "amended box; not checked on an original chapter 7 filing"
+  },
+  "line1": {
+   "rule": "exactly_one",
+   "why": "line 1; check one only, even if your spouse is filing with you"
+  }
+ },
+ "formulas": [],
+ "blocks": []
+}
