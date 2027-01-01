@@ -1,6 +1,6 @@
 {
  "form": "101",
- "source": "official_text/101.txt (Official Form 101, 06/24)",
+ "source": "official_text/101.txt (Official Form 101, 12/26)",
  "footer": {
   "form_label": "Official Form 101",
   "title": "Voluntary Petition for Individuals Filing for Bankruptcy",
@@ -210,10 +210,10 @@
      "text": "Voluntary Petition for Individuals Filing for Bankruptcy"
     },
     {
-     "text": "06/24"
+     "text": "12/26"
     },
     {
-     "text": "The bankruptcy forms use you and Debtor 1 to refer to a debtor filing alone. A married couple may file a bankruptcy case together-called a joint case-and in joint cases, these forms use you to ask for information from both debtors. For example, if a form asks, “Do you own a car,” the answer would be yes if either debtor owns a car. When information is needed about the spouses separately, the form uses Debtor 1 and Debtor 2 to distinguish between them. In joint cases, one of the spouses must report information as Debtor 1 and the other as Debtor 2. The same person must be Debtor 1 in all of the forms.",
+     "text": "The bankruptcy forms use you and Debtor 1 to refer to a debtor filing alone. A married couple may file a bankruptcy case together-called a joint case-and in joint cases, these forms use you to ask for information from both debtors. For example, if a form asks, \u201cDo you own a car,\u201d the answer would be yes if either debtor owns a car. When information is needed about the spouses separately, the form uses Debtor 1 and Debtor 2 to distinguish between them. In joint cases, one of the spouses must report information as Debtor 1 and the other as Debtor 2. The same person must be Debtor 1 in all of the forms.",
      "why": "the two official em dashes (U+2014, around \"called a joint case\") are drawn as plain hyphens per the closed decision, with no spaces added. Curly double quotes (U+201C/U+201D) copied as written."
     },
     {
@@ -254,7 +254,7 @@
       "text": "Your full name"
      },
      {
-      "text": "Write the name that is on your government-issued picture identification (for example, your driver’s license or passport).",
+      "text": "Write the name that is on your government-issued picture identification (for example, your driver\u2019s license or passport).",
       "why": "official right single quote (U+2019) copied as written."
      },
      {
@@ -485,7 +485,10 @@
     "label": [
      {
       "n": "4",
-      "text": "Your Employer Identification Number (EIN), if any."
+      "text": "EIN (Employer Identification Number) issued to you, if any."
+     },
+     {
+      "text": "Do NOT list the EIN of any separate legal entity, such as your employer, a corporation, a partnership, or an LLC, that is not filing this petition."
      }
     ],
     "d1": [
@@ -625,7 +628,7 @@
       "why": "Debtor 2 column; no Debtor 2 answer key exists; solo filing; drawn blank (any word here fails as X)."
      },
      {
-      "text": "If Debtor 2’s mailing address is different from yours, fill it in here. Note that the court will send any notices to this mailing address.",
+      "text": "If Debtor 2\u2019s mailing address is different from yours, fill it in here. Note that the court will send any notices to this mailing address.",
       "why": "official right single quote (U+2019) copied as written."
      },
      {
@@ -673,7 +676,7 @@
       "why": "venue.basis = venue_d1_180_days."
      },
      {
-      "text": "I have another reason. Explain. (See 28 U.S.C. § 1408.)",
+      "text": "I have another reason. Explain. (See 28 U.S.C. \u00a7 1408.)",
       "option": {
        "group": "venue_d1",
        "id": "venue_d1_other"
@@ -698,7 +701,7 @@
       "why": "Debtor 2 column; no Debtor 2 key; box drawn empty."
      },
      {
-      "text": "I have another reason. Explain. (See 28 U.S.C. § 1408.)",
+      "text": "I have another reason. Explain. (See 28 U.S.C. \u00a7 1408.)",
       "option": {
        "group": "venue_d2",
        "id": "venue_d2_other"
@@ -728,7 +731,7 @@
     ],
     "main": [
      {
-      "text": "Check one. (For a brief description of each, see Notice Required by 11 U.S.C. § 342(b) for Individuals Filing for Bankruptcy (Form 2010)). Also, go to the top of page 1 and check the appropriate box.",
+      "text": "Check one. (For a brief description of each, see Notice Required by 11 U.S.C. \u00a7 342(b) for Individuals Filing for Bankruptcy (Form 2010)). Also, go to the top of page 1 and check the appropriate box.",
       "why": "\"page 1\" here is official text, not a footer."
      },
      {
@@ -777,7 +780,7 @@
     ],
     "main": [
      {
-      "text": "I will pay the entire fee when I file my petition. Please check with the clerk’s office in your local court for more details about how you may pay. Typically, if you are paying the fee yourself, you may pay with cash, cashier’s check, or money order. If your attorney is submitting your payment on your behalf, your attorney may pay with a credit card or check with a pre-printed address.",
+      "text": "I will pay the entire fee when I file my petition. Please check with the clerk\u2019s office in your local court for more details about how you may pay. Typically, if you are paying the fee yourself, you may pay with cash, cashier\u2019s check, or money order. If your attorney is submitting your payment on your behalf, your attorney may pay with a credit card or check with a pre-printed address.",
       "option": {
        "group": "fee",
        "id": "fee_full"
@@ -1166,7 +1169,7 @@
       "text": "Check the appropriate box to describe your business:"
      },
      {
-      "text": "Health Care Business (as defined in 11 U.S.C. § 101(27A))",
+      "text": "Health Care Business (as defined in 11 U.S.C. \u00a7 101(27A))",
       "option": {
        "group": "sole_prop_type",
        "id": "biz_health_care"
@@ -1174,7 +1177,7 @@
       "why": "business type of sole_prop.items[0]; box value is this id."
      },
      {
-      "text": "Single Asset Real Estate (as defined in 11 U.S.C. § 101(51B))",
+      "text": "Single Asset Real Estate (as defined in 11 U.S.C. \u00a7 101(51B))",
       "option": {
        "group": "sole_prop_type",
        "id": "biz_single_asset_real_estate"
@@ -1182,7 +1185,7 @@
       "why": "business type of sole_prop.items[0]."
      },
      {
-      "text": "Stockbroker (as defined in 11 U.S.C. § 101(53A))",
+      "text": "Stockbroker (as defined in 11 U.S.C. \u00a7 101(53A))",
       "option": {
        "group": "sole_prop_type",
        "id": "biz_stockbroker"
@@ -1190,7 +1193,7 @@
       "why": "business type of sole_prop.items[0]."
      },
      {
-      "text": "Commodity Broker (as defined in 11 U.S.C. § 101(6))",
+      "text": "Commodity Broker (as defined in 11 U.S.C. \u00a7 101(6))",
       "option": {
        "group": "sole_prop_type",
        "id": "biz_commodity_broker"
@@ -1215,15 +1218,15 @@
     "label": [
      {
       "n": "13",
-      "text": "Are you filing under Chapter 11 of the Bankruptcy Code, and are you a small business debtor?"
+      "text": "Are you filing under Chapter 11 of the Bankruptcy Code, and are you a small business debtor or a debtor as defined by 11 U.S.C. \u00a71182(1)?"
      },
      {
-      "text": "For a definition of small business debtor, see 11 U.S.C. § 101(51D)."
+      "text": "For a definition of small business debtor, see 11 U.S.C. \u00a7 101(51D)."
      }
     ],
     "main": [
      {
-      "text": "If you are filing under Chapter 11, the court must know whether you are a small business debtor so that it can set appropriate deadlines. If you indicate that you are a small business debtor, you must attach your most recent balance sheet, statement of operations, cash-flow statement, and federal income tax return or if any of these documents do not exist, follow the procedure in 11 U.S.C. § 1116(1)(B)."
+      "text": "If you are filing under Chapter 11, the court must know whether you are a small business debtor or a debtor choosing to proceed under Subchapter V so that it can set appropriate deadlines. If you indicate that you are a small business debtor or you are choosing to proceed under Subchapter V, you must attach your most recent balance sheet, statement of operations, cash-flow statement, and federal income tax return or if any of these documents do not exist, follow the procedure in 11 U.S.C. \u00a7 1116(1)(B)."
      },
      {
       "text": "No. I am not filing under Chapter 11.",
@@ -1250,7 +1253,7 @@
       "why": "Chapter 11 only; no key; refuse."
      },
      {
-      "text": "Yes. I am filing under Chapter 11, I am a small business debtor according to the definition in the Bankruptcy Code, and I choose to proceed under Subchapter V of Chapter 11.",
+      "text": "Yes. I am filing under Chapter 11, I am a debtor according to the definition in \u00a7 1182(1) of the Bankruptcy Code, and I choose to proceed under Subchapter V of Chapter 11.",
       "option": {
        "group": "small_business",
        "id": "sb_small_subv"
@@ -1600,7 +1603,7 @@
     "main": [
      {
       "n": "16a",
-      "text": "Are your debts primarily consumer debts? Consumer debts are defined in 11 U.S.C. § 101(8) as “incurred by an individual primarily for a personal, family, or household purpose.”",
+      "text": "Are your debts primarily consumer debts? Consumer debts are defined in 11 U.S.C. \u00a7 101(8) as \u201cincurred by an individual primarily for a personal, family, or household purpose.\u201d",
       "why": "curly double quotes (U+201C/U+201D) copied as written."
      },
      {
@@ -2052,14 +2055,14 @@
       "why": "\"11,12,\" (no space) copied as written."
      },
      {
-      "text": "If no attorney represents me and I did not pay or agree to pay someone who is not an attorney to help me fill out this document, I have obtained and read the notice required by 11 U.S.C. § 342(b)."
+      "text": "If no attorney represents me and I did not pay or agree to pay someone who is not an attorney to help me fill out this document, I have obtained and read the notice required by 11 U.S.C. \u00a7 342(b)."
      },
      {
       "text": "I request relief in accordance with the chapter of title 11, United States Code, specified in this petition."
      },
      {
-      "text": "I understand making a false statement, concealing property, or obtaining money or property by fraud in connection with a bankruptcy case can result in fines up to $250,000, or imprisonment for up to 20 years, or both. 18 U.S.C. §§ 152, 1341, 1519, and 3571.",
-      "why": "copied as written, including \"§§\". \"$250,000,\" is official text, not an answer."
+      "text": "I understand making a false statement, concealing property, or obtaining money or property by fraud in connection with a bankruptcy case can result in fines up to $250,000, or imprisonment for up to 20 years, or both. 18 U.S.C. \u00a7\u00a7 152, 1341, 1519, and 3571.",
+      "why": "copied as written, including \"\u00a7\u00a7\". \"$250,000,\" is official text, not an answer."
      }
     ]
    }
@@ -2113,7 +2116,7 @@
     ],
     "main": [
      {
-      "text": "I, the attorney for the debtor(s) named in this petition, declare that I have informed the debtor(s) about eligibility to proceed under Chapter 7, 11, 12, or 13 of title 11, United States Code, and have explained the relief available under each chapter for which the person is eligible. I also certify that I have delivered to the debtor(s) the notice required by 11 U.S.C. § 342(b) and, in a case in which § 707(b)(4)(D) applies, certify that I have no knowledge after an inquiry that the information in the schedules filed with the petition is incorrect.",
+      "text": "I, the attorney for the debtor(s) named in this petition, declare that I have informed the debtor(s) about eligibility to proceed under Chapter 7, 11, 12, or 13 of title 11, United States Code, and have explained the relief available under each chapter for which the person is eligible. I also certify that I have delivered to the debtor(s) the notice required by 11 U.S.C. \u00a7 342(b) and, in a case in which \u00a7 707(b)(4)(D) applies, certify that I have no knowledge after an inquiry that the information in the schedules filed with the petition is incorrect.",
       "optional": true
      }
     ]
@@ -2336,7 +2339,7 @@
       "optional": true
      },
      {
-      "text": "Attach Bankruptcy Petition Preparer’s Notice, Declaration, and Signature (Official Form 119).",
+      "text": "Attach Bankruptcy Petition Preparer\u2019s Notice, Declaration, and Signature (Official Form 119).",
       "why": "on the row after the blank in 101.txt. U+2019 copied as written. Form 119 is the human's to file.",
       "optional": true
      },

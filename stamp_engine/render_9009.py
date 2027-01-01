@@ -198,7 +198,7 @@ def draw_caption_101(c, answers):
     c.setFont("Times-Bold", 10)
     c.drawString(0.5*inch, 7.9*inch, "Voluntary Petition for Individuals Filing for Bankruptcy")
     c.setFont("Times-Roman", 8)
-    c.drawRightString(7.9*inch, 7.9*inch, "06/24")
+    c.drawRightString(7.9*inch, 7.9*inch, "12/26")
     return 7.5*inch
 
 
@@ -333,7 +333,7 @@ def draw_form_101_page1(c, answers):
     c.drawString(0.75*inch, 9.9*inch, f"{district} District of {state}")
     c.drawString(0.75*inch, 9.5*inch, "Official Form 101")
     c.drawString(0.75*inch, 9.3*inch, "Voluntary Petition for Individuals Filing for Bankruptcy")
-    c.drawRightString(7.75*inch, 9.3*inch, "06/24")
+    c.drawRightString(7.75*inch, 9.3*inch, "12/26")
     y = guard_block(c, answers, y, "101")
     c.drawString(0.75*inch, 8.8*inch, "Part 1: Identify Yourself")
     # Debtor 1 name from answers (example keys; real mapping later)
@@ -7236,6 +7236,11 @@ def draw_form_101(c, answers):
         LDM_LOW = dict(LDM, d2=(D2X, DW2, -(LEAD + GAP)))
         side("line2", LDM_LOW)
         side("line3", LDM)
+        # Keep page2_about with line4 (do not leave the About heading stranded)
+        def _line4_drop(yy):
+            return min(run(B["line4"][cn], x, w, yy + (xw[2] if len(xw) > 2 else 0), what="line4")
+                       for cn, xw in LDM_LOW.items() for x, w in [xw[:2]])
+        ensure((2 * LEAD + 6) + measure(_line4_drop) + LEAD + 8)
         about("page2_about")
         side("line4", LDM_LOW)
         side("line5", LDM)
@@ -7256,6 +7261,12 @@ def draw_form_101(c, answers):
              inds={"main": {2: 12, 3: 12, 7: 12, "biz_health_care": 12, "biz_single_asset_real_estate": 12,
                             "biz_stockbroker": 12, "biz_commodity_broker": 12, "biz_none": 12}})
         side("line13", LM)
+        # Keep part4 heading with line14
+        def _line14_drop(yy):
+            return min(run(B["line14"][cn], x, w, yy, {"main": [0, 1, 2, 3, 4, ("row12", [(5, 120), (6, 30), (7, 55)])]}.get(cn),
+                           {"main": {2: 12, 3: 12, 4: 12}}.get(cn), what="line14")
+                       for cn, xw in LM.items() for x, w in [xw[:2]])
+        ensure((LEAD + 40) + measure(_line14_drop) + LEAD + 8)
         heading("part4_heading")
         side("line14", LM, plans={"main": [0, 1, 2, 3, 4, ("row12", [(5, 120), (6, 30), (7, 55)])]},
              inds={"main": {2: 12, 3: 12, 4: 12}})
@@ -7293,10 +7304,11 @@ def draw_form_101(c, answers):
         side("line18", LC)
         side("line19", LC)
         side("line20", LC)
-        # Part 7 and the debtor signatures stay together
-        heading("part7_heading")
+        # Part 7 and the debtor signatures stay together; keep the heading with the sign block
         sb = B["sign_below"]
-        ensure(measure(lambda yy: min(run(sb["label"], LEFT, LW, yy), run(sb["main"], MX, MW, yy))) + 90)
+        sb_h = measure(lambda yy: min(run(sb["label"], LEFT, LW, yy), run(sb["main"], MX, MW, yy)))
+        ensure((LEAD + 40) + sb_h + 90)
+        heading("part7_heading")
         side("sign_below", LM)
         signatures("signatures")
 
