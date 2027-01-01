@@ -2713,8 +2713,8 @@ def draw_form_106C(c, answers):
 
     Answer keys
       c.line_1        'state' or 'federal' (exactly one set of exemptions)
-      c.exemptions    list of claimed items, in the order claimed. 0 to 15 items.
-                      Items 1-3 are drawn on page 1; items 4-15 on Part 2: Additional Page.
+      c.exemptions    list of claimed items, in the order claimed. 0 to 13 items.
+                      Items 1-2 are drawn on page 1; items 3-13 on Part 2: Additional Page.
                       Each item is an object with exactly these keys:
                         description       brief description of the property
                         schedule_ab_line  line on Schedule A/B that lists it, e.g. "3.1"
@@ -2723,6 +2723,7 @@ def draw_form_106C(c, answers):
                         amount            dollar amount; required when amount_box is
                                           'dollar', must be absent when it is 'fmv'
                         law               the specific law that allows the exemption
+      (line 2.1)      no key: computed here from the specific amounts in c.exemptions
       c.line_3        'yes' or 'no'
       c.line_3a       'yes' or 'no' when c.line_3 is 'yes'; must be absent otherwise
     Everything is read and checked before anything is drawn. A row that is missing
@@ -2731,7 +2732,7 @@ def draw_form_106C(c, answers):
     seq = json.loads(Path(__file__).parent.joinpath("106C_sequence.json").read_text(encoding="utf-8"))
     blocks = {b["name"]: b for b in seq["blocks"]}
     foot = seq["footer"]
-    for name in ("caption", "title", "part1", "line2_rows", "line3", "part2", "part2_rows"):
+    for name in ("caption", "title", "part1", "line2_rows", "line2_1", "line3", "part2", "part2_rows"):
         if name not in blocks:
             raise ValueError(f"106C_sequence.json has no block {name!r}.")
     cap_left = blocks["caption"]["columns"]["left"]
@@ -2799,7 +2800,7 @@ def draw_form_106C(c, answers):
         else:
             scale = 100
         if v is None or isinstance(v, bool) or not isinstance(v, (int, float)):
-            raise ValueError(f"Missing required amount: {what}")
+            raise ValueError(f"Missing required amount: {what} is not a number (got {v!r}). Refusing to generate.")
         if v < 0:
             raise ValueError(f"{what} is negative. Refusing to generate.")
         return int(round(v * scale))
@@ -2842,6 +2843,16 @@ def draw_form_106C(c, answers):
         for r, cl in enumerate(part, 1):
             dol_it, fmv_it = spec["rows"][r][2], spec["rows"][r][3]
             checked.add((dol_it if cl["amount"] is not None else fmv_it)["option"]["id"])
+
+    # Line 2.1: the specific-dollar amounts in Column C, page 1 and Additional Page together.
+    # 100% of fair market value claims are not added. No specific amount: no total, line not drawn.
+    specific = [cl["amount"] for cl in claims if cl["amount"] is not None]
+    line21 = blocks["line2_1"]["items"]
+    if len(line21) != 1 or not line21[0]["text"].startswith("2.1 ") or line21[0].get("answer", {}).get("kind") != "money":
+        raise ValueError("106C_sequence.json block 'line2_1' does not have the line 2.1 label this function was written for.")
+    if any(type(a) is not int or a < 0 for a in specific):
+        raise ValueError("Line 2.1 total cannot be computed: a specific amount in Column C is not a dollar amount. Refusing to generate.")
+    total21 = f"${sum(specific) / 100:,.2f}" if specific else None        # one word, so it reads as one amount
 
     # ---------------------------------------------------------------- layout
     FONT, BOLD, SIZE, LEAD = "Times-Roman", "Times-Bold", 8, 11
@@ -3028,9 +3039,17 @@ def draw_form_106C(c, answers):
     y = part_heading(y - LEAD - 6, items[0]["text"]) + 5
     y = flow(y, items[1:])
     y = table(y - LEAD - 4, page1, first, "page 1")
+    if total21 is not None:                                            # line 2.1: number, label, total under Column C
+        number, _, label = line21[0]["text"].partition(" ")
+        y -= LEAD + 7
+        put(LEFT, y, number)
+        y, _ = para(tx, y, label, AX - 8 - tx)
+        if AX + 12 + c.stringWidth(total21, FONT, ASIZE) > LX - 8:
+            raise ValueError("Line 2.1 total is too wide for Column C. Refusing to generate.")
+        put(AX + 12, y, total21, FONT, ASIZE)
     y = flow(y, blocks["line3"]["items"])
 
-    # ---------------------------------------------------------------- Part 2: Additional Page, only for a 4th item and later
+    # ---------------------------------------------------------------- Part 2: Additional Page, only for a 3rd item and later
     if rest:
         y = part_heading(new_page(), blocks["part2"]["items"][0]["text"])
         table(y - 2, page2, rest, "Additional Page")
